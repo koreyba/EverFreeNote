@@ -15,7 +15,8 @@
   --tint: #e2f2eb;
   --hover: #ecf0f0;
   --chip: #e9f4ef;
-  &.dark {
+  &.dark,
+  & .dark {
     --ink: #eef2f1;
     --body: #dce1e0;
     --sub: #abb8b6;
@@ -727,10 +728,6 @@
       & .note-content :is(p, div) {
         color: inherit;
       }
-      & .note-content :is(strong, b) {
-        font-weight: 655;
-        color: var(--ink);
-      }
       & .document-info {
         display: flex;
         align-items: center;
@@ -819,6 +816,11 @@
         padding-inline: 7px;
         margin-top: 8px;
         background: var(--wash);
+      }
+      & [aria-label="Add tag"][aria-expanded="true"] {
+        height: 44px;
+        width: 44px;
+        margin-top: 0;
       }
       & [data-editor-toolbar] {
         flex-wrap: nowrap;
@@ -1435,7 +1437,7 @@
         display: none;
       }
       & .interactive-tag button[aria-label] {
-        width: 31px;
+        width: 44px;
         color: var(--on);
         opacity: 0.7;
       }
@@ -1454,10 +1456,6 @@
       }
       & .note-content :is(p, div) {
         color: inherit;
-      }
-      & .note-content strong {
-        font-weight: 660;
-        color: var(--ink);
       }
       & .note-document-width[data-mobile-editor-chrome] > div:first-child {
         margin-bottom: 8px;

@@ -559,7 +559,8 @@ describe('SearchResultsPanel', () => {
 
     mountPanel(controller, { hasGeminiApiKey: true, supabase })
 
-    cy.get('[data-testid="search-panel-input"]').type('ontology{enter}')
+    cy.get('[data-testid="search-results-panel"] h1').should('have.text', 'Search notes')
+    cy.get('[data-testid="search-panel-input"][aria-label="Search notes"]').type('ontology{enter}')
 
     cy.wrap(invoke).should((invokeStub) => {
       const ragSearchCalls = invokeStub.getCalls().filter((call) => call.args[0] === 'rag-search')

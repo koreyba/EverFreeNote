@@ -129,3 +129,10 @@ Locally, the two tag specs passed 10 cases, MobileLayout passed 39 cases, and th
 - In Chromium with local fixtures, checked the five dialogs at 320, 390 and 1440 px, including a dark 320 × 520 viewport. Checked version comparison, selecting and removing files, filtering the export list, copying a demo link and editing categories and tags.
 - Measured both edges of short and scrolling AI note and chunk lists at 390 and 1440 px. Both margins measured 12 px with native scrollbars enabled.
 - Physical phone keyboards, real public link creation and live WordPress publishing remain outside this browser check.
+
+## Workspace release checks
+
+- Check that bold text inherits its surrounding color in both themes, including nested theme containers and explicit note colors. On mobile, verify that tag removal has a separate 44 px target and that the date is visible below the tags in each tile.
+- Verify that search has a level-one heading when no note is open. Check the Delete note menu item on a dark background with and without keyboard focus.
+- Local Cypress ran 149 cases across editor, navigation, layout and draft handling. The only failure was the old two-tag expectation. The redesigned 390 px reader fits three sample tags and shows nine more. The follow-up run passed all 91 cases covering tags, virtualization, sidebar widths and mobile editing. A further 63 search, note and recovery cases passed.
+- Playwright coverage in EverFreeNote-e2e uses the matching branch for the compact date, note menu and Settings navigation. Browser emulation does not cover a physical Android device.

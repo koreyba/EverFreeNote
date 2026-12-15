@@ -95,7 +95,7 @@ export function MoreActionsMenu({
               <DropdownMenuItem
                 data-cy="delete-note-menu-item"
                 onClick={onDelete}
-                className="text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/20"
+                className="text-destructive focus:text-destructive focus:bg-destructive/10 dark:text-red-400 dark:focus:text-red-300"
               >
                 <Trash2 />
                 Delete note

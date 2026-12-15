@@ -129,6 +129,7 @@ function CompactNoteCard({
                   <button
                     key={tag}
                     className="list-tag"
+                    data-cy="interactive-tag"
                     title={tag}
                     type="button"
                     disabled={!onTagClick}

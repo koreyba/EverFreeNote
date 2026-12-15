@@ -1,4 +1,5 @@
 import React from 'react'
+import '../../../../app/globals.css'
 import { NoteList } from '../../../../ui/web/components/features/notes/NoteList'
 import type { Note } from '../../../../core/types/domain'
 
@@ -89,12 +90,18 @@ describe('NoteList Virtualization', () => {
     cy.viewport(390, 844)
     const props = getBaseProps()
     cy.wrap(props.onLoadMore).as('loadMore')
-    cy.mount(<NoteList {...props} notes={generateNotes(101)} layout="grid" hasMore height={500} width={390} />)
+    cy.mount(
+      <div data-compact>
+        <div className="notes-sidebar-list">
+          <NoteList {...props} notes={generateNotes(101)} layout="grid" hasMore height={500} width={390} />
+        </div>
+      </div>
+    )
 
     cy.contains('Note 0').should('be.visible')
     cy.contains('Note 100').should('not.exist')
     cy.get('[data-testid="note-card"]').should('have.length.lt', 30)
-    cy.get('div[style*="overflow"]').scrollTo('bottom', { ensureScrollable: false, duration: 100 })
+    cy.get('[role="list"]').scrollTo('bottom', { duration: 100 })
     cy.contains('Note 100').should('be.visible')
     cy.contains('Note 0').should('not.exist')
     cy.get('@loadMore').should('have.been.called')

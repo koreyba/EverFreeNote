@@ -556,6 +556,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
             data-compact
             aria-label="Search Results Panel"
         >
+            <h1 className="sr-only">Search notes</h1>
             <div className="p-3 border-b shrink-0 space-y-3 bg-card">
                 {/* Search input row — Back (mobile) | input | X (desktop) */}
                 <TooltipProvider>
@@ -569,6 +570,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/70 pointer-events-none" />
                         <Input
                             data-testid="search-panel-input"
+                            aria-label="Search notes"
                             ref={inputRef}
                             type="text"
                             placeholder={filterByTag ? `In "${filterByTag}"…` : "Search notes…"}
