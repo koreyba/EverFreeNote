@@ -1,4 +1,5 @@
 import React from 'react'
+import '../../../../app/globals.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { resolveRagSearchSettings } from '../../../../core/rag/searchSettings'
@@ -396,6 +397,11 @@ describe('SearchResultsPanel', () => {
 
     mountPanel(controller)
 
+    cy.contains('[data-testid="note-card"]', 'Tag Note One').within(() => {
+      cy.get('time').should('be.visible')
+      cy.get('.list-tag').should('have.text', 'tag-only').and('be.visible')
+      cy.get('.list-meta').should('have.css', 'display', 'flex')
+    })
     cy.contains('Tag Note One')
       .closest('[data-testid="note-card"]')
       .find('[role="checkbox"]')

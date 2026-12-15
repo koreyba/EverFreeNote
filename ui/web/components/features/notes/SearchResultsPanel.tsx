@@ -553,6 +553,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
             style={{ "--search-panel-width": `${panelWidth}px` } as React.CSSProperties}
             data-testid="search-results-panel"
             data-notes-search-pane
+            data-compact
             aria-label="Search Results Panel"
         >
             <div className="p-3 border-b shrink-0 space-y-3 bg-card">
@@ -656,7 +657,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                 data-testid="search-results-scroll-region"
                 className={cn(
                     "flex-1 min-h-0 bg-muted/10 relative",
-                    usesVirtualizedList ? "overflow-hidden" : "overflow-y-auto"
+                    usesVirtualizedList ? "notes-sidebar-list flex flex-col overflow-hidden [&>*:first-child]:shrink-0 [&>*:last-child]:min-h-0" : "overflow-y-auto"
                 )}
             >
                 {renderResultsHeader()}
