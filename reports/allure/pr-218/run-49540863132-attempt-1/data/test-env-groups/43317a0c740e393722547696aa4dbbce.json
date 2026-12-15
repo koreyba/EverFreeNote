@@ -1,0 +1,1 @@
+{"id":"43317a0c740e393722547696aa4dbbce","fullName":"everfreenote:core/tests/unit/core-services-sanitizer.test.ts#core/services/sanitizer sanitize removes javascript: protocol from links","name":"removes javascript: protocol from links","status":"passed","testResultsByEnv":{"default":"fe554bb6a54ab04c647e392af2c83901"}}

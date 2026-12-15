@@ -1,0 +1,1 @@
+{"id":"38105cf891ddc49c4506b54d2c0aa0e6","fullName":"everfreenote:cypress/component/editor/EditorColorPicker.cy.tsx#Editor color picker prevents Enter from replacing selected text when choosing a swatch on ios","name":"prevents Enter from replacing selected text when choosing a swatch on ios","status":"passed","testResultsByEnv":{"default":"761f00957db12e7a4b7b8441f633e71f"}}

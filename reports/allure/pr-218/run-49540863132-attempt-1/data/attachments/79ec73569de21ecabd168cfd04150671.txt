@@ -1,0 +1,1 @@
+SET ROLE authenticated; SET request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111'; SELECT public.purge_notes(ARRAY['1788e3a7-8f71-440d-8cf7-6494e0955dd9']::uuid[])
