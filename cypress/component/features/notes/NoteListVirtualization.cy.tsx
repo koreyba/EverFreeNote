@@ -39,8 +39,10 @@ describe('NoteList Virtualization', () => {
     // We pass explicit height/width to NoteList to bypass AutoSizer in tests
     // This ensures we are testing the virtualization logic, not AutoSizer's behavior in Cypress
     cy.mount(
-      <div style={{ height: 500, width: 500 }}>
-        <NoteList {...getBaseProps()} notes={notes} height={500} width={500} />
+      <div data-compact>
+        <div className="notes-sidebar-list">
+          <NoteList {...getBaseProps()} notes={notes} height={500} width={500} />
+        </div>
       </div>
     )
 
@@ -60,29 +62,25 @@ describe('NoteList Virtualization', () => {
     const notes = generateNotes(100)
     
     cy.mount(
-      <div style={{ height: 500, width: 500 }}>
-        <NoteList {...getBaseProps()} notes={notes} height={500} width={500} />
+      <div data-compact>
+        <div className="notes-sidebar-list">
+          <NoteList {...getBaseProps()} notes={notes} height={500} width={500} />
+        </div>
       </div>
     )
 
-    // Scroll to bottom of the virtual list container
-    // We need to find the scrollable container.
-    // NoteList renders: <div className="flex-1 h-full min-h-0"> <Sizer> ...
-    // The scrollable div is the one created by react-window.
-    // We can find it by finding the parent of the first note card that has overflow style.
-    
-    // We use { ensureScrollable: false } because sometimes Cypress thinks the element is not scrollable 
-    // if it's covered or has specific styles, but react-window divs are scrollable.
-    
-    // Target the scrollable container directly. react-window renders a div with overflow: auto/scroll.
-    cy.get('div[style*="overflow"]').should('exist').scrollTo('bottom', { ensureScrollable: false, duration: 100 })
-    
-    // Wait for virtualization to catch up
-    
-    // Now the last note should be visible
+    cy.contains('Note 0').should('be.visible')
+    cy.contains('Note 99').should('not.exist')
+
+    // react-window replaces estimated offsets after it measures the first rows.
+    // Scrolling against the estimate can leave the viewport one card short.
+    cy.get('[role="list"] > [role="listitem"]').should($rows => {
+      const first = $rows[0].getBoundingClientRect()
+      const second = $rows[1].getBoundingClientRect()
+      expect(second.top, 'measured row offset').to.be.closeTo(first.bottom, 1)
+    })
+    cy.get('[role="list"]').scrollTo('bottom', { duration: 100 })
     cy.contains('Note 99').should('be.visible')
-    
-    // And the first note should be gone (virtualized out)
     cy.contains('Note 0').should('not.exist')
   })
 
