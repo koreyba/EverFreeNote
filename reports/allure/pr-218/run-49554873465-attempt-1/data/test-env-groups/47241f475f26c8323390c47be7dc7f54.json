@@ -1,0 +1,1 @@
+{"id":"47241f475f26c8323390c47be7dc7f54","fullName":"everfreenote:core/tests/unit/core-mcp-supabaseNotebookRepository.test.ts#core/mcp/supabaseNotebookRepository createNote rethrows database errors","name":"rethrows database errors","status":"passed","testResultsByEnv":{"default":"67050c2e57f82c3992804fbe292a4c5f"}}
