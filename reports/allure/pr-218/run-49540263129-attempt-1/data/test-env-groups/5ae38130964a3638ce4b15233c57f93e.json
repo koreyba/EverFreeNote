@@ -1,0 +1,1 @@
+{"id":"5ae38130964a3638ce4b15233c57f93e","fullName":"everfreenote:ui/web/tests/unit/adapters/oauth.test.ts#web OAuth adapter waits for asynchronous navigation before reporting that OAuth started","name":"waits for asynchronous navigation before reporting that OAuth started","status":"passed","testResultsByEnv":{"default":"8d818ae249ad9b5a7679a7f253f04e98"}}
