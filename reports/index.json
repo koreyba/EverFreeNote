@@ -8,6 +8,34 @@
     "suiteLabels": [
       "Web E2E"
     ],
+    "path": "reports/allure/pr-218/run-49552605084-attempt-2",
+    "url": "https://koreyba.github.io/EverFreeNote/reports/allure/pr-218/run-49552605084-attempt-2/",
+    "runId": "49552605084",
+    "runAttempt": "2",
+    "prNumber": "218",
+    "ref": "codex/app-redesign",
+    "sha": "a85045e95fccff9c1154f8b2a252979d9ab6bfc8",
+    "outcome": "success",
+    "previewUrl": "https://1801067f.everfreenote.pages.dev",
+    "e2eRef": "codex/app-redesign",
+    "workflow": "E2E Tests (PR Preview)",
+    "scopeType": "pr",
+    "scopeLabel": "PR #218",
+    "historyPath": "_history/allure/history.jsonl",
+    "generatedAt": "2026-12-15T13:48:30.928Z",
+    "hasResults": true,
+    "reportOutputDir": ".allure-publish/allure/report",
+    "combinedResultsDir": ".allure-publish/allure/results"
+  },
+  {
+    "family": "allure",
+    "familyLabel": "Allure Report",
+    "suites": [
+      "e2e"
+    ],
+    "suiteLabels": [
+      "Web E2E"
+    ],
     "path": "reports/allure/pr-218/run-49552605084-attempt-1",
     "url": "https://koreyba.github.io/EverFreeNote/reports/allure/pr-218/run-49552605084-attempt-1/",
     "runId": "49552605084",
@@ -617,42 +645,6 @@
     "scopeLabel": "PR #215",
     "historyPath": "_history/allure/history.jsonl",
     "generatedAt": "2026-11-05T23:41:21.238Z",
-    "hasResults": true,
-    "reportOutputDir": ".allure-publish/allure/report",
-    "combinedResultsDir": ".allure-publish/allure/results"
-  },
-  {
-    "family": "allure",
-    "familyLabel": "Allure Report",
-    "suites": [
-      "core-unit",
-      "core-integration",
-      "web-unit",
-      "component",
-      "e2e"
-    ],
-    "suiteLabels": [
-      "Core Unit",
-      "Core Integration",
-      "Web Unit",
-      "Web Component",
-      "Web E2E"
-    ],
-    "path": "reports/allure/pr-215/run-42114273913-attempt-1",
-    "url": "https://koreyba.github.io/EverFreeNote/reports/allure/pr-215/run-42114273913-attempt-1/",
-    "runId": "42114273913",
-    "runAttempt": "1",
-    "prNumber": "215",
-    "ref": "codex/note-history-mvp",
-    "sha": "b0cf2f190a31d4f0dd185b00a1c0f0b722436322",
-    "outcome": "success",
-    "previewUrl": null,
-    "e2eRef": null,
-    "workflow": "PR Tests",
-    "scopeType": "pr",
-    "scopeLabel": "PR #215",
-    "historyPath": "_history/allure/history.jsonl",
-    "generatedAt": "2026-11-05T21:49:52.518Z",
     "hasResults": true,
     "reportOutputDir": ".allure-publish/allure/report",
     "combinedResultsDir": ".allure-publish/allure/results"
