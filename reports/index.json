@@ -3,6 +3,40 @@
     "family": "allure",
     "familyLabel": "Allure Report",
     "suites": [
+      "core-unit",
+      "core-integration",
+      "web-unit",
+      "component"
+    ],
+    "suiteLabels": [
+      "Core Unit",
+      "Core Integration",
+      "Web Unit",
+      "Web Component"
+    ],
+    "path": "reports/allure/pr-218/run-49552605324-attempt-1",
+    "url": "https://koreyba.github.io/EverFreeNote/reports/allure/pr-218/run-49552605324-attempt-1/",
+    "runId": "49552605324",
+    "runAttempt": "1",
+    "prNumber": "218",
+    "ref": "codex/app-redesign",
+    "sha": "a85045e95fccff9c1154f8b2a252979d9ab6bfc8",
+    "outcome": "failure",
+    "previewUrl": null,
+    "e2eRef": null,
+    "workflow": "PR Tests",
+    "scopeType": "pr",
+    "scopeLabel": "PR #218",
+    "historyPath": "_history/allure/history.jsonl",
+    "generatedAt": "2026-12-15T13:50:16.934Z",
+    "hasResults": true,
+    "reportOutputDir": ".allure-publish/allure/report",
+    "combinedResultsDir": ".allure-publish/allure/results"
+  },
+  {
+    "family": "allure",
+    "familyLabel": "Allure Report",
+    "suites": [
       "e2e"
     ],
     "suiteLabels": [
@@ -611,40 +645,6 @@
     "scopeLabel": "PR #215",
     "historyPath": "_history/allure/history.jsonl",
     "generatedAt": "2026-11-05T23:55:50.453Z",
-    "hasResults": true,
-    "reportOutputDir": ".allure-publish/allure/report",
-    "combinedResultsDir": ".allure-publish/allure/results"
-  },
-  {
-    "family": "allure",
-    "familyLabel": "Allure Report",
-    "suites": [
-      "core-unit",
-      "core-integration",
-      "web-unit",
-      "component"
-    ],
-    "suiteLabels": [
-      "Core Unit",
-      "Core Integration",
-      "Web Unit",
-      "Web Component"
-    ],
-    "path": "reports/allure/pr-215/run-42129312900-attempt-1",
-    "url": "https://koreyba.github.io/EverFreeNote/reports/allure/pr-215/run-42129312900-attempt-1/",
-    "runId": "42129312900",
-    "runAttempt": "1",
-    "prNumber": "215",
-    "ref": "codex/note-history-mvp",
-    "sha": "79375e61bb6e807bab5bb8fcda35816b8b8a85db",
-    "outcome": "failure",
-    "previewUrl": null,
-    "e2eRef": null,
-    "workflow": "PR Tests",
-    "scopeType": "pr",
-    "scopeLabel": "PR #215",
-    "historyPath": "_history/allure/history.jsonl",
-    "generatedAt": "2026-11-05T23:41:21.238Z",
     "hasResults": true,
     "reportOutputDir": ".allure-publish/allure/report",
     "combinedResultsDir": ".allure-publish/allure/results"
