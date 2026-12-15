@@ -1,0 +1,1 @@
+{"id":"8387a7ad8cf74de693c6b08a4ee9cb62","fullName":"everfreenote:ui/web/tests/unit/hooks/useNoteSync.test.tsx#useNoteSync — performSync upsert does not start sync while authentication is being restored","name":"does not start sync while authentication is being restored","status":"passed","testResultsByEnv":{"default":"cd4885fec9b07d5bdb23c064ebf4bfd8"}}

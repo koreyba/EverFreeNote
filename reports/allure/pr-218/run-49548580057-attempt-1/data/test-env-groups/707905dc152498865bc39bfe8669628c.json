@@ -1,0 +1,1 @@
+{"id":"707905dc152498865bc39bfe8669628c","fullName":"everfreenote:core/tests/unit/core-services-sanitizer.test.ts#core/services/sanitizer stripHtml removes links but keeps text","name":"removes links but keeps text","status":"passed","testResultsByEnv":{"default":"b114c2fd75510d7e5157c5b5cf40ca01"}}
