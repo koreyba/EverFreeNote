@@ -1,0 +1,1 @@
+{"id":"618a4b7834aefa1fd106d104cb4e218b","fullName":"everfreenote:core/tests/unit/core-mcp-oauthResource.test.ts#core/mcp/oauthResource extractBearerToken extracts the token case-insensitively and trims whitespace","name":"extracts the token case-insensitively and trims whitespace","status":"passed","testResultsByEnv":{"default":"8f0f1746f7455f1fb8f668ab514fb794"}}
