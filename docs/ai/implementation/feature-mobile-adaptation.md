@@ -74,3 +74,7 @@ description: Technical implementation notes, patterns, and code guidelines for m
 - The notes sidebar switches between a list and a two-column grid, remembers the choice locally, and shows a count when a tile has additional tags. Grid rows remain virtualized and use the existing note actions.
 - Grid rows use the same measured-height mechanism as list rows, with a 200 px minimum. The layout keys the measurement cache so switching views cannot reuse incompatible row sizes.
 - Tags count coverage uses a bordered panel with separate explanation and status areas. Shared Button components provide stacked 44 px phone actions and loading states while preserving the existing callbacks and management guards.
+
+## Responsive workspace · 2026-12-15
+
+The shared theme in `app/globals.css` uses the surfaces in `app/workspace.css` and locally served Inter subsets. The note list compensates for native scrollbar gutters on desktop. Mobile uses overlay scrolling without a reserved gutter. Both layouts share date and tag markup in `NoteCard`. `EditorMenuBar` measures its own width with ResizeObserver and keeps the file input mounted independently from its menus. The desktop search shortcut is Ctrl/Cmd+K. Escape exits focus mode or closes search when no dialog is active.

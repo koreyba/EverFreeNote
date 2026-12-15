@@ -85,10 +85,34 @@ describe('Sidebar viewport layout', { retries: 0 }, () => {
     cy.document().then(doc => doc.documentElement.classList.remove('dark'))
   })
 
+  for (const width of [390, 1280]) {
+    it(`keeps equal note insets at ${width}px`, () => {
+      cy.viewport(width, 800)
+      mountNotes()
+      cy.get('[aria-label="Grid view"]').click()
+      cy.get('[data-testid="note-card"]').first().should($card => {
+        const first = $card[0].getBoundingClientRect()
+        const last = $card[0].closest('[role="presentation"]')!.querySelectorAll('[data-testid="note-card"]')[1].getBoundingClientRect()
+        const panel = $card[0].closest('#notes-list-container')!.getBoundingClientRect()
+        expect(first.left - panel.left, 'grid left inset').to.be.closeTo(12, 1)
+        expect(panel.right - last.right, 'grid right inset').to.be.closeTo(12, 1)
+        expect(first.bottom).to.equal(last.bottom)
+      })
+      cy.get('[aria-label="List view"]').click()
+      cy.get('[data-testid="note-card"]').first().should($card => {
+        const card = $card[0].getBoundingClientRect()
+        const panel = $card[0].closest('#notes-list-container')!.getBoundingClientRect()
+        expect(card.left - panel.left, 'left inset').to.be.closeTo(12, 1)
+        expect(panel.right - card.right, 'right inset').to.be.closeTo(12, 1)
+      })
+    })
+  }
+
   it('offers desktop selection without shifting the list or losing the toggle', () => {
     cy.viewport(1280, 800)
     mountNotes()
     cy.get('[role="separator"][aria-label="Resize notes sidebar"]').trigger('keydown', { key: 'End' })
+    cy.get('[data-testid="device-sync-status"]').should('have.class', 'sr-only')
     cy.get('#notes-list-container').then(($list) => {
       const listTop = $list[0].getBoundingClientRect().top
       cy.get('#notes-sidebar').contains('button', /^Select$/).should('be.visible').focus().click()

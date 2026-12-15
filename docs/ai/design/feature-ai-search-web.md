@@ -226,3 +226,7 @@ AI RAG search fires **only on Enter**, not on every keystroke. When AI is ON, FT
 - **No extra dependencies**: No new npm packages required beyond existing stack.
 - **Accessibility**: Toggle and slider must be keyboard-accessible with ARIA labels.
 - **Security**: User's Gemini API key is never exposed to the browser; Edge Function reads it server-side.
+
+## Search panel · 2026-12-15
+
+The toolbar groups the AI search switch with Notes and Chunks. A compact precision slider shows the current threshold and Top K. Text search, note groups and fragments share the same relevance badge. Each badge includes a percentage so the ranking remains readable without color. The query contract, deduplication, pagination and selection rules are unchanged.

@@ -70,31 +70,28 @@ describe('ChunkSearchItem', () => {
     it('renders similarity score percentage and emerald styling for score >= 0.8', () => {
       const chunk = makeRagChunk({ similarity: 0.92 })
 
-      const { container } = render(<ChunkSearchItem chunk={chunk} {...defaultProps} />)
+      render(<ChunkSearchItem chunk={chunk} {...defaultProps} />)
 
       expect(screen.getByText('92%')).toBeTruthy()
-      expect(screen.getByText('92%').className).toContain('text-emerald-400')
-      expect(container.querySelector('[role="listitem"]')?.className).toContain('border-l-emerald-500')
+      expect(screen.getByText('92%').dataset.match).toBe('high')
     })
 
     it('renders similarity score percentage and amber styling for score >= 0.65 and < 0.8', () => {
       const chunk = makeRagChunk({ similarity: 0.72 })
 
-      const { container } = render(<ChunkSearchItem chunk={chunk} {...defaultProps} />)
+      render(<ChunkSearchItem chunk={chunk} {...defaultProps} />)
 
       expect(screen.getByText('72%')).toBeTruthy()
-      expect(screen.getByText('72%').className).toContain('text-amber-400')
-      expect(container.querySelector('[role="listitem"]')?.className).toContain('border-l-amber-500')
+      expect(screen.getByText('72%').dataset.match).toBe('medium')
     })
 
     it('renders default muted styling for score < 0.65', () => {
       const chunk = makeRagChunk({ similarity: 0.45 })
 
-      const { container } = render(<ChunkSearchItem chunk={chunk} {...defaultProps} />)
+      render(<ChunkSearchItem chunk={chunk} {...defaultProps} />)
 
       expect(screen.getByText('45%')).toBeTruthy()
-      expect(screen.getByText('45%').className).toContain('text-muted-foreground/60')
-      expect(container.querySelector('[role="listitem"]')?.className).toContain('border-l-border')
+      expect(screen.getByText('45%').dataset.match).toBe('low')
     })
   })
 

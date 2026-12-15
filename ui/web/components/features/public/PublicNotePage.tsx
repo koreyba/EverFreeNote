@@ -25,15 +25,15 @@ export function PublicNotePage({ note }: PublicNotePageProps) {
   return (
     <main className="min-h-[100dvh] bg-background text-foreground">
       <PublicPageHeader />
-      <article className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-12">
+      <article className="mx-auto max-w-[840px] px-5 py-8 sm:px-[38px] sm:py-12">
         <header className="border-b pb-6">
           <p className="text-sm text-muted-foreground">Shared note</p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{note.title || "Untitled"}</h1>
+          <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-[30px]">{note.title || "Untitled"}</h1>
           <p className="mt-3 text-sm text-muted-foreground">Updated {updated}</p>
           {tags.length > 0 ? (
-            <div className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+            <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
               {tags.map((tag) => (
-                <Badge key={tag} variant="secondary" className="pointer-events-none select-text">
+                <Badge key={tag} variant="secondary" className="pointer-events-none select-text rounded-md px-2.5 py-1 font-medium">
                   {tag}
                 </Badge>
               ))}
@@ -42,7 +42,7 @@ export function PublicNotePage({ note }: PublicNotePageProps) {
         </header>
 
         <RenderedNoteContent
-          className={`${NOTE_CONTENT_CLASS} mt-8`}
+          className={`${NOTE_CONTENT_CLASS} mt-6`}
           html={sanitizedContent}
         />
       </article>

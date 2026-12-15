@@ -1,16 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy, GlobeHemisphereWest as Globe2, CircleNotch as Loader2, ArrowCounterClockwise as RotateCcw } from "@phosphor-icons/react"
+import { ArrowsClockwise, Check, CircleNotch, Copy, GlobeHemisphereWest, ShareNetwork } from "@phosphor-icons/react"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { Dialog } from "@/components/ui/dialog"
+import { WorkspaceDialogBody, WorkspaceDialogContent, WorkspaceDialogFooter } from "@/components/ui/workspace-dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { PublicNoteShareService, buildPublicNoteUrl } from "@core/services/publicNoteShare"
@@ -103,67 +97,59 @@ export function ShareNoteDialog({ noteId, open, onOpenChange }: ShareNoteDialogP
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[520px]">
-        <DialogHeader>
-          <DialogTitle>Share note</DialogTitle>
-          <DialogDescription>
-            Create a read-only public link for this note.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-md border bg-muted/30 p-3">
-            <div className="mt-0.5 rounded-md bg-background p-2 text-muted-foreground">
-              <Globe2 className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-sm font-medium">Anyone with the link can view</div>
-              <div className="text-sm text-muted-foreground">
-                Viewers can read the title, content, and tags only.
-              </div>
+      <WorkspaceDialogContent
+        icon={<ShareNetwork />}
+        heading="Share note"
+        description="Anyone with the link can view"
+      >
+        <WorkspaceDialogBody className="space-y-4">
+          <div className="flex items-start gap-3 text-sm">
+            <GlobeHemisphereWest className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+            <div>
+              <p className="font-medium">Read-only access</p>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">Only the title, content and tags are visible.</p>
             </div>
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="share-note-link">Public link</Label>
             <div className="flex gap-2">
               <Input
                 id="share-note-link"
+                className="h-10 bg-muted text-sm"
                 value={isLoading ? "Generating link..." : shareUrl}
                 readOnly
                 onFocus={(event) => event.currentTarget.select()}
                 aria-describedby={error ? "share-note-error" : undefined}
               />
               <Button
-                type="button"
                 variant="outline"
                 size="icon"
-                onClick={requestCopy}
-                disabled={!shareUrl || isLoading}
-                aria-label={copied ? "Link copied" : "Copy share link"}
+                className="size-10 shrink-0"
+                aria-label={shareUrl ? "Get link" : "Generate"}
+                title={shareUrl ? "Get link" : "Generate"}
+                onClick={requestLink}
+                disabled={isLoading}
               >
-                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                {isLoading ? <CircleNotch className="animate-spin" /> : <ArrowsClockwise />}
               </Button>
             </div>
           </div>
-
-          {error ? (
-            <div id="share-note-error" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              {error}
-            </div>
-          ) : null}
-        </div>
-
-        <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Close
+          {error && (
+            <p id="share-note-error" role="alert" className="text-sm text-destructive">{error}</p>
+          )}
+        </WorkspaceDialogBody>
+        <WorkspaceDialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>Close</Button>
+          <Button
+            onClick={requestCopy}
+            disabled={!shareUrl || isLoading}
+            aria-label={copied ? "Link copied" : "Copy share link"}
+          >
+            {copied ? <Check /> : <Copy />}
+            <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
           </Button>
-          <Button type="button" onClick={requestLink} disabled={isLoading}>
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
-            {shareUrl ? "Get link" : "Generate"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
+        </WorkspaceDialogFooter>
+      </WorkspaceDialogContent>
     </Dialog>
   )
 }

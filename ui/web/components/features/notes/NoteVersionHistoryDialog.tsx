@@ -2,13 +2,14 @@
 
 import { useId, useState } from "react"
 import { queryOptions, useInfiniteQuery, useMutation, useQuery, useQueryClient, type InfiniteData } from "@tanstack/react-query"
-import { ArrowCounterClockwise, ArrowLeft, GitDiff } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, ArrowLeft, ClockCounterClockwise, GitDiff } from "@phosphor-icons/react"
 import { RenderedNoteContent } from "@/components/RenderedNoteContent"
 import { NoteVersionComparison } from "@/components/features/notes/NoteVersionComparison"
 import { NoteVersionSideBySide } from "@/components/features/notes/NoteVersionSideBySide"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog } from "@/components/ui/dialog"
+import { WorkspaceDialogContent, WorkspaceDialogFooter } from "@/components/ui/workspace-dialog"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { NOTE_CONTENT_CLASS } from "@core/constants/typography"
@@ -153,41 +154,30 @@ export function NoteVersionHistoryDialog({
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open && !restore.isPending) onClose() }}>
-      <DialogContent
-        className={`max-h-[90dvh] w-[calc(100%-1.5rem)] gap-4 overflow-hidden rounded-2xl p-4 sm:p-6 ${comparison ? "grid-rows-[auto_minmax(0,1fr)]" : "grid-rows-[auto_minmax(0,1fr)_auto]"} ${sideBySide ? "max-w-6xl" : "max-w-4xl"}`}
+      <WorkspaceDialogContent
+        className={`h-[min(92dvh,52rem)] ${sideBySide ? "max-w-6xl" : "max-w-4xl"}`}
         data-cy="note-history-dialog"
         onCloseAutoFocus={onCloseAutoFocus}
+        icon={comparison ? <GitDiff /> : <ClockCounterClockwise />}
+        heading={comparison ? "Compare versions" : "Version history"}
+        description={comparison ? "Choose two saved versions to compare." : "Restoring a saved version creates a new version of this note."}
+        headerAction={comparison && (
+          <Button type="button" variant="outline" size="sm" onClick={() => setComparison(null)}>
+            <ArrowLeft />
+            Back to history
+          </Button>
+        )}
       >
-        <DialogHeader className="pr-6">
-          {comparison ? (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <DialogTitle>Compare versions</DialogTitle>
-                <Button type="button" variant="outline" size="sm" onClick={() => setComparison(null)}>
-                  <ArrowLeft />
-                  Back to history
-                </Button>
-              </div>
-              <DialogDescription>Choose two saved versions to compare.</DialogDescription>
-            </>
-          ) : (
-            <>
-              <DialogTitle>Version history</DialogTitle>
-              <DialogDescription>Restoring a saved version creates a new version of this note.</DialogDescription>
-            </>
-          )}
-        </DialogHeader>
-
         {versions.length === 0 ? (
-          <p role="status" className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
+          <p role="status" className="flex flex-1 items-center justify-center bg-muted p-4 text-sm text-muted-foreground">
             {history.isPaused ? "Connect to the internet to load version history."
               : history.isError ? "Could not load version history."
               : history.isPending ? "Loading versions…"
               : "No saved versions yet."}
           </p>
         ) : comparison ? (
-          <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
-            <div className="flex shrink-0 flex-wrap items-end gap-3 border-b bg-muted/25 p-3 sm:px-4">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card">
+            <div className="flex shrink-0 flex-wrap items-end gap-3 border-b bg-muted/40 p-3 sm:px-6">
               <div className="grid w-full min-w-0 grid-cols-2 gap-3 sm:w-auto">
                 {COMPARISON_SLOTS.map(({ key, label }) => {
                   const triggerId = `${comparisonId}-${key}`
@@ -225,7 +215,7 @@ export function NoteVersionHistoryDialog({
               </div>
               <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                 {loadEarlier()}
-                <div role="group" aria-label="Comparison view" className="flex shrink-0 items-center rounded-full bg-muted/70 p-0.5">
+                <div role="group" aria-label="Comparison view" className="flex shrink-0 items-center rounded-lg bg-muted p-0.5">
                   <Button
                     type="button"
                     variant="ghost"
@@ -250,7 +240,7 @@ export function NoteVersionHistoryDialog({
                 </div>
               </div>
             </div>
-            <article key={`${comparison.fromVersion}-${comparison.toVersion}-${comparisonView}`} aria-label="Version comparison" className="min-h-0 overflow-y-auto p-4 sm:p-6">
+            <article key={`${comparison.fromVersion}-${comparison.toVersion}-${comparisonView}`} aria-label="Version comparison" className="min-h-0 overflow-y-auto overscroll-contain p-4 [overflow-wrap:anywhere] [scrollbar-width:thin] sm:p-6">
               {fromSnapshot.data && toSnapshot.data ? (
                 <Comparison
                   from={fromSnapshot.data}
@@ -270,8 +260,8 @@ export function NoteVersionHistoryDialog({
             </article>
           </div>
         ) : (
-          <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:grid-rows-1">
-            <div className="max-h-[26dvh] space-y-1 overflow-y-auto rounded-xl border bg-muted/25 p-2 sm:max-h-none" aria-label="Saved versions">
+          <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] sm:grid-cols-[14rem_minmax(0,1fr)] sm:grid-rows-1">
+            <div className="flex min-w-0 gap-2 overflow-auto overscroll-contain border-b bg-muted p-3 [scrollbar-width:thin] sm:flex-col sm:border-r sm:border-b-0" aria-label="Saved versions">
               {versions.map((entry) => (
                 <button
                   key={entry.version}
@@ -282,23 +272,23 @@ export function NoteVersionHistoryDialog({
                     setSelectedVersion(entry.version)
                     restore.reset()
                   }}
-                  className="flex w-full flex-col gap-1 rounded-lg border border-transparent px-3 py-2 text-left hover:bg-accent aria-pressed:border-primary/25 aria-pressed:bg-background aria-pressed:shadow-sm"
+                  className="flex w-44 shrink-0 flex-col gap-1 rounded-lg border border-transparent! px-2.5 py-2 text-left hover:bg-accent aria-pressed:border-primary/50! aria-pressed:bg-secondary aria-pressed:text-secondary-foreground sm:w-full"
                   data-cy={`note-history-version-${entry.version}`}
                 >
-                  <span className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                  <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
                     Version {entry.version}
-                    {entry.version === latestVersion && <Badge variant="secondary">Current</Badge>}
+                    {entry.version === latestVersion && <Badge variant="secondary" className="bg-card px-1.5 text-[11px]">Current</Badge>}
                   </span>
                   <time dateTime={entry.created_at} className="text-xs text-muted-foreground">
                     {new Date(entry.created_at).toLocaleString()}
                   </time>
                 </button>
               ))}
-              {loadEarlier("w-full")}
+              {loadEarlier("shrink-0 sm:w-full")}
             </div>
-            <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card">
               {initialFrom && latest && (
-                <div className="flex shrink-0 justify-end border-b px-3 py-2">
+                <div className="flex shrink-0 justify-end border-b px-4 py-2 sm:px-6">
                   <Button
                     type="button"
                     variant="outline"
@@ -315,18 +305,18 @@ export function NoteVersionHistoryDialog({
                   </Button>
                 </div>
               )}
-              <article key={version} aria-label="Version preview" className="min-h-0 overflow-y-auto p-4 sm:p-6">
+              <article key={version} aria-label="Version preview" className="min-h-0 overflow-y-auto overscroll-contain p-4 [overflow-wrap:anywhere] [scrollbar-width:thin] sm:p-6">
                 {fromSnapshot.data ? (
                   <>
-                    <h3 className="break-words text-xl font-bold">{fromSnapshot.data.title || "Untitled"}</h3>
+                    <h3 className="text-lg font-bold leading-tight tracking-tight sm:text-2xl">{fromSnapshot.data.title || "Untitled"}</h3>
                     {!!fromSnapshot.data.tags?.length && (
-                      <div className="mt-2 flex flex-wrap gap-1">
-                        {fromSnapshot.data.tags.map((tag, index) => <Badge key={index} variant="outline">{tag}</Badge>)}
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {fromSnapshot.data.tags.map((tag, index) => <Badge key={index} variant="secondary" className="max-w-full rounded px-2 py-1 font-medium">{tag}</Badge>)}
                       </div>
                     )}
                     <RenderedNoteContent
                       html={SanitizationService.sanitizeForReading(fromSnapshot.data.description ?? "")}
-                      className={`mt-4 ${NOTE_CONTENT_CLASS}`}
+                      className={`mt-4 border-t pt-4 ${NOTE_CONTENT_CLASS}`}
                     />
                   </>
                 ) : (
@@ -341,7 +331,7 @@ export function NoteVersionHistoryDialog({
         )}
 
         {!comparison && (
-          <DialogFooter className="items-stretch gap-2 sm:items-center sm:space-x-0">
+          <WorkspaceDialogFooter>
             {restore.error && <p role="alert" className="mr-auto text-sm text-destructive">{restore.error instanceof Error ? restore.error.message : "Could not restore this version."}</p>}
             {!restore.error && restoreBlockedReason && <p className="mr-auto text-sm text-muted-foreground">{restoreBlockedReason}</p>}
             <Button
@@ -354,9 +344,9 @@ export function NoteVersionHistoryDialog({
               <ArrowCounterClockwise />
               {restore.isPending ? "Restoring…" : "Restore version"}
             </Button>
-          </DialogFooter>
+          </WorkspaceDialogFooter>
         )}
-      </DialogContent>
+      </WorkspaceDialogContent>
     </Dialog>
   )
 }

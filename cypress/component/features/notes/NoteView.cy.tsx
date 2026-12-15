@@ -90,10 +90,11 @@ describe('NoteView Component', () => {
       />
     )
 
-    cy.contains('Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('@onEdit').should('have.been.called')
 
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('@onDelete').should('have.been.called')
 
     // Test tag interaction if InteractiveTag supports it

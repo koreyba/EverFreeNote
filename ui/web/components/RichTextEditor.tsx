@@ -43,6 +43,7 @@ type RichTextEditorProps = {
   onContentChange?: () => void // Called when content changes (for triggering autosave)
   onImageProcessingChange?: (pending: boolean) => void
   hideToolbar?: boolean
+  adaptiveToolbar?: boolean
   mobileToolbarContainer?: HTMLElement | null
   chunkFocusRequest?: ChunkScrollTarget | null
   onChunkFocusApplied?: (requestId: string) => void
@@ -72,7 +73,7 @@ export type ChunkScrollTarget = {
 }
 
 const RichTextEditor = React.forwardRef<RichTextEditorHandle, RichTextEditorProps>(
-  ({ initialContent, onContentChange, onImageProcessingChange, hideToolbar = false, mobileToolbarContainer = null, chunkFocusRequest = null, onChunkFocusApplied }, ref) => {
+  ({ initialContent, onContentChange, onImageProcessingChange, hideToolbar = false, adaptiveToolbar = false, mobileToolbarContainer = null, chunkFocusRequest = null, onChunkFocusApplied }, ref) => {
     const isMobile = useIsMobile()
     const editorRef = React.useRef<Editor | null>(null)
     const pendingImagesRef = React.useRef(new Set<{ promise: Promise<boolean | null>; cancel: () => void }>())
@@ -379,6 +380,7 @@ const RichTextEditor = React.forwardRef<RichTextEditorHandle, RichTextEditorProp
 
     const toolbar = !hideToolbar && (
       <EditorMenuBar
+        adaptive={adaptiveToolbar}
         compact={isMobile && !!mobileToolbarContainer}
         editor={editor}
         historyState={historyState}
@@ -399,7 +401,7 @@ const RichTextEditor = React.forwardRef<RichTextEditorHandle, RichTextEditorProp
           <EditorContent
             data-cy="editor-content"
             editor={editor}
-            className={`${NOTE_CONTENT_CLASS} flex min-h-16 flex-1 py-4 [&_.ProseMirror]:min-w-0 [&_.ProseMirror]:flex-1`}
+            className={`editor-content ${NOTE_CONTENT_CLASS} flex min-h-16 flex-1 py-4 [&_.ProseMirror]:min-w-0 [&_.ProseMirror]:flex-1`}
           />
         </div>
       </div>

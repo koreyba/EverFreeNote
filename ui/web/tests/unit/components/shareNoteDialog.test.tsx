@@ -84,11 +84,13 @@ describe("ShareNoteDialog", () => {
     expect(chain.insertSelect).toHaveBeenCalled()
     expect(chain.insertSingle).toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy share link" }))
+    const copyButton = screen.getByRole("button", { name: "Copy share link" })
+    expect(copyButton.textContent).toBe("Copy link")
+    fireEvent.click(copyButton)
 
     await waitFor(() => {
       expect(globalThis.navigator.clipboard.writeText).toHaveBeenCalledWith("http://localhost/share/?token=abc123")
-      expect(screen.getByRole("button", { name: "Link copied" })).toBeTruthy()
+      expect(screen.getByRole("button", { name: "Link copied" }).textContent).toBe("Link copied")
     })
   })
 

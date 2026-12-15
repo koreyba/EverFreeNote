@@ -169,7 +169,7 @@ describe('NotesShell: save on exit via like-search list (web)', () => {
 
     // Return to Note 1 and verify saved content is visible
     cy.get('[data-testid="note-card"]').contains('Test Note 1').click()
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', typed)
   })
 
@@ -184,7 +184,7 @@ describe('NotesShell: save on exit via like-search list (web)', () => {
     cy.get('[data-testid="note-card"]').contains('Test Note 2').click()
 
     cy.get('[data-testid="note-card"]').contains('Test Note 1').click()
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', pasted)
   })
 
@@ -200,7 +200,7 @@ describe('NotesShell: save on exit via like-search list (web)', () => {
     cy.get('[data-testid="note-card"]').contains('Test Note 1').click()
 
     // Re-enter edit mode and ensure content is already up to date
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', typed)
   })
 
@@ -211,14 +211,14 @@ describe('NotesShell: save on exit via like-search list (web)', () => {
     cy.mount(<Harness />)
 
     cy.get('[data-cy="editor-content"]').click().type(typed)
-    cy.contains('button', 'Read').click()
+    cy.get('[data-cy="note-read-button"]').click()
 
     // View mode should render the latest content
     cy.contains('Reading')
     cy.contains(typed)
 
     // And switching back to Edit keeps the content
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', typed)
   })
 })

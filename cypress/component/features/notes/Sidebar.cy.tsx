@@ -67,14 +67,14 @@ describe('Sidebar Component', () => {
     cy.contains('EverFreeNote').should('be.visible')
     cy.contains('test@example.com').should('be.visible')
     cy.contains('New Note').should('be.visible')
-    cy.contains('0 of 0 notes').should('be.visible')
+    cy.get('[title="0 of 0 notes"]').should('be.visible')
     cy.get('[data-testid="note-list"]').should('be.visible')
   })
 
   it('shows provided displayed/total counts', () => {
     cy.mount(wrapWithProvider(<Sidebar {...createBaseProps()} notesDisplayed={5} notesTotal={12} />))
 
-    cy.contains('5 of 12 notes').should('be.visible')
+    cy.get('[title="5 of 12 notes"]').should('be.visible')
   })
 
   it('does not render legacy Select Notes button when selection mode is off', () => {
@@ -88,14 +88,14 @@ describe('Sidebar Component', () => {
   it('shows only the known displayed count when the total is unavailable', () => {
     cy.mount(wrapWithProvider(<Sidebar {...createBaseProps()} notesDisplayed={5} notesTotal={undefined} />))
 
-    cy.contains('5 notes shown').should('be.visible')
+    cy.get('[title="5 notes shown"]').should('be.visible')
   })
 
   it('opens search panel when trigger is clicked', () => {
     const onOpenSearch = cy.spy().as('onOpenSearch')
     cy.mount(wrapWithProvider(<Sidebar {...createBaseProps()} onOpenSearch={onOpenSearch} />))
 
-    cy.contains('Click to search').click()
+    cy.contains('Search notes').click()
     cy.get('@onOpenSearch').should('have.been.calledOnce')
   })
 
@@ -114,7 +114,7 @@ describe('Sidebar Component', () => {
     const onClearTagFilter = cy.spy().as('onClearTagFilter')
     cy.mount(wrapWithProvider(<Sidebar {...createBaseProps()} filterByTag="work" onClearTagFilter={onClearTagFilter} />))
 
-    cy.contains('Click to search').should('be.visible')
+    cy.contains('Search notes').should('be.visible')
     cy.contains('Search in "work" notes...').should('not.exist')
     cy.get('@onClearTagFilter').should('not.have.been.called')
   })

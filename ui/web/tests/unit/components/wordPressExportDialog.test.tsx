@@ -67,6 +67,8 @@ describe('WordPressExportDialog', () => {
     renderDialog()
 
     expect(screen.getByRole('heading', { name: 'Export to WordPress' })).toBeTruthy()
+    expect(screen.getByText(/publishes the post immediately/)).toBeTruthy()
+    expect(screen.getByLabelText('Tags for export')).toBe(screen.getByPlaceholderText('Add tag'))
     expect(screen.getByDisplayValue('Café Notes')).toBeTruthy()
     expect(screen.getByDisplayValue('cafe-notes')).toBeTruthy()
     expect(screen.getByText('Loading categories...')).toBeTruthy()

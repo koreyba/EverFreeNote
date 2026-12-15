@@ -39,7 +39,9 @@ describe('Durable offline notes in the shared Android UI', { retries: 0 }, () =>
     cy.get('.tiptap').type('Keep this saved text')
     cy.get('[data-cy="note-read-button"]').click()
     cy.get('[data-cy="note-edit-button"]').should('be.visible')
-    cy.get('[data-cy="note-delete-button"]').should('exist')
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').should('be.visible')
+    cy.press(Cypress.Keyboard.Keys.ESC)
     cy.contains('Keep this saved text').should('be.visible')
     cy.then(() => webOfflineStorageAdapter.loadNotes()).should(notes => {
       expect(notes).to.have.length(1)
@@ -98,10 +100,10 @@ describe('Durable offline notes in the shared Android UI', { retries: 0 }, () =>
     })
     cy.get('[data-sonner-toast][data-type="error"]').should('not.exist')
     cy.then(() => dispatchAppBack())
-    cy.contains('Saved without internet').should('be.visible')
+    cy.contains('[data-testid="note-card"]', 'Saved without internet').should('be.visible')
     // Remount the complete app with a fresh query cache; only browser storage survives.
     mountApp()
-    cy.contains('Saved without internet').should('be.visible').click()
+    cy.get('[aria-label="Note title"]').should('be.visible').and('have.value', 'Saved without internet')
     cy.contains('My offline text').should('be.visible')
     cy.then(() => webOfflineStorageAdapter.getQueue()).should(queue => {
       expect(queue, JSON.stringify(queue)).to.have.length(1)
@@ -136,7 +138,8 @@ describe('Durable offline notes in the shared Android UI', { retries: 0 }, () =>
       win.dispatchEvent(new win.Event('offline'))
     })
     cy.get('[data-testid="device-sync-status"]').should('contain.text', 'Offline')
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
     cy.get('[role="alertdialog"]').should('not.exist')
     // The dialog closes on click; the reading pane clears only after durable deletion.

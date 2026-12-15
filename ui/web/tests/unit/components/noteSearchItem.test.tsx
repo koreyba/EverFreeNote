@@ -120,12 +120,12 @@ describe('NoteSearchItem', () => {
   })
 
   it.each([
-    [0.9, 'border-l-emerald-500', '90%'],
-    [0.7, 'border-l-amber-500', '70%'],
-    [0.4, 'border-l-border', '40%'],
-  ])('renders score styling at %s', (score, className, label) => {
+    [0.9, 'high', '90%'],
+    [0.7, 'medium', '70%'],
+    [0.4, 'low', '40%'],
+  ])('renders score styling at %s', (score, tier, label) => {
     render(<NoteSearchItem group={makeGroup({ topScore: score })} onOpenInContext={jest.fn()} />)
-    expect(screen.getByRole('article').className).toContain(className)
+    expect(screen.getByText(label).dataset.match).toBe(tier)
     expect(screen.getByText(label)).toBeTruthy()
   })
 

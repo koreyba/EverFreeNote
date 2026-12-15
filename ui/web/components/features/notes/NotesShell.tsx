@@ -80,6 +80,7 @@ export function NotesShell({ controller }: NotesShellProps) {
 
   const router = useRouter()
   const isMobile = useIsMobile()
+  const [focusMode, setFocusMode] = React.useState(false)
   const { supabase, getSessionSnapshot } = useSupabase()
   const trashQueryClient=useQueryClient()
   const [trashRevision,setTrashRevision]=React.useState(0)
@@ -450,6 +451,28 @@ export function NotesShell({ controller }: NotesShellProps) {
     setIsSearchPanelOpen(true)
   }, [activeMainView, hideNotePane, isMobile, isSearchPanelOpen, setActiveMainView, setIsSearchPanelOpen, showEditor, tagMutationInProgress])
 
+  React.useEffect(() => {
+    if (isMobile || isSearchPanelOpen || activeMainView !== "notes" || !showEditor) setFocusMode(false)
+  }, [isMobile, isSearchPanelOpen, activeMainView, showEditor])
+
+  React.useEffect(() => {
+    if (isMobile || activeMainView !== "notes") return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]')) return
+      if (event.key === "Escape") {
+        if (focusMode) setFocusMode(false)
+        else if (isSearchPanelOpen) setIsSearchPanelOpen(false)
+      }
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.code === "KeyK") {
+        event.preventDefault()
+        setFocusMode(false)
+        void handleOpenSearchPanel()
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [activeMainView, focusMode, handleOpenSearchPanel, isMobile, isSearchPanelOpen, setIsSearchPanelOpen])
+
   const handleSelectMainView = React.useCallback(async (view: "notes" | "tags" | "trash") => {
     if (tagMutationInProgress) return
     if (view === "tags" && controller.prepareTagManagement && !(await controller.prepareTagManagement())) return
@@ -539,6 +562,7 @@ export function NotesShell({ controller }: NotesShellProps) {
     <MobileWorkspace
       viewKey={`${activeMainView}:${activeTabId}:${selectedNote?.id ?? "list"}:${isEditing}:${isSearchPanelOpen}`}
       className="flex h-[100dvh] max-h-[100dvh] min-h-[100svh] bg-muted/20 overflow-hidden relative"
+      data-focus={focusMode}
       data-testid="notes-shell"
     >
       {/* Main Navigation Rail (Desktop Dock & Mobile Bottom Bar) */}
@@ -587,6 +611,7 @@ export function NotesShell({ controller }: NotesShellProps) {
       ) : (
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <DeviceSyncStatus isOffline={isOffline} pendingCount={pendingCount} failedCount={failedCount} syncStateReady={syncStateReady} storageReadError={storageReadError} legacyUnverifiedCount={legacyUnverifiedCount} unqueuedLocalCount={unqueuedLocalCount} unavailableRemoteEdits={unavailableRemoteEdits} legacyClaimBlocked={legacyClaimBlocked} localCleanupCount={localCleanupCount} onRetryLocalDeletion={() => void retryLocalDeletion?.()} restoredNoteCheck={restoredNoteCheck} onRetryRestoredNoteCheck={retryRestoredNoteCheck} onRetryLocalVerification={() => void retryLocalVerification?.()} />
+          <div className="relative flex min-h-0 flex-1 flex-col">
           <MobileNotesTabMenu
             tabs={tabs}
             activeTabId={activeTabId}
@@ -630,7 +655,7 @@ export function NotesShell({ controller }: NotesShellProps) {
               noteListLayout={noteListLayout}
               onChangeNoteListLayout={handleChangeNoteListLayout}
               onOpenSearch={() => void handleOpenSearchPanel()}
-              className={cn((showEditor || isSearchPanelOpen) ? "hidden md:flex" : "w-full")}
+              className={isSearchPanelOpen ? "hidden md:hidden" : showEditor ? "hidden md:flex" : "w-full"}
               data-testid="sidebar-container"
             >
               <ListPane controller={controller} layout={noteListLayout} />
@@ -653,9 +678,12 @@ export function NotesShell({ controller }: NotesShellProps) {
                 "flex-1 flex min-h-0 min-w-0 flex-col h-full overflow-hidden",
                 !showEditor ? "hidden md:flex" : "w-full"
               )}
+              data-note-workspace
               data-testid="editor-container"
             >
               <NotesTabStrip
+                focusMode={focusMode}
+                onToggleFocus={showEditor ? () => setFocusMode(current => !current) : undefined}
                 tabs={tabs}
                 activeTabId={activeTabId}
                 addTabDisabled={!workspaceHydrated || !canAddTab || splitOpening || Boolean(pendingSplit)}
@@ -685,6 +713,7 @@ export function NotesShell({ controller }: NotesShellProps) {
                       key={tabId}
                       aria-label={displayedSplit ? `${label === "left" ? "Left" : "Right"} note pane` : undefined}
                       data-testid={displayedSplit ? `split-pane-${label}` : undefined}
+                      data-split-pane={displayedSplit ? label : undefined}
                       data-active-pane={active ? "true" : undefined}
                       data-drop-target={dropTarget === tabId ? "true" : undefined}
                       onDragOverCapture={event => {
@@ -740,6 +769,7 @@ export function NotesShell({ controller }: NotesShellProps) {
                 })}
               </div>
             </main>
+          </div>
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { ExportSelectionDialog } from '@/components/ExportSelectionDialog'
 import { useSupabase } from '@ui/web/providers/SupabaseProvider'
@@ -17,7 +17,7 @@ const notes = [
   {
     id: 'note-1',
     title: 'Shopping list',
-    description: '<p>Buy milk</p>',
+    description: '<p>Buy</p><p>milk</p>',
     updated_at: '2024-01-02T00:00:00.000Z',
     tags: ['home', 'errands', 'weekly', 'extra'],
   },
@@ -112,6 +112,21 @@ describe('ExportSelectionDialog', () => {
     expectSelectionSummary('Selected: 0 of 2')
   })
 
+  it('discards an old page when the dialog is closed and reopened', async () => {
+    let finish!: (page: unknown) => void
+    mockGetNotes.mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+      .mockResolvedValueOnce({ notes, totalCount: 2, hasMore: false })
+    const { rerender } = renderDialog()
+    await waitFor(() => expect(mockGetNotes).toHaveBeenCalledTimes(1))
+    const { signal } = mockGetNotes.mock.calls[0][1]
+    rerender(<ExportSelectionDialog open={false} onOpenChange={jest.fn()} onExport={jest.fn()} />)
+    expect(signal.aborted).toBe(true)
+    rerender(<ExportSelectionDialog open onOpenChange={jest.fn()} onExport={jest.fn()} />)
+    await screen.findByText('Shopping list')
+    await act(async () => { finish({ notes, totalCount: 2, hasMore: false }) })
+    expect(screen.getAllByRole('checkbox')).toHaveLength(2)
+  })
+
   it('loads another page on a near-bottom scroll and uses the next cursor', async () => {
     mockGetNotes
       .mockResolvedValueOnce({ notes: [notes[0]], totalCount: 2, hasMore: true, nextCursor: 7 })
@@ -128,7 +143,7 @@ describe('ExportSelectionDialog', () => {
     })
     fireEvent.scroll(scrollContainer!)
 
-    await waitFor(() => expect(mockGetNotes).toHaveBeenCalledWith('user-1', { page: 7, pageSize: 50 }))
+    await waitFor(() => expect(mockGetNotes).toHaveBeenCalledWith('user-1', { page: 7, pageSize: 50, signal: expect.any(AbortSignal) }))
     expect(await screen.findByText('Travel plans')).toBeTruthy()
   })
 

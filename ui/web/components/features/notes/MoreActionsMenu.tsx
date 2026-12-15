@@ -50,7 +50,7 @@ export function MoreActionsMenu({
     <>
       <DropdownMenu open={moreMenuOpen} onOpenChange={setMoreMenuOpen} modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button ref={moreActionsButton} variant="ghost" size="icon" className="h-11 w-11 rounded-xl shadow-none md:h-9 md:w-9" data-cy="note-more-button" aria-label="More actions">
+          <Button ref={moreActionsButton} variant="ghost" size="icon" className="note-more-button h-11 w-11 rounded-xl shadow-none md:h-9 md:w-9" data-cy="note-more-button" aria-label="More actions" title="More actions">
             <MoreHorizontal className="w-4 h-4" />
           </Button>
         </DropdownMenuTrigger>
@@ -93,8 +93,9 @@ export function MoreActionsMenu({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem
+                data-cy="delete-note-menu-item"
                 onClick={onDelete}
-                className="text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/20"
+                className="text-destructive focus:text-destructive focus:bg-destructive/10 dark:text-red-400 dark:focus:text-red-300"
               >
                 <Trash2 />
                 Delete note

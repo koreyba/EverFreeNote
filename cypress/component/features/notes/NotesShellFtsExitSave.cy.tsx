@@ -194,7 +194,7 @@ describe('NotesShell: save on exit via FTS click (web)', () => {
 
     // Return to Note 1 via FTS and verify saved content is visible
     cy.get('[data-testid="note-card"]').contains('Note 1').click()
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', typed)
   })
 
@@ -209,7 +209,7 @@ describe('NotesShell: save on exit via FTS click (web)', () => {
     cy.get('[data-testid="note-card"]').contains('Note 2').click()
 
     cy.get('[data-testid="note-card"]').contains('Note 1').click()
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', pasted)
   })
 
@@ -225,7 +225,7 @@ describe('NotesShell: save on exit via FTS click (web)', () => {
     cy.get('[data-testid="note-card"]').contains('Note 1').click()
 
     // First click should already reflect saved content when re-entering edit
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', typed)
   })
 
@@ -236,12 +236,12 @@ describe('NotesShell: save on exit via FTS click (web)', () => {
     cy.mount(<Harness />)
 
     cy.get('[data-cy="editor-content"]').click().type(typed)
-    cy.contains('button', 'Read').click()
+    cy.get('[data-cy="note-read-button"]').click()
 
     cy.contains('Reading')
     cy.contains(typed)
 
-    cy.contains('button', 'Edit').click()
+    cy.get('[data-cy="note-edit-button"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', typed)
   })
 })

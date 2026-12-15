@@ -32,6 +32,8 @@ describe('TagsPage Component', () => {
     )
 
     expect(screen.getByText('Tag Management')).toBeTruthy()
+    expect(screen.getByRole('searchbox', { name: 'Search tags' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'All', pressed: true })).toBeTruthy()
     expect(screen.getByText('react')).toBeTruthy()
     expect(screen.getByText('(2)')).toBeTruthy()
   })

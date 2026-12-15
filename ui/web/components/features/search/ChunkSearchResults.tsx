@@ -22,7 +22,7 @@ export function ChunkSearchResults({
 }: ChunkSearchResultsProps) {
   if (chunks.length === 0) {
     return (
-      <div className="rounded-lg border border-border/60 bg-muted/20 px-3 py-4">
+      <div className="rounded-xl border border-input bg-card px-4 py-4">
         <p className="text-xs leading-relaxed text-muted-foreground">
           No results. Lower the precision slider or use the <span className="font-medium">...</span> menu on a note to index it.
         </p>
@@ -31,7 +31,7 @@ export function ChunkSearchResults({
   }
 
   return (
-    <div className="flex flex-col gap-2" role="list" aria-label="Chunk search results">
+    <div className="flex flex-col gap-2.5" role="list" aria-label="Chunk search results">
       {chunks.map((chunk) => (
         <ChunkSearchItem
           key={`${chunk.noteId}-${chunk.chunkIndex}`}

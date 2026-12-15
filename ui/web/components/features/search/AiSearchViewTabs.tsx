@@ -81,13 +81,13 @@ export function AiSearchViewTabs({
           if (disabled) return
           if (v === 'note' || v === 'chunk') onChange(v)
         }}
-        className="justify-start gap-1"
+        className="justify-start gap-0.5 rounded-lg bg-muted p-0.5"
         aria-label="Result view mode"
       >
         <ToggleGroupItem
           data-testid="ai-search-view-tab-note"
           value="note"
-          className="text-xs h-6 px-2.5 rounded-full data-[disabled=true]:opacity-50 data-[disabled=true]:cursor-not-allowed"
+          className="h-9 min-w-0 rounded-md px-2 text-xs md:h-7 data-[state=on]:bg-card data-[state=on]:text-secondary-foreground data-[state=on]:shadow-sm data-[disabled=true]:opacity-50 data-[disabled=true]:cursor-not-allowed"
           aria-label="Note view"
           aria-disabled={disabled}
           data-disabled={disabled ? 'true' : undefined}
@@ -100,7 +100,7 @@ export function AiSearchViewTabs({
         <ToggleGroupItem
           data-testid="ai-search-view-tab-chunk"
           value="chunk"
-          className="text-xs h-6 px-2.5 rounded-full data-[disabled=true]:opacity-50 data-[disabled=true]:cursor-not-allowed"
+          className="h-9 min-w-0 rounded-md px-2 text-xs md:h-7 data-[state=on]:bg-card data-[state=on]:text-secondary-foreground data-[state=on]:shadow-sm data-[disabled=true]:opacity-50 data-[disabled=true]:cursor-not-allowed"
           aria-label="Chunk view"
           aria-disabled={disabled}
           data-disabled={disabled ? 'true' : undefined}

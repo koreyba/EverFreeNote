@@ -31,10 +31,12 @@ describe('Mobile content layout', { retries: 0 }, () => {
       cy.viewport(width, 844)
       cy.document().then((doc) => { doc.documentElement.style.fontSize = `${fontSize}px` })
       cy.mount(
-        <div style={{ height: 650, width }}>
-          <NoteList notes={notes} layout="grid" selectionMode={selectionMode} isLoading={false} height={650} width={width}
-            onSelectNote={cy.stub()} onToggleSelect={cy.stub()} onDeleteNote={cy.stub()}
-            onTagClick={cy.stub()} onLoadMore={cy.stub()} hasMore={false} isFetchingNextPage={false} />
+        <div data-compact style={{ height: 650, width }}>
+          <div className="notes-sidebar-list">
+            <NoteList notes={notes} layout="grid" selectionMode={selectionMode} isLoading={false} height={650} width={width}
+              onSelectNote={cy.stub()} onToggleSelect={cy.stub()} onDeleteNote={cy.stub()}
+              onTagClick={cy.stub()} onLoadMore={cy.stub()} hasMore={false} isFetchingNextPage={false} />
+          </div>
         </div>
       )
       cy.get('[data-testid="note-card"]').should('have.length', 6).should(($cards) => {
@@ -45,7 +47,7 @@ describe('Mobile content layout', { retries: 0 }, () => {
         expect(nextRow.top, 'gap between rows').to.be.greaterThan(first.bottom)
       })
       cy.get('[data-testid="note-card"]').each(($card) => {
-        cy.wrap($card).contains('p', '05.11.2026').should('be.visible').should(($date) => {
+        cy.wrap($card).find('time[datetime="2026-11-05T10:00:00Z"][title="05.11.2026"]').should('be.visible').and('not.be.empty').should(($date) => {
           const card = $card[0].getBoundingClientRect()
           const date = $date[0].getBoundingClientRect()
           const range = $date[0].ownerDocument.createRange()
@@ -86,7 +88,7 @@ describe('Mobile content layout', { retries: 0 }, () => {
     })
     cy.get('@loadMore').should('have.been.calledOnce')
     cy.get('@checkNotes').should('have.been.calledOnce')
-    cy.get('[data-testid="tags-page"]').scrollTo('top')
+    cy.get('[data-testid="tags-page"]').scrollTo('top', { ensureScrollable: false })
     cy.screenshot('tags-coverage-320')
   })
 

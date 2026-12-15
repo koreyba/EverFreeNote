@@ -513,7 +513,7 @@ export const NoteEditor = React.memo(React.forwardRef<NoteEditorHandle, NoteEdit
   // and pushes the trailing action off the edge.
   return (
     <div
-      ref={editorRootRef}
+      ref={editorRootRef} data-page="editing"
       className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-card"
       onKeyDown={(event) => {
         if (expanded && event.key === "Escape" && !event.defaultPrevented) {
@@ -529,14 +529,14 @@ export const NoteEditor = React.memo(React.forwardRef<NoteEditorHandle, NoteEdit
       <div
         ref={headerRef}
         data-mobile-editor-chrome
-        className="relative shrink-0 md:absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-2 border-b border-border/40 bg-card/95 px-3 py-2 backdrop-blur-md md:px-5 md:py-3"
+        className="note-actions relative shrink-0 md:absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-2 border-b border-border/40 bg-card/95 px-3 py-2 backdrop-blur-md md:px-5 md:py-3"
       >
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {onBack && (
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 shrink-0 rounded-xl shadow-none md:hidden"
+              className="note-back-button h-11 w-11 shrink-0 rounded-xl shadow-none md:hidden"
               onClick={onBack}
               data-cy="note-back-button"
               aria-label="Back"
@@ -563,21 +563,20 @@ export const NoteEditor = React.memo(React.forwardRef<NoteEditorHandle, NoteEdit
               variant="ghost"
               size="sm"
               data-cy="note-read-button"
-              aria-label="Read"
+              aria-label="Read" title="Read"
               disabled={isSaving || readPending}
-              className="h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
+              className="note-read-button h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
             >
               <Eye className="w-3.5 h-3.5 md:mr-1.5" />
-              <span className="hidden md:inline">Read</span>
             </Button>
             <Button
               variant="ghost"
               size="sm"
               disabled={isSaving || isBodyEmpty}
               data-cy="note-copy-button"
-              aria-label="Copy note"
+              aria-label="Copy note" title={copied ? "Copied" : "Copy note"}
               onClick={handleCopy}
-              className="h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
+              className="note-copy-button h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5 md:mr-1.5 text-emerald-600" />
@@ -588,14 +587,14 @@ export const NoteEditor = React.memo(React.forwardRef<NoteEditorHandle, NoteEdit
             </Button>
             <Button
               onClick={handleSave}
+              variant="ghost"
               size="sm"
               data-cy="note-save-button"
-              aria-label="Save"
+              aria-label="Save" title="Save"
               disabled={isSaving || readPending || imageProcessing}
-              className="h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
+              className="note-save-button h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
             >
-              <SaveIcon className="w-3.5 h-3.5 md:hidden" />
-              <span className="hidden md:inline">Save</span>
+              <SaveIcon className="w-4 h-4" />
             </Button>
             {showMoreMenu && (
               <MoreActionsMenu
@@ -612,8 +611,9 @@ export const NoteEditor = React.memo(React.forwardRef<NoteEditorHandle, NoteEdit
           ) : (showSaving || isSaving || readPending) ? (
             <div role="status" aria-live="polite" className="text-[10px] text-muted-foreground font-medium">Saving...</div>
           ) : lastSavedAt ? (
-            <div className="text-[10px] text-muted-foreground font-medium">
-              Last local save (any note): {new Date(lastSavedAt).toLocaleTimeString()}
+            <div className="last-saved text-[10px] text-muted-foreground font-medium" title={"Last local save (any note): "+new Date(lastSavedAt).toLocaleTimeString()}>
+              <Check aria-hidden="true" />
+              <span className="sr-only">Last local save (any note): {new Date(lastSavedAt).toLocaleTimeString()}</span>
             </div>
           ) : null}
         </div>
@@ -683,6 +683,7 @@ export const NoteEditor = React.memo(React.forwardRef<NoteEditorHandle, NoteEdit
         </div>
         <div ref={bodyRef} className="note-document-width mt-4 flex flex-1 flex-col">
           <RichTextEditor
+            adaptiveToolbar
             key={`editor-${editorSessionKey}`}
             ref={editorRef}
             mobileToolbarContainer={mobileToolbarContainer}

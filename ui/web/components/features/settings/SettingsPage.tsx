@@ -9,7 +9,6 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { cn } from "@ui/web/lib/utils"
-import { selectableSurfaceIconClasses, selectableSurfaceStateClasses } from "@ui/web/lib/selectableSurfaceStyles"
 import { useNoteAuth } from "@ui/web/hooks/useNoteAuth"
 import { useGuardedSignOut } from "@ui/web/hooks/useGuardedSignOut"
 import { useSupabase } from "@ui/web/providers/SupabaseProvider"
@@ -266,33 +265,33 @@ export function SettingsPage() {
         onOpenSearch={handleNavOpenSearch}
         onOpenSettings={() => { /* Settings is already open on this route. */ }}
       />
-      <main className="flex-1 h-full bg-muted/20 px-3 py-3 sm:px-4 sm:py-5 md:px-6 md:py-6 overflow-y-auto pb-24 md:pb-6">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 md:gap-4">
-        <div className="rounded-3xl border border-border/40 bg-background/95 shadow-sm">
-          <div className="border-b border-border/40 px-4 py-4 sm:px-5 md:px-6">
-            <div className="grid grid-cols-[auto_1fr_auto] items-start gap-3 md:items-center">
+      <main className="min-w-0 flex-1 h-full bg-muted overflow-y-auto pb-10">
+      <div className="mx-auto flex max-w-6xl flex-col">
+        <div className="min-h-full">
+          <div className="px-4 pt-4 sm:px-6 md:px-8 md:pt-8">
+            <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
               <Button
                 variant="outline"
                 size="icon"
                 onClick={handleExit}
                 aria-label="Back"
-                className="shrink-0 rounded-full shadow-sm hover:bg-muted/50 transition-all"
+                className="shrink-0 rounded-lg shadow-none md:hidden"
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>
 
               <div className="min-w-0">
-                <h1 className="text-[2rem] font-semibold tracking-tight">Settings</h1>
+                <h1 className="text-2xl md:text-[28px] font-semibold tracking-tight">Settings</h1>
               </div>
 
               <div className="flex items-center gap-2 justify-self-end">
-                <ThemeToggle />
+                <div className="md:hidden"><ThemeToggle /></div>
                 <Button
                   variant="outline"
                   size="icon"
                   onClick={handleExit}
                   aria-label="Close settings"
-                  className="hidden rounded-full shadow-sm hover:bg-muted/50 transition-all md:inline-flex"
+                  className="hidden rounded-lg shadow-none md:inline-flex"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -300,51 +299,31 @@ export function SettingsPage() {
             </div>
           </div>
 
-          <div className="grid gap-0 md:grid-cols-[280px_minmax(0,1fr)]">
-            <aside className="hidden border-b p-3 md:block md:border-b-0 md:border-r md:p-4">
-              <div className="flex gap-2 pb-0 md:flex-col">
-                {SETTINGS_TABS.map((tab) => {
-                  const Icon = tab.icon
-                  const isActive = tab.id === activeDefinition.id
+          <div className="grid gap-5 md:grid-cols-[210px_minmax(0,1fr)] lg:grid-cols-[238px_minmax(0,1fr)] md:p-8">
+            <nav aria-label="Settings sections" className="hidden self-start md:sticky md:top-6 md:grid md:gap-1">
+              {SETTINGS_TABS.map((tab) => {
+                const Icon = tab.icon
+                const isActive = tab.id === activeDefinition.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    title={tab.description}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => handleSelectTab(tab.id)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-3 rounded-lg px-3 text-left text-sm font-medium transition-colors",
+                      isActive ? "bg-secondary text-secondary-foreground font-semibold" : "text-muted-foreground hover:bg-card hover:text-foreground"
+                    )}
+                  >
+                    <Icon className="size-[19px] shrink-0" />
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </nav>
 
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => handleSelectTab(tab.id)}
-                      className={cn(
-                        "w-full rounded-2xl border px-4 py-3 text-left transition-colors",
-                        isActive ? selectableSurfaceStateClasses.active : selectableSurfaceStateClasses.idleCard
-                      )}
-                    >
-                      <div className="flex items-start gap-3">
-                        <span
-                          className={cn(
-                            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
-                            isActive ? selectableSurfaceIconClasses.active : selectableSurfaceIconClasses.idle
-                          )}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <div className="text-sm font-medium leading-tight">{tab.label}</div>
-                          <div
-                            className={cn(
-                              "mt-1 text-xs",
-                              isActive ? "text-foreground/70" : "text-muted-foreground"
-                            )}
-                          >
-                            {tab.description}
-                          </div>
-                        </div>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-            </aside>
-
-            <section className="min-w-0 p-4 sm:p-5 md:p-8">
+            <section className="min-w-0 p-4 sm:p-6 md:p-0">
               <div className={cn("min-w-0", activeDefinition.id === "ai-index" ? "max-w-5xl" : "max-w-3xl")}>
                 <div className="mb-5 md:hidden">
                   <div
@@ -364,8 +343,8 @@ export function SettingsPage() {
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleSelectTab(tab.id)}
                           className={cn(
-                            "shrink-0 rounded-xl border px-4 py-2 text-sm font-medium transition-colors",
-                            isActive ? selectableSurfaceStateClasses.active : selectableSurfaceStateClasses.idlePill
+                            "shrink-0 rounded-lg px-3 h-11 text-sm font-medium transition-colors",
+                            isActive ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:bg-card"
                           )}
                         >
                           {tab.label.replace(" settings", "")}
@@ -392,13 +371,13 @@ export function SettingsPage() {
                 </div>
 
                 {showTabHero ? (
-                  <div className="mb-5 md:mb-8">
+                  <div className="mb-5">
                     <div className="flex items-start gap-3">
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border bg-muted/40">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                         <ActiveIcon className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{activeDefinition.label}</h2>
+                        <h2 className="text-xl font-semibold tracking-tight">{activeDefinition.label}</h2>
                         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{activeDefinition.description}</p>
                       </div>
                     </div>
@@ -406,7 +385,7 @@ export function SettingsPage() {
                 ) : (
                   <h2 className="sr-only">{activeDefinition.label}</h2>
                 )}
-                <div className="rounded-3xl border bg-card p-4 shadow-sm sm:p-5 md:p-6">
+                <div className="min-w-0">
                   {activeDefinition.id === "wordpress" ? (
                     <WordPressSettingsPanel />
                   ) : null}
@@ -471,7 +450,7 @@ function ActionSection({
 }) {
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border bg-muted/30 p-4">
+      <div className="rounded-xl border bg-card p-5">
         <h3 className="text-base font-semibold">{title}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{description}</p>
       </div>

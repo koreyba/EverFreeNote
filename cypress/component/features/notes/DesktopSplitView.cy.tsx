@@ -181,7 +181,7 @@ describe('Desktop split view', { retries: 0 }, () => {
       })
     })
     cy.viewport(1200, 800)
-    cy.get('[data-testid="split-pane-right"] [data-cy="note-delete-button"]').then($button => {
+    cy.get('[data-testid="split-pane-right"] [data-cy="note-more-button"]').then($button => {
       const button = $button[0].getBoundingClientRect()
       cy.get('[data-testid="split-pane-right"]').then($pane => {
         expect(button.right).to.be.at.most($pane[0].getBoundingClientRect().right)
@@ -211,7 +211,7 @@ describe('Desktop split view', { retries: 0 }, () => {
     openTwoNotes()
     cy.viewport(1080, 800)
     cy.get('[data-testid="split-pane-right"]').should('be.visible')
-    cy.get('[data-testid="split-pane-right"] [data-cy="note-delete-button"]').then($button => {
+    cy.get('[data-testid="split-pane-right"] [data-cy="note-more-button"]').then($button => {
       cy.get('[data-testid="split-pane-right"]').then($pane => {
         expect($button[0].getBoundingClientRect().right).to.be.at.most($pane[0].getBoundingClientRect().right)
       })
@@ -700,7 +700,7 @@ describe('Desktop split view', { retries: 0 }, () => {
     cy.then(() => webOfflineStorageAdapter.loadNotes()).should(cached => {
       expect(cached.find(note => note.id === 'second')?.title).to.equal('Latest tab edit')
     })
-    cy.get('[data-cy="workspace-tab-close"]').last().click()
+    cy.get('[data-cy="workspace-tab-close"]').last().focus().should('be.visible').click()
     cy.get('[data-tab-id] [data-cy="workspace-tab"]').should('have.length', 1)
     cy.then(() => webOfflineStorageAdapter.loadNotes()).should(cached => {
       expect(cached.find(note => note.id === 'second')?.title).to.equal('Latest tab edit')
@@ -1000,7 +1000,7 @@ describe('Desktop split view', { retries: 0 }, () => {
       const writes = queue.filter(item => item.noteId === 'second').sort((a, b) => a.clientUpdatedAt.localeCompare(b.clientUpdatedAt))
       expect(writes[writes.length - 1]?.payload?.tags).to.deep.equal(['third', 'second'])
     })
-    cy.get('[data-cy="workspace-tab-close"][aria-label="Close First version"]').click()
+    cy.get('[data-cy="workspace-tab-close"][aria-label="Close First version"]').focus().should('be.visible').click()
     cy.get('[role="alertdialog"]').should('not.exist')
     // A fresh workspace without sessionStorage must recover from the offline cache.
     cy.mount(<></>)

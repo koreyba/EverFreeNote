@@ -9,7 +9,7 @@ describe('Input Component', () => {
     cy.get('[data-cy="default-input"]').should('have.class', 'flex')
     cy.get('[data-cy="default-input"]').should('have.class', 'h-9')
     cy.get('[data-cy="default-input"]').should('have.class', 'w-full')
-    cy.get('[data-cy="default-input"]').should('have.class', 'rounded-md')
+    cy.get('[data-cy="default-input"]').should('have.class', 'rounded-lg')
   })
 
   it('handles different input types', () => {

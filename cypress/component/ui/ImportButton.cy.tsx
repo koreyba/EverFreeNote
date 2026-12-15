@@ -139,7 +139,7 @@ describe('ImportButton', () => {
       </SupabaseTestProvider>
     )
     cy.contains('Import .enex file').click()
-    cy.contains('Drag and drop .enex files').should('be.visible')
+    cy.contains('[role=dialog]', 'Drag & drop .enex files').should('be.visible')
   })
 
   it('performs import successfully', () => {

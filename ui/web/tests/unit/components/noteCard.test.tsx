@@ -196,14 +196,14 @@ describe('NoteCard', () => {
   })
 
   it.each([
-    [0.9, 'border-l-emerald-500', '90%'],
-    [0.7, 'border-l-amber-500', '70%'],
-    [0.4, 'border-l-border', '40%'],
-  ])('renders search rank styling for %s', (rank, accentClass, score) => {
+    [0.9, 'high', '90%'],
+    [0.7, 'medium', '70%'],
+    [0.4, 'low', '40%'],
+  ])('renders search rank styling for %s', (rank, tier, score) => {
     const searchNote = makeNote({ headline: '<b>Highlighted</b> headline', rank }) as SearchResult
     renderCard({ note: searchNote, variant: 'search' })
 
-    expect(screen.getByTestId('note-card').className).toContain(accentClass)
+    expect(screen.getByText(score).dataset.match).toBe(tier)
     expect(screen.getByText(score)).toBeTruthy()
     expect(screen.getByText('Highlighted headline')).toBeTruthy()
   })
@@ -224,5 +224,16 @@ describe('NoteCard', () => {
 
     expect(screen.getByText('+1')).toBeTruthy()
     expect(screen.queryByText('six')).toBeNull()
+  })
+  it.each([
+    ['list', '+3', 'four, five, six'],
+    ['grid', '+4', 'three, four, five, six'],
+  ] as const)('keeps the date, tag filters and overflow count in %s', (layout, overflow, tags) => {
+    const { onClick, onTagClick } = renderCard({ layout })
+    expect(screen.getByTestId('note-card').querySelector('time')?.dateTime).toBe(makeNote().updated_at)
+    expect(screen.getByText(overflow).title).toBe(tags)
+    fireEvent.click(screen.getByRole('button', { name: 'two' }))
+    expect(onTagClick).toHaveBeenCalledWith('two')
+    expect(onClick).not.toHaveBeenCalled()
   })
 })

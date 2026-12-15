@@ -41,7 +41,8 @@ function openNote(title: string) {
 }
 function back() { cy.get('[data-cy="note-back-button"]').click() }
 function deleteSingle() {
-  cy.get('[data-cy="note-delete-button"]').click()
+  cy.get('[data-cy="note-more-button"]').click()
+  cy.get('[data-cy="delete-note-menu-item"]').click()
   cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
   cy.get('[role="alertdialog"]').should('not.exist')
 }
@@ -196,7 +197,8 @@ describe('Local cleanup after server deletion', { retries: 0 }, () => {
     cy.then(async () => { await webOfflineStorageAdapter.saveNote(localNote(firstId, 'First local copy')); holdFirstDelete = true })
     cy.mount(<SupabaseTestProvider supabase={client} user={userA}><TestApp /></SupabaseTestProvider>)
     openNote('First local copy')
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
     cy.wrap(null).should(() => expect(releaseDelete).to.be.a('function'))
     cy.then(async () => {
@@ -228,7 +230,9 @@ describe('Local cleanup after server deletion', { retries: 0 }, () => {
     cy.get('[data-testid="device-sync-status"]').should('contain.text', 'Server accepted deletion; check local cleanup')
     cy.then(() => { restoredFirst = true })
     cy.then(() => controller.refreshSelectedNote(new AbortController().signal))
-    cy.contains('Restored on server').should('be.visible')
+    cy.get('.note-document-title:visible').should($title => {
+      expect($title.val() || $title.text()).to.equal('Restored on server')
+    })
     cy.get('[data-testid="device-sync-status"]').should('not.contain.text', 'check local cleanup').and('not.contain.text', 'unavailable on the server')
     cy.then(async () => {
       expect((await webOfflineStorageAdapter.loadNotes()).map(note => note.id)).to.include(firstId)
@@ -440,7 +444,8 @@ describe('Local cleanup after server deletion', { retries: 0 }, () => {
     })
     cy.mount(<SwitchableApp client={client} />)
     openNote('A local copy')
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
     cy.wrap(null).should(() => expect(releaseDelete).to.be.a('function'))
     cy.get('[data-cy="account-b"]').click({ force: true })
@@ -448,7 +453,9 @@ describe('Local cleanup after server deletion', { retries: 0 }, () => {
     cy.then(() => { releaseDelete!(); releaseDelete = undefined })
     cy.wrap(null).should(() => expect(getLocalDeletionRecoveries(userA.id)).to.have.length(1))
     cy.get('[data-testid="device-sync-status"]').should('not.contain.text', 'Server accepted deletion')
-    cy.contains('B local copy').should('be.visible')
+    cy.get('.note-document-title:visible').should($title => {
+      expect($title.val() || $title.text()).to.equal('B local copy')
+    })
     cy.get('[data-cy="account-a"]').click({ force: true })
     cy.get('[data-testid="device-sync-status"]').should('contain.text', 'Server accepted deletion; check local cleanup')
     retryCleanup()

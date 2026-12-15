@@ -2,7 +2,7 @@
 
 import { useAppBackHandler, APP_BACK_PRIORITY } from "@ui/web/lib/appBack"
 import { useEffect, useRef, useState } from "react"
-import { List, Plus, X } from "@phosphor-icons/react"
+import { StackSimple, Plus, X } from "@phosphor-icons/react"
 import type { NoteWorkspaceTab } from "@core/services/noteWorkspaceTabs"
 import { Button } from "@/components/ui/button"
 import { cn } from "@ui/web/lib/utils"
@@ -93,14 +93,11 @@ export function MobileNotesTabMenu({
   return (
     <div
       ref={containerRef}
+      data-mobile-tabs={showActiveTabTitle ? "note" : "list"}
       className="relative z-40 min-w-0 border-b border-border/60 bg-background/80 px-3 py-2 backdrop-blur md:hidden"
       data-mobile-editor-chrome
     >
       <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium" title={heading}>{heading}</p>
-          {showActiveTabTitle && <p className="text-xs text-muted-foreground">{tabs.length} {tabs.length === 1 ? "tab" : "tabs"}</p>}
-        </div>
         {activeTab && <SaveStateIndicator tab={activeTab} />}
         <Button
           type="button"
@@ -108,13 +105,14 @@ export function MobileNotesTabMenu({
           size="sm"
           className="shrink-0"
           data-cy="mobile-tabs-toggle"
+          title={heading}
           aria-expanded={isOpen}
           aria-controls="mobile-notes-tab-list"
           aria-label={`Open note tabs (${tabs.length})`}
           onClick={() => setIsOpen((open) => !open)}
         >
-          <List className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">Open tabs</span>
+          <StackSimple size={20} aria-hidden="true" />
+          <span className="sr-only">{tabs.length} {tabs.length === 1 ? "tab" : "tabs"}</span>
           <span aria-hidden="true">{tabs.length}</span>
         </Button>
       </div>
@@ -155,7 +153,7 @@ export function MobileNotesTabMenu({
                     aria-pressed={isActive}
                     aria-label={tab.noteId ? undefined : "Open empty note tab"}
                     variant="ghost"
-                    className={cn("min-w-0 flex-1 justify-start rounded-lg px-2.5", isActive && "bg-muted font-semibold")}
+                    className={cn("mobile-workspace-tab min-w-0 flex-1 justify-start rounded-lg px-2.5", isActive && "bg-muted font-semibold")}
                     title={label}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => handleActivate(tab.id)}
@@ -167,7 +165,7 @@ export function MobileNotesTabMenu({
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
+                    className="mobile-workspace-tab-close h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
                     data-cy="mobile-workspace-tab-close"
                     aria-label={tab.noteId ? `Close ${label}` : "Close empty note tab"}
                     title={`Close ${label}`}

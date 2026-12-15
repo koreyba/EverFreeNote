@@ -519,7 +519,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                         selectingAllDisabled={allVisibleSelected || !visibleResultIds.length || panelBulkDeleting}
                         deletingDisabled={!selectedCount || panelBulkDeleting}
                         deleting={panelBulkDeleting}
-                        className="border-b px-3"
+                        className="search-results-inset border-b px-3"
                     />
                 </div>
             )
@@ -535,7 +535,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
         return (
             <div
                 data-testid="search-results-header"
-                className="sticky top-0 z-20 flex items-center justify-between border-b bg-card/95 px-3 py-2 text-sm text-muted-foreground backdrop-blur supports-[backdrop-filter]:bg-card/70"
+                className="search-results-inset sticky top-0 z-20 flex items-center justify-between border-b bg-muted px-3 py-2 text-xs font-medium text-muted-foreground"
             >
                 <div>
                     Found: <span className="font-semibold">{visibleResultsSummary.count}</span> {resultLabel}
@@ -549,13 +549,15 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
 
     return (
         <aside
-            className={cn("relative flex flex-col h-full w-full md:w-[var(--search-panel-width)] shrink-0 bg-card border-r z-10 motion-safe:animate-in motion-safe:slide-in-from-left-2 motion-safe:duration-200", className)}
+            className={cn("relative flex flex-col h-full w-full md:w-[var(--search-panel-width)] shrink-0 bg-muted border-r z-10 motion-safe:animate-in motion-safe:slide-in-from-left-2 motion-safe:duration-200", className)}
             style={{ "--search-panel-width": `${panelWidth}px` } as React.CSSProperties}
             data-testid="search-results-panel"
             data-notes-search-pane
+            data-compact
             aria-label="Search Results Panel"
         >
-            <div className="px-3 pt-3 pb-2 border-b shrink-0 space-y-2">
+            <h1 className="sr-only">Search notes</h1>
+            <div className="p-3 border-b shrink-0 space-y-3 bg-card">
                 {/* Search input row — Back (mobile) | input | X (desktop) */}
                 <TooltipProvider>
                 <div className="flex items-center gap-2">
@@ -568,6 +570,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/70 pointer-events-none" />
                         <Input
                             data-testid="search-panel-input"
+                            aria-label="Search notes"
                             ref={inputRef}
                             type="text"
                             placeholder={filterByTag ? `In "${filterByTag}"…` : "Search notes…"}
@@ -575,7 +578,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                             onChange={(e) => handleSearchChange(e.target.value)}
                             onKeyDown={handleSearchKeyDown}
                             className={cn(
-                                "pl-9 pr-7 h-9 bg-background transition-all rounded-full border-border/40 shadow-sm focus-visible:ring-primary/40 focus-visible:border-primary/40",
+                                "pl-9 pr-7 h-9 bg-background transition-all rounded-lg border-input shadow-none focus-visible:ring-primary/40 focus-visible:border-primary/40",
                                 aiEnabled && "ring-1 ring-primary/35 focus-visible:ring-primary/60"
                             )}
                         />
@@ -598,7 +601,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
 
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <Button data-testid="search-panel-close" aria-label="Close search panel" variant="ghost" size="icon" className="hidden md:inline-flex h-8 w-8 shrink-0 rounded-full hover:bg-muted/50 transition-all" onClick={onClose}>
+                            <Button data-testid="search-panel-close" aria-label="Close search panel" variant="ghost" size="icon" className="hidden md:inline-flex h-9 w-9 shrink-0 rounded-lg hover:bg-muted/50 transition-all" onClick={onClose}>
                                 <X className="w-4 h-4" />
                             </Button>
                         </TooltipTrigger>
@@ -612,14 +615,14 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                         <InteractiveTag
                             tag={filterByTag}
                             onRemove={controller.handleClearTagFilter}
-                            className="text-[11px] px-2 py-0.5 rounded-full"
+                            className="max-w-full rounded-md px-2 py-1 text-xs"
                         />
                     </div>
                 )}
 
                 {hasGeminiApiKey && (
-                    <div className="flex flex-col gap-2 pt-1 border-t">
-                        <div className="flex items-center justify-between pt-1">
+                    <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-1">
                             <AiSearchToggle
                                 enabled={isAIEnabled}
                                 hasApiKey={hasGeminiApiKey}
@@ -656,7 +659,8 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                 data-testid="search-results-scroll-region"
                 className={cn(
                     "flex-1 min-h-0 bg-muted/10 relative",
-                    usesVirtualizedList ? "overflow-hidden" : "overflow-y-auto"
+                    showAIResults && "ai-results-scroll",
+                    usesVirtualizedList ? "notes-sidebar-list flex flex-col overflow-hidden [&>*:first-child]:shrink-0 [&>*:last-child]:min-h-0" : "overflow-y-auto"
                 )}
             >
                 {renderResultsHeader()}
@@ -799,11 +803,11 @@ function SearchResultsContent(props: Readonly<SearchResultsContentProps>) {
   } = props
     if (showAIResults) {
         return (
-            <div className="px-3 py-2">
+            <div className="search-results-inset px-3 py-2">
                 {(showAIInitialization || aiLoading) && (
                     <div className="flex flex-col gap-3 py-2">
                         {[1, 2, 3].map((i) => (
-                            <div key={i} className="space-y-1.5 p-3 rounded-md bg-card border">
+                            <div key={i} className="space-y-2 p-3 rounded-xl bg-card border">
                                 <div className="h-3 bg-muted animate-pulse rounded w-3/4" />
                                 <div className="h-2.5 bg-muted animate-pulse rounded w-full" />
                                 <div className="h-2.5 bg-muted animate-pulse rounded w-5/6" />
@@ -924,15 +928,15 @@ function SearchResultsContent(props: Readonly<SearchResultsContentProps>) {
 
     return (
         <div className="flex flex-col items-center gap-3 py-14 px-6 text-center">
-            <div className="h-10 w-10 rounded-full bg-muted/50 flex items-center justify-center">
-                <Search className="h-5 w-5 text-muted-foreground/50" />
+            <div className="h-11 w-11 rounded-xl bg-secondary flex items-center justify-center">
+                <Search className="h-5 w-5 text-secondary-foreground" />
             </div>
             <div>
-                <p className="text-sm font-medium text-muted-foreground/70">
+                <p className="text-sm font-medium text-foreground">
                     {searchDraft.trim().length > 0 ? "Press Enter to search" : "Search your notes"}
                 </p>
-                {aiEnabled && searchDraft.trim().length > 0 && (
-                    <p className="text-xs text-muted-foreground/45 mt-1">AI search uses semantic similarity</p>
+                {aiEnabled && (
+                    <p className="text-xs text-muted-foreground mt-1">Search by meaning, even when the words differ.</p>
                 )}
             </div>
         </div>

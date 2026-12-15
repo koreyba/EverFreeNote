@@ -103,6 +103,7 @@ export function SwipeableNoteRow({ children, title, enabled, open, onOpenChange,
         aria-hidden={!isOpen}
         tabIndex={isOpen ? 0 : -1}
         disabled={!isOpen}
+        style={{ visibility: offset > 0 ? "visible" : "hidden" }}
         className="absolute inset-y-0 right-0 flex w-20 flex-col items-center justify-center gap-1 rounded-r-xl bg-destructive text-xs font-semibold text-destructive-foreground md:hidden"
         onClick={() => { onOpenChange(false); onDelete() }}
       >

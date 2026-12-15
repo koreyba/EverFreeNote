@@ -27,6 +27,7 @@ describe('AuthShell Component', () => {
     cy.mount(
       <ThemeProvider attribute="class" defaultTheme="light">
         <AuthShell
+          enableTestAuth
           onTestLogin={onTestLogin}
           onSkipAuth={onSkipAuth}
           onGoogleAuth={onGoogleAuth}
@@ -34,16 +35,12 @@ describe('AuthShell Component', () => {
       </ThemeProvider>
     )
 
-    // Assuming AuthForm renders buttons that trigger these actions
-    // We can check if the buttons exist and click them
-    // Note: AuthForm implementation details might vary, but usually it has buttons
-
-    // Check for Test Login button (if visible in AuthForm)
-    // Since AuthForm is a separate component, we are testing integration here slightly
-    // But mainly we want to ensure AuthShell renders it.
-
-    // Let's verify the structure wrapper
-    cy.get('.min-h-screen').should('exist')
-    cy.get('.shadow-lg').should('exist')
+    cy.get('main [data-cy="auth-form"]').should('be.visible')
+    cy.get('[data-cy="google-button"]').should('be.visible').click()
+    cy.get('@onGoogleAuth').should('have.been.calledOnce')
+    cy.get('[data-cy="test-login-button"]').click()
+    cy.get('@onTestLogin').should('have.been.calledOnce')
+    cy.get('[data-cy="skip-auth-button"]').click()
+    cy.get('@onSkipAuth').should('have.been.calledOnce')
   })
 })

@@ -117,3 +117,7 @@ The swipe action is separate from vertical scrolling and long-press selection, a
 The notes list stores the chosen layout locally. Both layouts measure virtual rows; grid view groups pairs of notes with a minimum row height of 200 px and translates the visible-row index back into a note index for pagination. Taller content expands the row, keeping dates visible and rows separate when text is enlarged. Switching layouts resets the row measurement cache. Both layouts use the same card, selection and swipe actions.
 
 The Tags count explanation, management status and local-cache notice share a bordered panel. Load and check actions stack as full-width, 44 px buttons on phones, with loading labels and indicators; desktop actions sit side by side.
+
+## Responsive workspace · 2026-12-15
+
+A white or dark document surface sits next to a muted library with 12 px outer insets. The selected card has a tinted surface and a stronger border. Vertical separators and an underline distinguish tabs. The expanded rail names the destination theme. Search replaces the list and focus mode hides navigation until the user exits. Toolbar layout follows the editor width, including split panes. More opens a formatting popover on desktop and above the bottom toolbar on phones. A horizontal swipe on the mobile toolbar reaches the same tools and dismisses an open popover without resetting the scroll position.

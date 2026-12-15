@@ -217,3 +217,11 @@ describe('NoteView dates', () => {
     expect(screen.getAllByText('Unavailable')).toHaveLength(2)
   })
 })
+
+it('keeps icon actions named and offers deletion through More actions', () => {
+  renderNoteView()
+  expect(screen.getByRole('button', { name: 'Edit' }).title).toBe('Edit')
+  expect(screen.getByRole('button', { name: 'Copy note' }).title).toBe('Copy note')
+  expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
+  expect(screen.getByTestId('more-actions-menu')).toBeTruthy()
+})

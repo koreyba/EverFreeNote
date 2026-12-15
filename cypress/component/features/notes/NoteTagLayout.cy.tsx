@@ -100,8 +100,8 @@ describe('Adaptive note tags', { retries: 0 }, () => {
   it('recalculates reading tags on resize and exposes all filtering/removal controls', () => {
     cy.viewport(390, 844)
     cy.mount(<div className="flex h-screen flex-col"><NoteView note={{ id: 'tags', title: 'Synthetic tags', description: '<p>Body</p>', tags, user_id: 'synthetic', created_at: '2026-10-29', updated_at: '2026-10-29' }} onEdit={cy.stub()} onDelete={cy.stub()} onTagClick={cy.stub().as('filter')} onRemoveTag={cy.stub().as('remove')} /></div>)
-    cy.get(visibleTags).should('have.length', 2)
-    cy.get('[aria-label="Show all 12 tags"]').click()
+    cy.get(visibleTags).should('have.length', 3)
+    cy.get('[aria-label="Show all 12 tags"]').should('have.text', '+9 more').click()
     cy.contains('button', 'позже').then($filter => {
       const filter = $filter[0].getBoundingClientRect()
       const remove = $filter[0].nextElementSibling!.getBoundingClientRect()

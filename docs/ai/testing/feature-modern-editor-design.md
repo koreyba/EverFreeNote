@@ -121,3 +121,18 @@ An independent real-browser check exposed a pointer timing issue when clicking A
 Against e92da885, the new empty-note tests failed at 320 and 1280px: the first Add click hid the initially open input. An independent Chrome check reproduced this with desktop mouse and emulated mobile touch. After starting the input closed, targeted styled Cypress tests passed for empty and populated notes, new-tag order, and simulated touch/blur sequences. The mobile keyboard-focus test explicitly opens the input before each theme and checks native Tab to the canvas, caret position and contrast, and focus on the next control. The desktop test checks keyboard focus on a toolbar control, then Tab to the canvas and caret/contrast in both themes.
 
 Locally, the two tag specs passed 10 cases, MobileLayout passed 39 cases, and the targeted TagInput and NoteEditor Jest suites passed 34 tests. These are component and unit checks; independent real-browser and physical-device checks are separate. The Allure focus report collected the concurrently run Jest results too, so its aggregate 73 represents 39 Cypress plus 34 Jest tests, not 73 Cypress cases.
+
+## Workspace dialogs and AI search · 2026-12-15
+
+- Passed 2,276 core and web unit tests. Coverage includes reopening the ENEX picker during a pending load, link copy feedback, WordPress form labels and the publishing notice.
+- Passed 69 Cypress component tests across 10 specs including narrow export selection, import settings and progress, history, WordPress, dialog keyboard behavior and AI card insets.
+- In Chromium with local fixtures, checked the five dialogs at 320, 390 and 1440 px, including a dark 320 × 520 viewport. Checked version comparison, selecting and removing files, filtering the export list, copying a demo link and editing categories and tags.
+- Measured both edges of short and scrolling AI note and chunk lists at 390 and 1440 px. Both margins measured 12 px with native scrollbars enabled.
+- Physical phone keyboards, real public link creation and live WordPress publishing remain outside this browser check.
+
+## Workspace release checks
+
+- Check that bold text inherits its surrounding color in both themes, including nested theme containers and explicit note colors. On mobile, verify that tag removal has a separate 44 px target and that the date is visible below the tags in each tile.
+- Verify that search has a level-one heading when no note is open. Check the Delete note menu item on a dark background with and without keyboard focus.
+- Local Cypress ran 149 cases across editor, navigation, layout and draft handling. The only failure was the old two-tag expectation. The redesigned 390 px reader fits three sample tags and shows nine more. The follow-up run passed all 91 cases covering tags, virtualization, sidebar widths and mobile editing. A further 63 search, note and recovery cases passed.
+- Playwright coverage in EverFreeNote-e2e uses the matching branch for the compact date, note menu and Settings navigation. Browser emulation does not cover a physical Android device.

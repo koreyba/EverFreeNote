@@ -58,7 +58,7 @@ export function NoteTagList({ tags, expanded, onExpandedChange, onTagClick, onRe
   }, [tags, onRemoveTag, variant])
 
   const overflow = visibleCount < tags.length
-  return <div ref={rowRef} id={collectionId} className="relative flex min-w-0 flex-1 flex-wrap items-center gap-1.5" data-cy="note-tag-list">
+  return <div ref={rowRef} id={collectionId} className="note-tag-list relative flex min-w-0 flex-1 flex-wrap items-center gap-1.5" data-cy="note-tag-list">
     {tags.map((tag, index) => {
       const hidden = !expanded && index >= visibleCount
       return <span key={tag} data-note-tag-item inert={hidden} aria-hidden={hidden || undefined}

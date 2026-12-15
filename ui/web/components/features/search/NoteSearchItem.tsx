@@ -3,6 +3,7 @@ import { CaretDown as ChevronDown, CaretUp as ChevronUp, ArrowUpRight } from "@p
 import InteractiveTag from '@/components/InteractiveTag'
 import { Checkbox } from '@/components/ui/checkbox'
 import { ChunkSnippet } from './ChunkSnippet'
+import { SearchScore } from "@/components/features/search/SearchScore"
 import { cn } from '@ui/web/lib/utils'
 import { useLongPress } from '@ui/web/hooks/useLongPress'
 import { getRagChunkBodyLength } from '@core/rag/chunkTemplate'
@@ -17,18 +18,6 @@ interface NoteSearchItemProps {
   selectionMode?: boolean
   isSelected?: boolean
   onToggleSelect?: (noteId: string) => void
-}
-
-function getAccentClass(score: number) {
-  if (score >= 0.8) return 'border-l-emerald-500'
-  if (score >= 0.65) return 'border-l-amber-500'
-  return 'border-l-border'
-}
-
-function getScoreClass(score: number) {
-  if (score >= 0.8) return 'text-emerald-400'
-  if (score >= 0.65) return 'text-amber-400'
-  return 'text-muted-foreground/60'
 }
 
 export function NoteSearchItem({
@@ -115,10 +104,7 @@ export function NoteSearchItem({
       ref={containerRef}
       draggable={drag.enabled && !selectionMode}
       onDragStart={event => { if (selectionMode) event.preventDefault(); else drag.start(event, { noteId: group.noteId }) }}
-      className={cn(
-        'group relative rounded-lg border border-border/60 bg-card border-l-[3px] overflow-hidden transition-all hover:border-primary/30 hover:shadow-sm',
-        getAccentClass(group.topScore)
-      )}
+      className="search-result group relative overflow-hidden rounded-xl border border-input bg-card transition-colors hover:border-primary/45"
       {...longPressHandlers}
     >
       {selectionMode && (
@@ -137,7 +123,7 @@ export function NoteSearchItem({
           onCheckedChange={() => onToggleSelect(group.noteId)}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "absolute left-2 top-2 z-10 bg-background/90 transition-opacity",
+            "absolute left-3 top-3.5 z-10 bg-background/90 transition-opacity",
             selectionMode
               ? "opacity-100"
               : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
@@ -149,15 +135,13 @@ export function NoteSearchItem({
         <div className="flex items-start gap-2 justify-between">
           <h3
             className={cn(
-              'text-[13.5px] font-semibold leading-snug text-foreground flex-1 line-clamp-2',
-              onToggleSelect && 'pl-6'
+              'text-sm font-semibold leading-snug text-foreground flex-1 line-clamp-2',
+              onToggleSelect && (selectionMode ? 'pl-6' : 'group-hover:pl-6 group-focus-within:pl-6')
             )}
           >
             {group.noteTitle || 'Untitled'}
           </h3>
-          <span className={cn('text-[10px] font-medium tabular-nums shrink-0 mt-0.5', getScoreClass(group.topScore))}>
-            {Math.round(group.topScore * 100)}%
-          </span>
+          <SearchScore value={group.topScore} />
         </div>
 
         {/* Tags */}
@@ -169,7 +153,7 @@ export function NoteSearchItem({
                 tag={tag}
                 onClick={selectionMode ? (() => {}) : (onTagClick || (() => {}))}
                 showIcon={false}
-                className="text-[11px] px-1.5 py-0"
+                className="rounded px-1.5 py-0.5 text-[11px] font-medium"
               />
             ))}
           </div>
@@ -181,14 +165,14 @@ export function NoteSearchItem({
             role="button"
             tabIndex={selectionMode ? -1 : 0}
             aria-label={`Open top fragment from "${group.noteTitle || 'Untitled'}" in context`}
-            className="group relative mt-2.5 rounded-md bg-muted/30 px-2.5 py-2 cursor-pointer border border-transparent transition-all hover:bg-muted/50 hover:border-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="group relative mt-2 cursor-pointer rounded-md transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             onClick={(e) => handleChunkActivate(e, topChunk.charOffset, topChunkLength)}
             onKeyDown={(e) => handleChunkKeyDown(e, topChunk.charOffset, topChunkLength)}
           >
             <ArrowUpRight className="absolute bottom-2 right-2 h-3 w-3 text-primary opacity-0 group-hover:opacity-60 transition-opacity" />
             <ChunkSnippet
               content={topChunkText}
-              className="text-[12.5px] leading-relaxed text-foreground/80"
+              className="text-[13px] leading-relaxed text-muted-foreground"
               highlightQuery={highlightQuery}
             />
           </div>
@@ -198,7 +182,7 @@ export function NoteSearchItem({
         {hasMore && (
           <div className="mt-2 flex justify-end">
             <button
-              className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+              className="flex items-center gap-1 text-xs font-medium text-secondary-foreground hover:underline"
               disabled={selectionMode}
               onClick={() => setExpanded((v) => !v)}
             >
@@ -230,13 +214,11 @@ export function NoteSearchItem({
               <ArrowUpRight className="absolute bottom-2 right-2 h-3 w-3 text-primary opacity-0 group-hover:opacity-60 transition-opacity" />
               <div className="mb-1 flex items-center justify-between">
                 <span className="text-[10px] text-muted-foreground">Fragment {index + 2}</span>
-                <span className={cn('text-[10px] tabular-nums', getScoreClass(chunk.similarity))}>
-                  {Math.round(chunk.similarity * 100)}%
-                </span>
+                <SearchScore value={chunk.similarity} />
               </div>
               <ChunkSnippet
                 content={chunk.bodyContent ?? chunk.content ?? ''}
-                className="text-[12px] leading-relaxed text-foreground/75"
+                className="text-[13px] leading-relaxed text-muted-foreground"
                 highlightQuery={highlightQuery}
               />
             </div>

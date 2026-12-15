@@ -165,7 +165,7 @@ export function OAuthConsentPageClient({ navigate = defaultNavigate }: Readonly<
   if (!userId) {
     return (
       <OAuthConsentLayout>
-        <Card className="w-full shadow-lg" data-testid="oauth-consent-signin">
+        <Card className="w-full rounded-2xl shadow-sm" data-testid="oauth-consent-signin">
           <CardHeader className="text-center space-y-2">
             <CardTitle className="text-2xl">Sign in to continue</CardTitle>
             <CardDescription>
@@ -211,7 +211,7 @@ export function OAuthConsentPageClient({ navigate = defaultNavigate }: Readonly<
 
   return (
     <OAuthConsentLayout>
-      <Card className="w-full shadow-lg" data-testid="oauth-consent-card">
+      <Card className="w-full rounded-2xl shadow-sm" data-testid="oauth-consent-card">
         <CardHeader className="text-center space-y-3">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-accent">
             <ShieldCheck className="h-7 w-7 text-primary" aria-hidden="true" />

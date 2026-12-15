@@ -1,4 +1,5 @@
 import React from 'react'
+import '../../../../app/globals.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { resolveRagSearchSettings } from '../../../../core/rag/searchSettings'
@@ -396,6 +397,11 @@ describe('SearchResultsPanel', () => {
 
     mountPanel(controller)
 
+    cy.contains('[data-testid="note-card"]', 'Tag Note One').within(() => {
+      cy.get('time').should('be.visible')
+      cy.get('.list-tag').should('have.text', 'tag-only').and('be.visible')
+      cy.get('.list-meta').should('have.css', 'display', 'flex')
+    })
     cy.contains('Tag Note One')
       .closest('[data-testid="note-card"]')
       .find('[role="checkbox"]')
@@ -440,6 +446,33 @@ describe('SearchResultsPanel', () => {
     cy.get('[data-testid="search-results-scroll-region"]')
       .should('have.class', 'overflow-y-auto')
       .and('not.have.class', 'overflow-hidden')
+  })
+
+  it('keeps both AI card edges 12px from the pane when results scroll', () => {
+    cy.window().then((win) => {
+      win.localStorage.setItem('everfreenote:aiSearchMode', JSON.stringify({ isAIEnabled: true, viewMode: 'note' }))
+    })
+    mountPanel(createController({ showFTSResults: false, ftsData: undefined, searchQuery: 'ontology' }), {
+      hasGeminiApiKey: true,
+      supabase: createAiSupabase(Array.from({ length: 12 }, (_, i) =>
+        createAiChunk('note-' + i, 'AI Result ' + i, 0, 0.84)
+      )),
+    })
+
+    const checkInsets = (view: 'Note' | 'Chunk') => {
+      cy.get('[aria-label="' + view + ' search results"] .search-result').should('be.visible')
+      cy.get('[data-testid="search-results-scroll-region"]').should(([region]) => {
+        expect(region.scrollHeight).to.be.greaterThan(region.clientHeight)
+        const bounds = region.getBoundingClientRect()
+        const card = region.querySelector('.search-result')!.getBoundingClientRect()
+        expect(card.left - bounds.left).to.be.closeTo(12, 1)
+        expect(bounds.right - card.right).to.be.closeTo(12, 1)
+      })
+    }
+
+    checkInsets('Note')
+    cy.get('[data-testid="ai-search-view-tab-chunk"]').click()
+    checkInsets('Chunk')
   })
 
   it('keeps the AI results header sticky in notes, selection mode, and chunk view', () => {
@@ -526,7 +559,8 @@ describe('SearchResultsPanel', () => {
 
     mountPanel(controller, { hasGeminiApiKey: true, supabase })
 
-    cy.get('[data-testid="search-panel-input"]').type('ontology{enter}')
+    cy.get('[data-testid="search-results-panel"] h1').should('have.text', 'Search notes')
+    cy.get('[data-testid="search-panel-input"][aria-label="Search notes"]').type('ontology{enter}')
 
     cy.wrap(invoke).should((invokeStub) => {
       const ragSearchCalls = invokeStub.getCalls().filter((call) => call.args[0] === 'rag-search')

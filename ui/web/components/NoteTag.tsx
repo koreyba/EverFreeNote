@@ -14,7 +14,7 @@ type NoteTagProps = {
 export function NoteTag({ tag, onClick, onRemove, armed, variant = "reader" }: NoteTagProps) {
   return (
     <span data-cy="interactive-tag" className={cn(
-      "group relative inline-flex h-11 max-w-full min-w-0 items-center font-semibold text-secondary-foreground",
+      "interactive-tag group relative inline-flex h-11 max-w-full min-w-0 items-center font-semibold text-secondary-foreground",
       "text-[11px]",
     )}>
       {/* Keep the original compact badge appearance inside accessible hit areas. */}

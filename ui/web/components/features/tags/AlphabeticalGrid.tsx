@@ -30,15 +30,16 @@ export function AlphabeticalGrid({
     <div
       data-testid="alphabetical-grid"
       className={cn(
-        "flex items-center gap-1.5 py-2 overflow-x-auto scrollbar-none max-w-full touch-pan-x sm:flex-wrap",
+        "flex items-center gap-1.5 py-1 overflow-x-auto scrollbar-none max-w-full touch-pan-x sm:flex-wrap",
         className
       )}
     >
       <Button
-        variant={selectedLetter === null ? "default" : "outline"}
+        aria-pressed={selectedLetter === null}
+        variant={selectedLetter === null ? "default" : "ghost"}
         size="sm"
         onClick={() => onSelectLetter(null)}
-        className="h-7 text-xs px-3 rounded-full shrink-0 font-medium transition-all"
+        className="h-10 md:h-8 text-sm px-3 rounded-lg shrink-0 font-medium transition-all"
       >
         All
       </Button>
@@ -48,11 +49,12 @@ export function AlphabeticalGrid({
         return (
           <Button
             key={letter}
-            variant={isSelected ? "default" : "outline"}
+            aria-pressed={isSelected}
+            variant={isSelected ? "default" : "ghost"}
             size="sm"
             onClick={() => handleClickLetter(letter)}
             className={cn(
-              "h-7 min-w-[32px] text-xs px-2.5 rounded-full shrink-0 font-medium transition-all",
+              "h-10 md:h-8 min-w-10 md:min-w-8 text-sm px-2.5 rounded-lg shrink-0 font-medium transition-all",
               isSelected && "shadow-sm"
             )}
             data-testid={`letter-jump-${letter}`}

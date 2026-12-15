@@ -63,7 +63,7 @@ describe('Device sync status', { retries: 0 }, () => {
       .should('be.visible')
       .and('contain.text', 'Device: Offline').and('contain.text', 'This account on this device:').and('contain.text', 'waiting')
     cy.get('[data-testid="device-sync-status"] [role="status"]').should('have.attr', 'aria-live', 'polite').and('have.attr', 'aria-atomic', 'true')
-    cy.contains('Last local save (any note):', { timeout: 10000 }).should('be.visible')
+    cy.get('[title^="Last local save (any note):"]', { timeout: 10000 }).should('be.visible')
     cy.screenshot('sync-status-mobile-edit', { capture: 'viewport' })
 
     cy.get('[data-cy="note-read-button"]').click()
@@ -112,7 +112,7 @@ describe('Device sync status', { retries: 0 }, () => {
     cy.wait('@syncPatch')
     cy.then(() => waitForQueue(statuses => statuses.includes('failed')))
     cy.get('[data-testid="device-sync-status"]', { timeout: 10000 }).should('be.visible').and('contain.text', 'This account on this device: 1 failed')
-    cy.contains('Last local save (any note):').should('be.visible')
+    cy.get('[title^="Last local save (any note):"]').should('be.visible')
     cy.contains('Synchronized').should('not.exist')
     cy.screenshot('sync-status-mobile-failed', { capture: 'viewport' })
     cy.viewport(1200, 700)

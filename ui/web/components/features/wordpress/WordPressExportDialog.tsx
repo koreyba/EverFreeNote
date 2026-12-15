@@ -1,12 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { WarningCircle as AlertCircle, Warning as AlertTriangle, CheckCircle as CheckCircle2, ArrowSquareOut as ExternalLink, Plus, ArrowsClockwise as RefreshCw, X } from "@phosphor-icons/react"
+import { WarningCircle as AlertCircle, Warning as AlertTriangle, GlobeSimple, PaperPlaneTilt, CheckCircle as CheckCircle2, ArrowSquareOut as ExternalLink, Plus, ArrowsClockwise as RefreshCw, X } from "@phosphor-icons/react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Dialog } from "@/components/ui/dialog"
+import { WorkspaceDialogBody, WorkspaceDialogContent, WorkspaceDialogFooter } from "@/components/ui/workspace-dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useSupabase } from "@ui/web/providers/SupabaseProvider"
@@ -207,19 +207,22 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-1rem)] max-h-[90vh] overflow-y-auto p-4 sm:max-w-[720px] sm:p-6">
-        <DialogHeader>
-          <DialogTitle>Export to WordPress</DialogTitle>
-          <DialogDescription>
-            Review slug, categories and tags, then publish.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-4">
+      <WorkspaceDialogContent
+        className="max-w-[640px]"
+        icon={<GlobeSimple />}
+        heading="Export to WordPress"
+        description="Export publishes the post immediately. Title, slug and tags apply to the post only."
+      >
+        <WorkspaceDialogBody className="space-y-4">
+          <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 px-3 py-2 text-[13px] leading-5">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" />
+            <p>Export uses the last synchronized note content from the database. Save and sync any changes first.</p>
+          </div>
           <div className="space-y-2">
             <Label htmlFor="wp-export-title">Title</Label>
             <Input
               id="wp-export-title"
+              title={title}
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="Untitled"
@@ -227,18 +230,11 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
             />
           </div>
 
-          <Alert className="border-amber-500/30 bg-amber-500/10 text-foreground [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400">
-            <AlertTriangle className="h-4 w-4" />
-            <AlertDescription>
-              Export uses the last synchronized note content from the database. Make sure your latest edits are saved
-              and synced before publishing. Title, slug and tags in this dialog affect export only.
-            </AlertDescription>
-          </Alert>
-
           <div className="space-y-2">
             <Label htmlFor="wp-export-slug">Slug</Label>
             <Input
               id="wp-export-slug"
+              title={slug}
               value={slug}
               onChange={(event) => setSlug(event.target.value)}
               placeholder="my-note-slug"
@@ -256,7 +252,7 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
                 onClick={() => void loadCategories()}
                 disabled={loadingCategories || submitting}
               >
-                <RefreshCw className={`mr-2 h-4 w-4 ${loadingCategories ? "animate-spin" : ""}`} />
+                <RefreshCw className={`h-4 w-4 ${loadingCategories ? "animate-spin" : ""}`} />
                 Reload
               </Button>
             </div>
@@ -272,19 +268,19 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
                 No categories returned by WordPress.
               </div>
             ) : (
-              <div className="max-h-40 overflow-y-auto rounded-md border p-2">
-                <div className="grid gap-2 sm:grid-cols-2">
+              <div className="sm:max-h-44 sm:overflow-y-auto [scrollbar-width:thin]">
+                <div className="grid gap-1.5 min-[380px]:grid-cols-2">
                   {categories.map((category) => (
                     <label
                       key={category.id}
-                      className="flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1.5 text-sm"
+                      className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-2 py-2 text-sm sm:px-3 hover:bg-muted has-[[data-state=checked]]:border-primary/40! has-[[data-state=checked]]:bg-secondary has-[[data-state=checked]]:text-secondary-foreground"
                     >
                       <Checkbox
                         checked={selectedCategoryIds.has(category.id)}
                         onCheckedChange={() => toggleCategory(category.id)}
                         disabled={submitting}
                       />
-                      <span>{category.name}</span>
+                      <span className="min-w-0">{category.name}</span>
                     </label>
                   ))}
                 </div>
@@ -293,9 +289,10 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
           </div>
 
           <div className="space-y-2">
-            <Label>Tags for export</Label>
+            <Label htmlFor="wp-export-tag">Tags for export</Label>
             <div className="flex gap-2">
               <Input
+                id="wp-export-tag"
                 value={newTag}
                 onChange={(event) => setNewTag(event.target.value)}
                 onKeyDown={handleTagKeyDown}
@@ -303,27 +300,28 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
                 disabled={submitting}
               />
               <Button type="button" variant="outline" onClick={commitTag} disabled={submitting}>
-                <Plus className="mr-2 h-4 w-4" />
+                <Plus className="h-4 w-4" />
                 Add
               </Button>
             </div>
-            <div className="flex min-h-10 flex-wrap gap-2 rounded-md border p-2">
+            <div className="flex flex-wrap gap-1.5">
               {tags.length === 0 ? (
                 <span className="text-sm text-muted-foreground">No tags</span>
               ) : (
                 tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 rounded-full border bg-muted px-2 py-1 text-xs"
+                    className="inline-flex max-w-full items-center gap-1 rounded-md bg-secondary pl-2 text-[13px] font-medium text-secondary-foreground"
                   >
-                    {tag}
+                    <span className="min-w-0">{tag}</span>
                     <button
                       type="button"
                       onClick={() => removeTag(tag)}
-                      className="rounded-sm p-0.5 hover:bg-background"
+                      disabled={submitting}
+                      className="grid size-7 shrink-0 place-items-center rounded-md hover:bg-primary/10"
                       aria-label={`Remove tag ${tag}`}
                     >
-                      <X className="h-3 w-3" />
+                      <X className="size-3.5" />
                     </button>
                   </span>
                 ))
@@ -332,7 +330,7 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
           </div>
 
           {publishedTag ? (
-            <div className="flex items-center gap-2">
+            <div className="flex min-h-9 items-center gap-2">
               <Checkbox
                 id="wp-add-published-tag"
                 checked={shouldAddPublishedTag}
@@ -344,16 +342,18 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
               </Label>
             </div>
           ) : null}
+        </WorkspaceDialogBody>
 
+        <WorkspaceDialogFooter>
           {errorMessage ? (
-            <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            <div role="alert" className="flex max-h-[20dvh] w-full items-start gap-2 overflow-auto rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive [overflow-wrap:anywhere]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           ) : null}
 
           {success ? (
-            <div className="space-y-2 rounded-md border border-emerald-600/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
+            <div role="status" className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg bg-secondary px-3 py-2 text-sm text-secondary-foreground">
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>Post published (ID: {success.postId}).</span>
@@ -372,16 +372,15 @@ export function WordPressExportDialog({ open, onOpenChange, note }: WordPressExp
             </div>
           ) : null}
 
-          <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
-              Close
-            </Button>
-            <Button onClick={handleSubmit} disabled={submitting || loadingCategories}>
-              {submitting ? "Exporting..." : "Export"}
-            </Button>
-          </div>
-        </div>
-      </DialogContent>
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+            Close
+          </Button>
+          <Button onClick={handleSubmit} disabled={submitting || loadingCategories}>
+            <PaperPlaneTilt />
+            {submitting ? "Exporting..." : "Export"}
+          </Button>
+        </WorkspaceDialogFooter>
+      </WorkspaceDialogContent>
     </Dialog>
   )
 }

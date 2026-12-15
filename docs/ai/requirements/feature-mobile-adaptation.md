@@ -77,3 +77,7 @@ description: Clarify the problem space, gather requirements, and define success 
 - On mobile and desktop, a short note's editable canvas fills the space available in the note pane without introducing unnecessary vertical scrolling.
 - The note body is a continuous surface rather than a nested card. Keyboard focus remains visible in light and dark themes.
 - Long notes remain scrollable. Mobile formatting controls stay above navigation and the safe area, including when the visual viewport shrinks for the keyboard.
+
+## Responsive workspace · 2026-12-15
+
+The desktop and mobile layouts share a bordered note card in the list and two-column grid. Both views keep the same outer insets, show the edit date and count additional tags. Reading and editing use neutral action icons with accessible names. Keep open tabs distinguishable, label the theme action when the rail is expanded and keep all formatting commands accessible as the editor narrows. Apply the same visual language to search, tags, trash, settings, sign-in, authorization and shared notes.
