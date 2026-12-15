@@ -1,0 +1,1 @@
+{"id":"73a94f94a963a2370ac1241c495bfecb","fullName":"everfreenote:ui/web/tests/unit/hooks/useAnimatedTabList.test.tsx#useAnimatedTabList finishes an exit even when another tab changes during the animation","name":"finishes an exit even when another tab changes during the animation","status":"passed","testResultsByEnv":{"default":"72141e1c16bafb930049d9172e9d4a96"}}

@@ -1,0 +1,1 @@
+{"id":"1ba971209bae51747980cf907ce7060a","fullName":"everfreenote:core/tests/services/note-trash.test.ts#Trash service and durable deletion content refuses to lose an incomplete or foreign offline snapshot","name":"refuses to lose an incomplete or foreign offline snapshot","status":"passed","testResultsByEnv":{"default":"fb6b6a135acd00f6177d16d88f7cd2d4"}}

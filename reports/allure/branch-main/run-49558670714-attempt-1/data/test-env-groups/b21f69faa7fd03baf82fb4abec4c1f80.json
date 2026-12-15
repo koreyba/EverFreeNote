@@ -1,0 +1,1 @@
+{"id":"b21f69faa7fd03baf82fb4abec4c1f80","fullName":"everfreenote:ui/web/tests/unit/hooks/useNoteAuth.test.tsx#useNoteAuth does not delete an account when no user is signed in","name":"does not delete an account when no user is signed in","status":"passed","testResultsByEnv":{"default":"e37a6451c81a9cabdd74f6ef42237a30"}}
