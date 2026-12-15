@@ -1636,19 +1636,46 @@
     & [data-page] [data-editor-toolbar] button[role="combobox"] {
       width: 60px !important;
     }
-    & .extra-formatting [role="group"] {
-      gap: 5px;
-    }
-    & .extra-formatting [role="group"] button {
-      width: 42px;
-      height: 42px;
-    }
-    & .extra-formatting [role="group"] button[role="combobox"] {
-      width: 80px;
-    }
-    & .extra-formatting [role="group"] button svg {
-      width: 19px;
-      height: 19px;
+    & .mobile-formatting-menu {
+      width: min(300px, calc(100vw - 20px));
+      overscroll-behavior: contain;
+      padding: 8px 10px;
+      border-radius: 14px;
+      scrollbar-width: thin;
+      & [role="group"] {
+        justify-content: flex-end;
+        gap: 2px;
+      }
+      & .tool-group-label {
+        margin-right: auto;
+        padding-left: 4px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--sub);
+      }
+      & [role="group"] button {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+      }
+      & [role="group"] button[role="combobox"] {
+        width: 74px;
+        margin-left: 5px;
+        padding-inline: 9px;
+        font-size: 13px;
+        background: var(--wash);
+      }
+      & [role="group"] button.font-family-button {
+        width: 112px;
+      }
+      & [role="group"] button svg {
+        width: 19px;
+        height: 19px;
+      }
+      & [role="group"] button svg:not(:first-child) {
+        width: 12px;
+        height: 12px;
+      }
     }
   }
 }

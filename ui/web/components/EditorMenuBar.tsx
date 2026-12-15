@@ -36,6 +36,7 @@ export type EditorMenuBarProps = {
   onImageProcessingStart?: (cancel: () => void) => (succeeded: boolean) => void
 }
 
+const MOBILE_FONT_MIN_WIDTH = 670
 const fontFamilies = ["Sans Serif", "Serif", "Monospace", "Cursive"]
 const fontSizes = ["10", "11", "12", "13", "14", "15", "18", "24", "30", "36"]
 const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"])
@@ -96,6 +97,17 @@ export const EditorMenuBar = ({
   const { cancelPendingFocus, focusFromToolbar } = useToolbarFocus(editor, true)
   // An old toolbar must not restore focus after switching between layouts.
   React.useLayoutEffect(() => () => cancelPendingFocus(), [compact, cancelPendingFocus])
+  // The same controls move from the swipe row into the popover. Reserve their
+  // width so the row can still be swiped, even while the menu is open.
+  const [mobileOverflowWidth, setMobileOverflowWidth] = React.useState<number | null>(null)
+  const mobileMoreOpen = mobileOverflowWidth !== null
+  const keepEditorFocus = React.useRef(false)
+  const closeMobileMore = () => setMobileOverflowWidth(null)
+  const closeAfterCommand = () => {
+    if (!mobileMoreOpen) return
+    keepEditorFocus.current = true
+    closeMobileMore()
+  }
   const [fontMenuOpen, setFontMenuOpen] = React.useState(false)
   const [sizeMenuOpen, setSizeMenuOpen] = React.useState(false)
   // A delayed tooltip must not become the topmost dismissable layer over an
@@ -353,12 +365,17 @@ export const EditorMenuBar = ({
               if (fromHexInput) cancelPendingFocus()
               const chain = fromHexInput ? editor.chain() : focusFromControl({ trigger: colorButtonRef.current, content: colorContentRef.current })
               chain.setColor(color.hex).run()
+              if (mobileMoreOpen && !fromHexInput) {
+                setColorMenuOpen(false)
+                closeAfterCommand()
+              }
             }}
           />
         </PopoverContent>
       </Popover>
     </>
   )
+  const abbreviateFont = compact ? !mobileMoreOpen || width >= MOBILE_FONT_MIN_WIDTH : width >= 620 && width < 664
   const fontControls = (
     <>
       {/* Font family */}
@@ -370,6 +387,7 @@ export const EditorMenuBar = ({
         }}
         onValueChange={value => {
           fontAppliedRef.current = true
+          closeAfterCommand()
           focusFromControl({ trigger: fontButtonRef.current, content: fontContentRef.current }).setFontFamily(value).run()
         }}
         value={editor.getAttributes("textStyle").fontFamily || fontFamilies[0]}
@@ -384,7 +402,7 @@ export const EditorMenuBar = ({
               onPointerDown={compact ? event => event.preventDefault() : undefined}
               onClick={event => { cancelPendingFocus(); if (compact) { event.preventDefault(); fontAppliedRef.current = false; setFontTooltipOpen(false); setFontMenuOpen(true) } }}
             >
-              {(compact || (width >= 620 && width < 664)) ? <span className="text-sm" aria-hidden="true">Aa</span> : <SelectValue placeholder="Font Family" />}
+              {abbreviateFont ? <span className="text-sm" aria-hidden="true">Aa</span> : <SelectValue placeholder="Font Family" />}
             </SelectTrigger>
           </TooltipTrigger>
           <TooltipContent>Font family</TooltipContent>
@@ -405,6 +423,7 @@ export const EditorMenuBar = ({
         }}
         onValueChange={value => {
           sizeAppliedRef.current = true
+          closeAfterCommand()
           focusFromControl({ trigger: sizeButtonRef.current, content: sizeContentRef.current }).setFontSize(`${value}pt`).run()
         }}
         value={editor.getAttributes("textStyle").fontSize?.replace("pt", "") || fontSizes[2]}
@@ -589,13 +608,13 @@ export const EditorMenuBar = ({
   // Reserve space for More and shorten labels before moving any commands.
   const groups = compact ? [
     { label: "Text style", minWidth: 140, buttons: styleMenu },
-    { label: "Text formatting", minWidth: 0, buttons: marks },
+    { label: "Marks", minWidth: 0, buttons: marks },
     { label: "Lists", minWidth: 184, buttons: listMenu },
     { label: "Alignment", minWidth: 220, buttons: alignmentMenu },
-    { label: "Undo and redo", minWidth: 310, buttons: historyControls },
-    { label: "Highlight and text color", minWidth: 406, buttons: colourControls },
+    { label: "History", minWidth: 310, buttons: historyControls },
+    { label: "Color", minWidth: 406, buttons: colourControls },
     { label: "Insert", minWidth: 538, buttons: <>{lineControls}{insertControls}</> },
-    { label: "Font", minWidth: 670, buttons: fontControls },
+    { label: "Font", minWidth: MOBILE_FONT_MIN_WIDTH, buttons: fontControls },
   ] : [
     { label: "Undo and redo", minWidth: 295, buttons: historyControls },
     { label: "Text style", minWidth: 220, buttons: styleMenu },
@@ -607,6 +626,11 @@ export const EditorMenuBar = ({
   ]
   const visible = groups.filter(group => group.minWidth <= width)
   const overflow = groups.filter(group => group.minWidth > width)
+  const mobileTools = [
+    ...overflow,
+    { label: "Format", buttons: <>{indentControls}{scriptControls}</> },
+    { label: "Tools", buttons: utilitiesControls },
+  ]
   return (
     <TooltipProvider delayDuration={150}>
       {/* Keep the picker alive when its menu closes or changes rows during a resize. */}
@@ -627,6 +651,7 @@ export const EditorMenuBar = ({
       <div
         {...toolbarDrag}
         data-editor-toolbar
+        onScroll={mobileMoreOpen ? closeMobileMore : undefined}
         data-condensed={!compact && width < 745}
         data-short-family={!compact && width < 664 && width >= 620}
         data-mobile-scroll-ignore
@@ -641,27 +666,53 @@ export const EditorMenuBar = ({
       >
 
         {adaptive && compact ? (
-          <>
+          <Popover open={mobileMoreOpen} onOpenChange={next => {
+            const bar = toolbarDrag.ref.current
+            if (!next || !bar) return closeMobileMore()
+            cancelPendingFocus()
+            setMobileOverflowWidth(bar.scrollWidth - bar.clientWidth)
+          }}>
             <div className="mobile-primary-tools">
               {visible.map(group => <React.Fragment key={group.label}>{group.buttons}</React.Fragment>)}
-              <Button
-                variant="ghost" type="button" data-cy="format-more" title="More formatting"
-                aria-label="More formatting" onMouseDown={event => event.preventDefault()}
+              <PopoverTrigger asChild>
+                <Button
+                  variant="ghost" type="button" data-cy="format-more" title="More formatting"
+                  aria-label="More formatting" onMouseDown={event => event.preventDefault()}
+                  onClick={event => { keepEditorFocus.current = event.detail > 0 }}
+                >
+                  <DotsThree weight="bold" />
+                </Button>
+              </PopoverTrigger>
+            </div>
+            <div className="mobile-extra-tools" style={{ width: mobileOverflowWidth ?? undefined }}>
+              {!mobileMoreOpen && mobileTools.map(group => <React.Fragment key={group.label}>{group.buttons}</React.Fragment>)}
+            </div>
+            {mobileMoreOpen && (
+              <PopoverContent
+                side="top" align="end" sideOffset={10} collisionPadding={10}
+                className="extra-formatting mobile-formatting-menu"
+                aria-label="More formatting"
+                onOpenAutoFocus={event => {
+                  event.preventDefault()
+                  if (!keepEditorFocus.current && event.target instanceof HTMLElement) event.target.focus()
+                }}
+                onCloseAutoFocus={event => { if (keepEditorFocus.current) event.preventDefault() }}
                 onClick={event => {
-                  const bar = toolbarDrag.ref.current
-                  if (!bar) return
-                  bar.scrollTo({ left: bar.clientWidth })
-                  if (event.detail === 0) bar.querySelector<HTMLElement>(".mobile-extra-tools button:not(:disabled)")?.focus()
+                  // Leave nested pickers open until a command is chosen.
+                  if (!(event.target instanceof Element)) return
+                  const button = event.target.closest("button")
+                  if (button && !button.matches('[aria-haspopup], [role="combobox"]')) closeAfterCommand()
                 }}
               >
-                <DotsThree weight="bold" />
-              </Button>
-            </div>
-            <div className="mobile-extra-tools">
-              {overflow.map(group => <React.Fragment key={group.label}>{group.buttons}</React.Fragment>)}
-              {indentControls}{scriptControls}{utilitiesControls}
-            </div>
-          </>
+                {mobileTools.map(group => (
+                  <div key={group.label} role="group" aria-label={group.label}>
+                    <span aria-hidden="true" className="tool-group-label">{group.label}</span>
+                    {group.buttons}
+                  </div>
+                ))}
+              </PopoverContent>
+            )}
+          </Popover>
         ) : adaptive ? (
           <>
             {visible.map(group => <React.Fragment key={group.label}>

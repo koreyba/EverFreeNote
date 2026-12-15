@@ -74,3 +74,7 @@ description: Define testing approach, test cases, and quality assurance for mobi
 Added component coverage for equal list and tile insets at 390 and 1280 px, keyboard access to overflow tools, and the icon-only note commands. Local browser checks exercised the mobile grid, tags, AI note and fragment views, navigation into a matching note, desktop focus mode and search shortcuts. The adaptive toolbar stayed on one line across 36 measured widths. Production build, type-check and lint passed. Jest passed 2,275 unit tests and 20 core integration tests, with 44 integration tests skipped. Simulated responses cover UI behavior only. Real provider results and physical-device input remain separate checks.
 
 Across the targeted runs, 310 component tests in 23 Cypress specs passed after fixes. The tag-only results test checks that filtered cards keep a visible date and separate tag controls. The local browser sweep also checked the no-match state at maximum AI precision.
+
+### Mobile formatting menu
+
+At 390 px, tap More and check that the toolbar stays in place. Apply Highlight and type in the note. At 320 px, pick a font size from the nested menu and confirm that the next text uses it. Swipe the toolbar with the menu open and closed. The row should scroll to the additional tools in both cases. Check the software keyboard on a physical phone separately.
