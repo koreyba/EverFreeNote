@@ -1,0 +1,1 @@
+{"id":"32ab27d94de768312dd4cbf30f08f78d","fullName":"everfreenote:ui/web/tests/unit/hooks/useNoteBulkActions.test.tsx#useNoteBulkActions completes deletion and selection cleanup when a background refresh rejects","name":"completes deletion and selection cleanup when a background refresh rejects","status":"passed","testResultsByEnv":{"default":"4ac0b8ac9cb8bdb77f476b6f8a600579"}}

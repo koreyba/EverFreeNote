@@ -1,0 +1,1 @@
+{"id":"2049f046691027fe62d8452c6b10f828","fullName":"everfreenote:ui/web/tests/unit/hooks/useInfiniteScroll.test.tsx#useInfiniteScroll does not create an observer when there is no next page or a fetch is active","name":"does not create an observer when there is no next page or a fetch is active","status":"passed","testResultsByEnv":{"default":"341d95b653dc7f099338c9c5ccc8494d"}}

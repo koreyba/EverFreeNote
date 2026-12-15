@@ -1,0 +1,1 @@
+{"id":"00ef31b2e19934a53977c7a00c6f9ba6","fullName":"everfreenote:core/tests/unit/core-utils-compareNoteVersions.test.ts#compareNoteVersions compares whole Unicode words on browsers without Intl.Segmenter","name":"compares whole Unicode words on browsers without Intl.Segmenter","status":"passed","testResultsByEnv":{"default":"b4786b3bf1446edd04f9b8d5493fb0e4"}}
