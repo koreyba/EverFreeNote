@@ -1,13 +1,7 @@
 "use client"
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { Dialog } from "@/components/ui/dialog"
+import { WorkspaceDialogBody, WorkspaceDialogContent, WorkspaceDialogFooter } from "@/components/ui/workspace-dialog"
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
 import { CheckCircle as CheckCircle2, CircleNotch as Loader2, XCircle } from "@phosphor-icons/react"
@@ -37,30 +31,16 @@ export function ImportProgressDialog({
 
   return (
     <Dialog open={open} onOpenChange={isComplete ? onClose : () => {}}>
-      <DialogContent
-        className={`sm:max-w-[425px] ${isInProgress ? "[&>button]:hidden" : ""}`}
+      <WorkspaceDialogContent
+        className={`max-w-[460px] ${!isComplete ? "[&>button]:hidden" : ""}`}
+        icon={isInProgress ? <Loader2 className="animate-spin" /> : result?.errors && !result.success ? <XCircle className="text-destructive" /> : <CheckCircle2 />}
+        heading={isComplete ? "Import Complete" : "Importing ENEX file"}
+        description={isInProgress ? "Please wait while we import your notes..." : "Your import has finished."}
         onEscapeKeyDown={(event) => isInProgress && event.preventDefault()}
         onPointerDownOutside={(event) => isInProgress && event.preventDefault()}
       >
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            {isInProgress && <Loader2 className="w-5 h-5 animate-spin" />}
-            {isComplete && result && result.success > 0 && (
-              <CheckCircle2 className="w-5 h-5 text-green-700 dark:text-green-400" />
-            )}
-            {isComplete && result && result.success === 0 && result.errors > 0 && (
-              <XCircle className="w-5 h-5 text-destructive" />
-            )}
-            {isComplete ? "Import Complete" : "Importing ENEX file"}
-          </DialogTitle>
-          <DialogDescription>
-            {isInProgress && "Please wait while we import your notes..."}
-            {isComplete && "Your import has finished."}
-          </DialogDescription>
-        </DialogHeader>
-
         {isInProgress && (
-          <div className="space-y-4 py-4">
+          <WorkspaceDialogBody className="space-y-4">
             {/* File Progress */}
             {totalFiles > 1 && (
               <div className="space-y-2">
@@ -99,20 +79,20 @@ export function ImportProgressDialog({
                 {Math.round(noteProgress)}%
               </span>
             </div>
-          </div>
+          </WorkspaceDialogBody>
         )}
 
         {isComplete && result && (
-          <div className="space-y-4 py-4">
+          <WorkspaceDialogBody className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-4 bg-green-50 dark:bg-green-950/20 border border-green-500/10 rounded-2xl">
-                <div className="text-2xl font-bold text-green-700 dark:text-green-400">
+              <div className="rounded-lg bg-secondary p-3 text-center">
+                <div className="text-2xl font-bold text-secondary-foreground">
                   {result.success}
                 </div>
                 <div className="text-sm text-muted-foreground">Successful</div>
               </div>
-              <div className="text-center p-4 bg-red-50 dark:bg-red-950/20 border border-destructive/10 rounded-2xl">
-                <div className="text-2xl font-bold text-destructive">
+              <div className="rounded-lg bg-muted p-3 text-center">
+                <div className="text-2xl font-bold">
                   {result.errors}
                 </div>
                 <div className="text-sm text-muted-foreground">Failed</div>
@@ -140,17 +120,17 @@ export function ImportProgressDialog({
                 </div>
               </details>
             )}
-          </div>
+          </WorkspaceDialogBody>
         )}
 
         {isComplete && (
-          <DialogFooter>
-            <Button onClick={onClose} className="w-full rounded-full shadow-sm">
+          <WorkspaceDialogFooter>
+            <Button onClick={onClose}>
               Close
             </Button>
-          </DialogFooter>
+          </WorkspaceDialogFooter>
         )}
-      </DialogContent>
+      </WorkspaceDialogContent>
     </Dialog>
   )
 }

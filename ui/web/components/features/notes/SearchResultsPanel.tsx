@@ -519,7 +519,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                         selectingAllDisabled={allVisibleSelected || !visibleResultIds.length || panelBulkDeleting}
                         deletingDisabled={!selectedCount || panelBulkDeleting}
                         deleting={panelBulkDeleting}
-                        className="border-b px-3"
+                        className="search-results-inset border-b px-3"
                     />
                 </div>
             )
@@ -535,7 +535,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
         return (
             <div
                 data-testid="search-results-header"
-                className="sticky top-0 z-20 flex items-center justify-between border-b bg-muted px-3 py-2 text-xs font-medium text-muted-foreground"
+                className="search-results-inset sticky top-0 z-20 flex items-center justify-between border-b bg-muted px-3 py-2 text-xs font-medium text-muted-foreground"
             >
                 <div>
                     Found: <span className="font-semibold">{visibleResultsSummary.count}</span> {resultLabel}
@@ -657,6 +657,7 @@ export const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, Sea
                 data-testid="search-results-scroll-region"
                 className={cn(
                     "flex-1 min-h-0 bg-muted/10 relative",
+                    showAIResults && "ai-results-scroll",
                     usesVirtualizedList ? "notes-sidebar-list flex flex-col overflow-hidden [&>*:first-child]:shrink-0 [&>*:last-child]:min-h-0" : "overflow-y-auto"
                 )}
             >
@@ -800,7 +801,7 @@ function SearchResultsContent(props: Readonly<SearchResultsContentProps>) {
   } = props
     if (showAIResults) {
         return (
-            <div className="px-3 py-2">
+            <div className="search-results-inset px-3 py-2">
                 {(showAIInitialization || aiLoading) && (
                     <div className="flex flex-col gap-3 py-2">
                         {[1, 2, 3].map((i) => (

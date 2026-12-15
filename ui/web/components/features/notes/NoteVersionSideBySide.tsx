@@ -62,7 +62,7 @@ function VersionColumn({
       {!!snapshot.tags?.length && (
         <div className="flex flex-wrap gap-1">
           {snapshot.tags.map((tag, index) => (
-            <Badge key={index} variant="outline" className="max-w-full">
+            <Badge key={index} variant={highlightedTags.has(tag) ? "outline" : "secondary"} className="max-w-full rounded px-1.5 font-medium">
               {highlightedTags.has(tag) ? <Highlight kind={kind}>{tag}</Highlight> : tag}
             </Badge>
           ))}

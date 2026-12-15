@@ -448,6 +448,33 @@ describe('SearchResultsPanel', () => {
       .and('not.have.class', 'overflow-hidden')
   })
 
+  it('keeps both AI card edges 12px from the pane when results scroll', () => {
+    cy.window().then((win) => {
+      win.localStorage.setItem('everfreenote:aiSearchMode', JSON.stringify({ isAIEnabled: true, viewMode: 'note' }))
+    })
+    mountPanel(createController({ showFTSResults: false, ftsData: undefined, searchQuery: 'ontology' }), {
+      hasGeminiApiKey: true,
+      supabase: createAiSupabase(Array.from({ length: 12 }, (_, i) =>
+        createAiChunk('note-' + i, 'AI Result ' + i, 0, 0.84)
+      )),
+    })
+
+    const checkInsets = (view: 'Note' | 'Chunk') => {
+      cy.get('[aria-label="' + view + ' search results"] .search-result').should('be.visible')
+      cy.get('[data-testid="search-results-scroll-region"]').should(([region]) => {
+        expect(region.scrollHeight).to.be.greaterThan(region.clientHeight)
+        const bounds = region.getBoundingClientRect()
+        const card = region.querySelector('.search-result')!.getBoundingClientRect()
+        expect(card.left - bounds.left).to.be.closeTo(12, 1)
+        expect(bounds.right - card.right).to.be.closeTo(12, 1)
+      })
+    }
+
+    checkInsets('Note')
+    cy.get('[data-testid="ai-search-view-tab-chunk"]').click()
+    checkInsets('Chunk')
+  })
+
   it('keeps the AI results header sticky in notes, selection mode, and chunk view', () => {
     cy.window().then((win) => {
       win.localStorage.setItem(

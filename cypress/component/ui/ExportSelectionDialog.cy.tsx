@@ -1,4 +1,5 @@
 import React from 'react'
+import '../../../app/globals.css'
 import { ExportSelectionDialog } from '../../../ui/web/components/ExportSelectionDialog'
 import { SupabaseTestProvider } from '../../../ui/web/providers/SupabaseProvider'
 import { NoteService } from '../../../core/services/notes'
@@ -25,6 +26,29 @@ describe('ExportSelectionDialog', () => {
         proto.getNotes.restore()
     }
     getNotesStub = cy.stub(NoteService.prototype, 'getNotes')
+  })
+
+  it('keeps selection and export actions visible while scrolling a narrow dialog', () => {
+    cy.viewport(320, 520)
+    const notes = Array.from({ length: 20 }, (_, i) => ({
+      id: String(i), title: 'Long note title '.repeat(5) + i, description: 'Text',
+      updated_at: '2026-01-01', tags: ['tag'.repeat(30)],
+    }))
+    getNotesStub.resolves({ notes, totalCount: notes.length, hasMore: false })
+    cy.mount(
+      <SupabaseTestProvider supabase={mockSupabase}>
+        <ExportSelectionDialog open onOpenChange={cy.stub()} onExport={cy.stub()} />
+      </SupabaseTestProvider>
+    )
+
+    cy.get('[role=dialog] [role=checkbox]').first().click()
+    cy.get('[data-testid=export-selection-scroll-container]').scrollTo('bottom')
+    cy.get('[role=dialog]').should(([dialog]) => {
+      expect(dialog.scrollWidth).to.equal(dialog.clientWidth)
+      expect(dialog.getBoundingClientRect().bottom).to.be.at.most(520)
+    })
+    cy.contains('Selected: 1 of 20').should('be.visible')
+    cy.contains('button', 'Export (1)').should('be.visible').and('be.enabled')
   })
 
   it('renders loading state initially', () => {

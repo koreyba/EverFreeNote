@@ -4,8 +4,12 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { DownloadSimple, MagnifyingGlass } from "@phosphor-icons/react"
+import { Dialog } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { WorkspaceDialogContent, WorkspaceDialogFooter } from "@/components/ui/workspace-dialog"
 import { useSupabase } from "@ui/web/providers/SupabaseProvider"
+import { notePreview } from "@core/services/notePreview"
 import { NoteService } from "@core/services/notes"
 import type { Note } from "@core/types/domain"
 
@@ -97,14 +101,17 @@ export function ExportSelectionDialog({ open, onOpenChange, onExport }: ExportSe
     )
   }, [notes, search])
 
+  const loadSession = React.useRef<AbortController | null>(null)
   const loadPage = React.useCallback(
     async (pageToLoad: number) => {
+      const signal = loadSession.current?.signal
+      if (!signal || signal.aborted) return
       setLoading(true)
       try {
         const {
           data: { user },
         } = await supabase.auth.getUser()
-        if (!user) {
+        if (signal.aborted || !user) {
           return
         }
 
@@ -113,9 +120,11 @@ export function ExportSelectionDialog({ open, onOpenChange, onExport }: ExportSe
           {
             page: pageToLoad,
             pageSize: PAGE_SIZE,
+            signal,
           },
         )
 
+        if (signal.aborted) return
         setNotes((prev) => [...prev, ...fetchedNotes])
         setTotalCount(count)
         setHasMore(Boolean(more))
@@ -125,10 +134,12 @@ export function ExportSelectionDialog({ open, onOpenChange, onExport }: ExportSe
           setPage(pageToLoad + 1)
         }
       } catch (error) {
-        console.error("Failed to load notes for export:", error)
+        if (!signal.aborted) console.error("Failed to load notes for export:", error)
       } finally {
-        setLoading(false)
-        setInitialLoading(false)
+        if (!signal.aborted) {
+          setLoading(false)
+          setInitialLoading(false)
+        }
       }
     },
     [noteService, supabase],
@@ -136,6 +147,9 @@ export function ExportSelectionDialog({ open, onOpenChange, onExport }: ExportSe
 
   React.useEffect(() => {
     if (open) {
+      const session = new AbortController()
+      loadSession.current = session
+      setSearch("")
       setNotes([])
       setSelectedIds(new Set())
       setDeselectedIds(new Set())
@@ -143,6 +157,7 @@ export function ExportSelectionDialog({ open, onOpenChange, onExport }: ExportSe
       setPage(0)
       setInitialLoading(true)
       void loadPage(0)
+      return () => session.abort()
     }
   }, [open, loadPage])
 
@@ -156,126 +171,112 @@ export function ExportSelectionDialog({ open, onOpenChange, onExport }: ExportSe
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-full h-full sm:h-auto sm:max-h-[85vh] sm:max-w-[720px] p-4 sm:p-6 flex flex-col gap-0 sm:gap-4 sm:rounded-lg rounded-none">
-        <DialogHeader className="mb-4 sm:mb-0">
-          <DialogTitle>Export notes to .enex</DialogTitle>
-          <DialogDescription>
-            Choose notes to export. You can select everything at once or pick them one by one.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex-1 flex flex-col gap-4 min-h-0">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between shrink-0">
-            <div className="flex items-center gap-2">
-              <p className="text-sm text-muted-foreground">
-                Selected: <span className="font-medium text-foreground">{selectedCount}</span> of {totalCount}
-              </p>
-              <Button variant="outline" size="sm" className="rounded-full shadow-sm hover:bg-muted/50 transition-all" onClick={handleSelectAll} disabled={totalCount === 0}>
-                {allSelected ? "Clear selection" : "Select all"}
-              </Button>
-            </div>
-            <div className="w-full md:w-72">
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by title or text"
-                className="w-full rounded-full border border-border/40 bg-background px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 shadow-sm"
-              />
-            </div>
+      <WorkspaceDialogContent
+        className="@container h-[min(100dvh,46rem)] max-w-[720px]"
+        icon={<DownloadSimple />}
+        heading="Export notes to .enex"
+        description="Choose notes to save in a single Evernote file."
+      >
+        <div className="flex shrink-0 flex-col gap-2 border-b px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+          <div className="relative min-w-0 flex-1">
+            <MagnifyingGlass className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by title or text"
+              aria-label="Search by title or text"
+              className="bg-muted pl-9"
+            />
           </div>
-
-          {initialLoading ? (
-            <div className="flex-1 rounded-2xl border border-dashed border-border/40 p-6 text-center text-sm text-muted-foreground flex items-center justify-center">
-              Loading notes...
-            </div>
-          ) : totalCount === 0 ? (
-            <div className="flex-1 rounded-2xl border border-dashed border-border/40 p-6 text-center text-sm text-muted-foreground flex items-center justify-center">
-              You do not have any notes to export yet
-            </div>
-          ) : filteredNotes.length === 0 ? (
-            <div className="flex-1 rounded-2xl border border-dashed border-border/40 p-6 text-center text-sm text-muted-foreground flex items-center justify-center">
-              Nothing found for &quot;{search}&quot;
-            </div>
-          ) : (
-            <div className="flex-1 sm:flex-none sm:h-[55vh] rounded-2xl border border-border/40 p-2 min-h-0 overflow-hidden flex flex-col">
-              <div onScroll={handleScroll} data-testid="export-selection-scroll-container" className="flex-1 overflow-y-auto pr-1 space-y-2">
-                {filteredNotes.map((note) => {
-                  const isSelected = selectAll ? !deselectedIds.has(note.id) : selectedIds.has(note.id)
-                  return (
-                    <label
-                      key={note.id}
-                      className={`w-full text-left flex items-center gap-3 rounded-xl border p-2 transition-colors cursor-pointer ${
-                        isSelected
-                          ? "border-primary bg-primary/5 dark:bg-primary/10"
-                          : "border-border/30 hover:bg-muted/30"
-                      }`}
-                    >
-                      <Checkbox
-                        checked={isSelected}
-                        onCheckedChange={() => toggleNote(note.id)}
-                        className="mt-1"
-                        aria-label={`Select note ${note.title}`}
-                      />
-                      <div className="flex-1 min-w-0 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-semibold text-sm truncate">{note.title || "Untitled"}</h3>
-                          <span className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
-                            {new Date(note.updated_at).toLocaleDateString("en-US")}
-                          </span>
-                        </div>
-                        {note.description && (
-                          <p className="text-xs text-muted-foreground truncate">
-                            {(() => {
-                              let result = ''
-                              let inTag = false
-                              for (const ch of note.description) {
-                                if (ch === '<') { inTag = true; continue }
-                                if (ch === '>') { inTag = false; continue }
-                                if (!inTag) result += ch
-                              }
-                              return result
-                            })()}
-                          </p>
-                        )}
-                        {note.tags && note.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1">
-                            {note.tags.slice(0, 3).map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                            {note.tags.length > 3 && (
-                              <span className="text-[10px] text-muted-foreground">+{note.tags.length - 3}</span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </label>
-                  )
-                })}
-                {hasMore && (
-                  <div className="py-3 text-center text-sm text-muted-foreground">
-                    {loading ? "Loading more..." : "Scroll down to load more"}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          <div className="flex justify-end gap-2 shrink-0 pt-2 sm:pt-0">
-            <Button variant="outline" className="rounded-full shadow-sm" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
-            <Button className="rounded-full shadow-sm" onClick={handleExport} disabled={selectedCount === 0}>
-              Export{selectedCount > 0 ? ` (${selectedCount})` : ""}
+          <div className="flex items-center justify-between gap-2">
+            <p aria-live="polite" className="text-[13px] text-muted-foreground">
+              Selected: <span className="font-semibold text-foreground">{selectedCount}</span> of {totalCount}
+            </p>
+            <Button variant="ghost" size="sm" className="text-primary" onClick={handleSelectAll} disabled={totalCount === 0}>
+              {allSelected ? "Clear selection" : "Select all"}
             </Button>
           </div>
         </div>
-      </DialogContent>
+
+        <div
+          onScroll={handleScroll}
+          data-testid="export-selection-scroll-container"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-muted [scrollbar-gutter:stable_both-edges] [scrollbar-width:thin]"
+        >
+          {initialLoading || filteredNotes.length === 0 ? (
+            <p role="status" className="break-words p-6 text-center text-sm text-muted-foreground">
+              {initialLoading ? "Loading notes..." : totalCount === 0
+                ? "You do not have any notes to export yet"
+                : `Nothing found for "${search}"`}
+            </p>
+          ) : (
+            <div className="space-y-2 px-[max(0px,calc(1rem-(100cqw-100%)/2))] py-3 sm:px-[max(0px,calc(1.5rem-(100cqw-100%)/2))]">
+              {filteredNotes.map((note) => {
+                const isSelected = selectAll ? !deselectedIds.has(note.id) : selectedIds.has(note.id)
+                return (
+                  <label
+                    key={note.id}
+                    className={`group flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
+                      isSelected
+                        ? "border-primary/60! bg-secondary"
+                        : "border-input! bg-card hover:border-primary/45!"
+                    }`}
+                  >
+                    <Checkbox
+                      checked={isSelected}
+                      onCheckedChange={() => toggleNote(note.id)}
+                      className="mt-0.5"
+                      aria-label={`Select note ${note.title || "Untitled"}`}
+                    />
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="truncate text-sm font-semibold">{note.title || "Untitled"}</h3>
+                        <span className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
+                          {new Date(note.updated_at).toLocaleDateString("en-US")}
+                        </span>
+                      </div>
+                      {note.description && (
+                        <p className="truncate text-[13px] text-muted-foreground">
+                          {notePreview(note.description)}
+                        </p>
+                      )}
+                      {note.tags && note.tags.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                          {note.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="max-w-full truncate rounded bg-[var(--tag-bg)] px-1.5 py-0.5 text-xs font-medium text-[var(--tag-ink)] group-has-[[data-state=checked]]:bg-card"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                          {note.tags.length > 3 && (
+                            <span className="text-xs text-muted-foreground">+{note.tags.length - 3}</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </label>
+                )
+              })}
+              {hasMore && (
+                <div className="py-3 text-center text-sm text-muted-foreground">
+                  {loading ? "Loading more..." : "Scroll down to load more"}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <WorkspaceDialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button onClick={handleExport} disabled={selectedCount === 0}>
+            <DownloadSimple />
+            Export{selectedCount > 0 ? ` (${selectedCount})` : ""}
+          </Button>
+        </WorkspaceDialogFooter>
+      </WorkspaceDialogContent>
     </Dialog>
   )
 }

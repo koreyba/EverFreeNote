@@ -1,9 +1,10 @@
 "use client"
 
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog } from "@/components/ui/dialog"
+import { WorkspaceDialogBody, WorkspaceDialogContent, WorkspaceDialogFooter } from "@/components/ui/workspace-dialog"
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
-import { CheckCircle as CheckCircle2, CircleNotch as Loader2 } from "@phosphor-icons/react"
+import { CheckCircle as CheckCircle2, CircleNotch as Loader2, XCircle } from "@phosphor-icons/react"
 
 import type { ExportProgress } from "@core/enex/export-types"
 
@@ -21,23 +22,15 @@ export function ExportProgressDialog({ open, progress, onClose }: ExportProgress
 
   return (
     <Dialog open={open} onOpenChange={isComplete ? onClose : () => {}}>
-      <DialogContent
-        className={`sm:max-w-[420px] ${!isComplete ? "[&>button]:hidden" : ""}`}
+      <WorkspaceDialogContent
+        className={`max-w-[460px] ${!isComplete ? "[&>button]:hidden" : ""}`}
+        icon={!isComplete ? <Loader2 className="animate-spin" /> : isError ? <XCircle className="text-destructive" /> : <CheckCircle2 />}
+        heading={isComplete ? (isError ? "Export completed with errors" : "Export completed") : "Export in progress"}
+        description={isComplete ? "File is ready to download." : "Please keep this window open until export finishes."}
         onEscapeKeyDown={(event) => !isComplete && event.preventDefault()}
         onPointerDownOutside={(event) => !isComplete && event.preventDefault()}
       >
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            {!isComplete && <Loader2 className="w-5 h-5 animate-spin" />}
-            {isComplete && <CheckCircle2 className="w-5 h-5 text-green-700 dark:text-green-400" />}
-            {isComplete ? (isError ? "Export completed with errors" : "Export completed") : "Export in progress"}
-          </DialogTitle>
-          <DialogDescription>
-            {isComplete ? "File is ready to download." : "Please keep this window open until export finishes."}
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-4 py-2">
+        <WorkspaceDialogBody className="space-y-4">
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Notes</span>
@@ -48,16 +41,16 @@ export function ExportProgressDialog({ open, progress, onClose }: ExportProgress
             <Progress value={percent} className="h-2" aria-label="Export progress" />
             <div className="text-center text-sm font-semibold text-primary">{percent}%</div>
           </div>
-        </div>
+        </WorkspaceDialogBody>
 
         {isComplete && (
-          <DialogFooter>
-            <Button onClick={onClose} className="w-full rounded-full shadow-sm">
+          <WorkspaceDialogFooter>
+            <Button onClick={onClose}>
               Close
             </Button>
-          </DialogFooter>
+          </WorkspaceDialogFooter>
         )}
-      </DialogContent>
+      </WorkspaceDialogContent>
     </Dialog>
   )
 }

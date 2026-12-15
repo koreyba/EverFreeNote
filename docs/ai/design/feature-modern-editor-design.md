@@ -85,3 +85,11 @@ Image options expose a scrollable, safe-area-aware dialog with an ordered image 
 
 ## Image dimensions
 Only image width and height consisting of positive integer pixels up to 16,384 are retained by the render, clipboard and MCP sanitizers. Reading and editor DOM use temporary presentation styles so both saved dimensions determine the displayed aspect ratio, while maximum width remains responsive. For a height-only image, its natural ratio supplies a view-only width once it loads; the browser scales both dimensions together when space is limited. Before loading or on failure, no fixed-height placeholder is generated. These styles are not written back to the note. ENEX stores display dimensions on each `en-media`; resource dimensions still describe the underlying file. Supported base64 image data is embedded locally and never sent to the optional proxy.
+
+## Workspace dialogs and search
+
+The ENEX import, export and progress dialogs, note sharing, version history and WordPress publishing use the same header and action bar. Focus starts on the heading to avoid selecting a title or opening the phone keyboard. The middle area scrolls independently. On narrow screens the saved versions form a horizontal list above the preview.
+
+Sharing keeps the public read-only scope visible and makes copying the link the primary action. WordPress shows the immediate publishing behavior and the requirement to sync first. The ENEX picker cancels outstanding page requests on close so reopening cannot append an old page.
+
+AI note and chunk lists use the same 12 px inset as the library. Each scrollbar gutter counts toward this inset, including when a short list grows long enough to scroll.

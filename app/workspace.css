@@ -104,6 +104,15 @@
     border-color: var(--line);
     background: var(--wash);
     container-type: inline-size;
+    /* Both edges reserve the same space. Count that space toward the 12px inset. */
+    --card-inset: max(0px, calc(12px - (100cqw - 100%) / 2));
+    & .ai-results-scroll {
+      scrollbar-width: thin;
+      scrollbar-gutter: stable both-edges;
+      & .search-results-inset {
+        padding-inline: var(--card-inset);
+      }
+    }
     & .notes-sidebar-header {
       padding: 0 16px;
       border: 0;
@@ -464,7 +473,7 @@
       }
       /* Subtract each native gutter from the inset. Overlay scrollbars take no space. */
       & :is([role="listitem"]:has([data-layout="list"]), .note-grid-row) {
-        padding-inline: max(0px, calc(12px - (100cqw - 100%) / 2));
+        padding-inline: var(--card-inset);
       }
     }
     & [data-compact="true"] .notes-sidebar-create {
