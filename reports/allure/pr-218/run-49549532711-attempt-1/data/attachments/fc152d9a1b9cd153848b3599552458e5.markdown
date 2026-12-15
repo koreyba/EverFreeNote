@@ -1,0 +1,23 @@
+# ♿ Accessibility Audit Violations (Total Rules Failed: 1)
+
+---
+
+## ⚠️ [page-has-heading-one] Page should contain a level-one heading
+- **Severity**: moderate
+- **Description**: Ensure that the page, or at least one of its frames contains a level-one heading
+- **Learn More**: [Deque University Link](https://dequeuniversity.com/rules/axe/4.12/page-has-heading-one?application=playwright)
+
+### Affected Elements:
+
+#### Element 1
+- **Selector**: `html`
+- **HTML Snippet**:
+  ```html
+  <html lang="en" class="dark" style="color-scheme: dark;">
+  ```
+- **How to Fix**:
+  > [!TIP]
+  > Fix all of the following:
+  >   Page must have a level-one heading
+
+---
