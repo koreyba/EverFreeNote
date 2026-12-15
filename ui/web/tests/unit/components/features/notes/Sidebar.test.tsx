@@ -1,5 +1,6 @@
 import * as React from "react"
 import { render, screen, fireEvent, waitFor } from "@testing-library/react"
+import { NavRail } from "@/components/features/navigation/NavRail"
 import { Sidebar } from "@/components/features/notes/Sidebar"
 import type { User } from "@supabase/supabase-js"
 
@@ -50,8 +51,9 @@ describe("Sidebar", () => {
   })
 
   describe("Brand & Theme Header", () => {
+    const rail = <NavRail activeView="notes" onSelectView={jest.fn()} onOpenSearch={jest.fn()} onOpenSettings={jest.fn()} />
     it("renders EverFreeNote title and theme toggle", () => {
-      render(<Sidebar {...defaultProps} />)
+      render(<>{rail}<Sidebar {...defaultProps} /></>)
 
       const titleHeading = screen.getByRole("heading", { level: 1, name: "EverFreeNote" })
       expect(titleHeading.textContent).toBe("EverFreeNote")
@@ -59,7 +61,7 @@ describe("Sidebar", () => {
     })
 
     it("handles theme toggle click", async () => {
-      render(<Sidebar {...defaultProps} />)
+      render(<>{rail}<Sidebar {...defaultProps} /></>)
 
       const themeBtn = screen.getByRole("button", { name: "Toggle theme" })
       fireEvent.click(themeBtn)
@@ -144,12 +146,12 @@ describe("Sidebar", () => {
 
     it("formats notes count text correctly", () => {
       render(<Sidebar {...defaultProps} notesDisplayed={7} notesTotal={15} />)
-      expect(screen.getByText("7 of 15 notes")).toBeTruthy()
+      expect(screen.getByTitle("7 of 15 notes")).toBeTruthy()
     })
 
     it("renders fallback text when notes count props are omitted", () => {
       render(<Sidebar {...defaultProps} notesDisplayed={undefined} notesTotal={undefined} />)
-      expect(screen.getByText("- notes shown")).toBeTruthy()
+      expect(screen.getByTitle("- notes shown")).toBeTruthy()
     })
   })
 

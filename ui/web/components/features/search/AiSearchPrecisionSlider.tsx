@@ -22,20 +22,11 @@ export function AiSearchPrecisionSlider({
   onCommit,
 }: AiSearchPrecisionSliderProps) {
   return (
-    <div className={cn("space-y-2 rounded-2xl border border-border/40 bg-muted/30 dark:bg-muted/10 px-3.5 py-3.5 shadow-sm/60", disabled && "opacity-70")}>
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <div className="text-xs font-medium text-foreground">Precision</div>
-          <div className="text-[11px] text-muted-foreground">
-            Lower values return more results. Higher values keep results cleaner.
-          </div>
-        </div>
-        <div className="text-right">
-          <div className="text-xs font-medium tabular-nums">{value.toFixed(2)}</div>
-          <div className="text-[11px] text-muted-foreground">Top K {topK}</div>
-        </div>
+    <div className={cn("space-y-2 px-1 pb-1", disabled && "opacity-70")}>
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="font-medium">Precision <span className="ml-1 tabular-nums text-secondary-foreground">{value.toFixed(2)}</span></span>
+        <span className="text-muted-foreground">Top K {topK}</span>
       </div>
-
       <Slider
         min={RAG_SEARCH_THRESHOLD_MIN}
         max={RAG_SEARCH_THRESHOLD_MAX}
@@ -49,7 +40,7 @@ export function AiSearchPrecisionSlider({
 
       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
         <span>More results</span>
-        <span>Cleaner results</span>
+        <span>Closer matches</span>
       </div>
     </div>
   )

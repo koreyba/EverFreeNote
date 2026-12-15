@@ -130,6 +130,16 @@ function assertVisibleCaret($editor: JQuery<HTMLElement>) {
   expect(contrastAgainstBackground(rgba(style.caretColor), background), 'caret contrast against the editor').to.be.at.least(3)
 }
 
+function closeFormattingMenu() {
+  // Focus can open a tooltip above the menu. Escape dismisses the top layer first.
+  cy.press(Cypress.Keyboard.Keys.ESC)
+  cy.get('[role="tooltip"]').should('not.exist')
+  cy.get('[data-cy="format-more"]').then($trigger => {
+    if ($trigger.attr('aria-expanded') === 'true') cy.press(Cypress.Keyboard.Keys.ESC)
+  })
+  cy.get('[data-cy="format-more"]').should('have.attr', 'aria-expanded', 'false').and('be.focused')
+}
+
 function assertVisibleControlFocus($button: JQuery<HTMLElement>) {
   const button = $button[0]
   const style = getComputedStyle(button)
@@ -685,20 +695,24 @@ describe('Mobile Layout Adaptation', { retries: 0 }, () => {
       expect(scroll.scrollHeight, 'short note has no unnecessary scroll').to.equal(scroll.clientHeight)
     })
     cy.screenshot('editor-canvas-desktop-light')
+    cy.get('[data-cy="format-more"]').click()
     cy.get('[data-cy="clear-formatting-button"]').focus().should('be.focused')
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Toggle Spellcheck')
     cy.focused().should(assertVisibleControlFocus)
+    closeFormattingMenu()
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Note content')
     cy.focused().should(assertVisibleCaret)
     cy.focused().type(' light')
     cy.get('.tiptap').should('contain.text', 'light')
     cy.get('html').invoke('addClass', 'dark')
+    cy.get('[data-cy="format-more"]').click()
     cy.get('[data-cy="clear-formatting-button"]').focus().should('be.focused')
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Toggle Spellcheck')
     cy.focused().should(assertVisibleControlFocus)
+    closeFormattingMenu()
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Note content')
     cy.focused().should(assertVisibleCaret)
@@ -1129,7 +1143,7 @@ describe('Mobile Layout Adaptation', { retries: 0 }, () => {
     cy.get('[role="listbox"]').should('be.visible')
   })
 
-  it('preserves desktop heading buttons and a sticky top toolbar', () => {
+  it('keeps desktop headings accessible from the sticky top toolbar', () => {
     cy.viewport(1280, 900)
     mountLongEditor()
     cy.get('@noteScroll').scrollTo(0, 500)
@@ -1138,8 +1152,8 @@ describe('Mobile Layout Adaptation', { retries: 0 }, () => {
       expect($toolbar[0].getBoundingClientRect().bottom).to.be.lessThan(400)
     })
     cy.get('[aria-label="Expand editor"]').should('not.be.visible')
-    cy.get('[data-cy="h2-button"]').should('be.visible')
-    cy.get('[aria-label="Text style"]').should('not.exist')
+    cy.get('[aria-label="Text style"]').should('be.visible').click()
+    cy.contains('[role="menuitemradio"]', 'Heading 2').should('be.visible')
   })
 
   it('leaves an existing heading intact when choosing No list outside a list', () => {
@@ -1194,8 +1208,8 @@ describe('Mobile Layout Adaptation', { retries: 0 }, () => {
     }
     const controller = createMockController({ selectedNote: note })
     cy.mount(<SupabaseTestProvider supabase={mockSupabase}><NotesShell controller={controller} /></SupabaseTestProvider>)
-    cy.get('[data-cy="note-back-button"], [data-cy="note-find-button"], [data-cy="note-edit-button"], [data-cy="note-copy-button"], [data-cy="note-delete-button"], [data-cy="note-more-button"]')
-      .should('have.length', 6).each(($button) => {
+    cy.get('[data-cy="note-back-button"], [data-cy="note-find-button"], [data-cy="note-edit-button"], [data-cy="note-copy-button"], [data-cy="note-more-button"]')
+      .should('have.length', 5).each(($button) => {
         const rect = $button[0].getBoundingClientRect()
         expect(rect.width, 'reading action width').to.be.at.least(44)
         expect(rect.height, 'reading action height').to.be.at.least(44)

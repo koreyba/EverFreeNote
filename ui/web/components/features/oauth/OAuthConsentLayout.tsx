@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export function OAuthConsentLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <main className="min-h-[100dvh] bg-background text-foreground">
+    <main className="min-h-[100dvh] bg-muted text-foreground">
       <PublicPageHeader />
       <div className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-lg flex-col items-center justify-center px-6 py-10">
         {children}
@@ -28,7 +28,7 @@ export function OAuthConsentSpinner({ text }: Readonly<{ text: string }>) {
 
 export function OAuthConsentMessageCard({ title, message }: Readonly<{ title: string; message: string }>) {
   return (
-    <Card className="w-full shadow-lg" data-testid="oauth-consent-message">
+    <Card className="w-full rounded-2xl shadow-sm" data-testid="oauth-consent-message">
       <CardHeader className="text-center">
         <CardTitle className="text-2xl">{title}</CardTitle>
         <CardDescription>{message}</CardDescription>

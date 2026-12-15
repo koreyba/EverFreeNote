@@ -138,18 +138,18 @@ export const NoteView = React.memo(function NoteView({
   }), [note.content, note.description, note.id, note.tags, note.title])
 
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-card">
+    <div data-page="reading" className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-card">
       {/* Note View Header */}
       {/* gap-2 + a shrinkable mode label + a non-shrinking action group: the
           actions keep their full width and the label gives way, so the row
           can never push a control past the right edge. */}
-      <div className="relative shrink-0 md:absolute top-0 left-0 right-0 z-10 flex items-center justify-between gap-2 border-b border-border/40 bg-card/95 px-3 py-2 backdrop-blur-md md:px-5 md:py-3">
+      <div className="note-actions relative shrink-0 md:absolute top-0 left-0 right-0 z-10 flex items-center justify-between gap-2 border-b border-border/40 bg-card/95 px-3 py-2 backdrop-blur-md md:px-5 md:py-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {onBack && (
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 shrink-0 rounded-xl shadow-none md:hidden"
+              className="note-back-button h-11 w-11 shrink-0 rounded-xl shadow-none md:hidden"
               onClick={onBack}
               data-cy="note-back-button"
               aria-label="Back"
@@ -170,23 +170,22 @@ export const NoteView = React.memo(function NoteView({
               otherwise overflows the header on a phone. */}
           {onEdit && <Button
             onClick={onEdit}
-            variant="default"
+            variant="ghost"
             size="sm"
             data-cy="note-edit-button"
-            aria-label="Edit"
-            className="h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
+            aria-label="Edit" title="Edit"
+            className="note-edit-button h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
           >
             <Edit2 className="w-3.5 h-3.5 md:mr-1.5" />
-            <span className="hidden md:inline">Edit</span>
           </Button>}
           <Button
             variant="ghost"
             size="sm"
             data-cy="note-copy-button"
-            aria-label="Copy note"
+            aria-label="Copy note" title={copied ? "Copied" : "Copy note"}
             disabled={isBodyEmpty}
             onClick={() => copyNote(bodyHtml)}
-            className="h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
+            className="note-copy-button h-11 min-w-11 rounded-xl px-0 shadow-none md:h-9 md:min-w-0 md:px-3"
           >
             {copied ? (
               <Check className="w-3.5 h-3.5 md:mr-1.5 text-emerald-600" />
@@ -195,7 +194,7 @@ export const NoteView = React.memo(function NoteView({
             )}
             <span className="hidden md:inline">{copied ? "Copied" : "Copy"}</span>
           </Button>
-          {onDelete && <Button
+          {onDelete && !onEdit && <Button
             onClick={onDelete}
             variant="ghost"
             size="sm"
@@ -208,6 +207,7 @@ export const NoteView = React.memo(function NoteView({
           </Button>}
           {onEdit && <MoreActionsMenu
             noteId={note.id}
+            onDelete={onDelete}
             wordpressConfigured={wordpressConfigured}
             getExportNote={getExportNote}
             versionHistory={versionHistory}
@@ -243,6 +243,7 @@ export const NoteView = React.memo(function NoteView({
             <h1 ref={titleRef} className="note-document-title mb-1">
               {note.title}
             </h1>
+            <div className="document-info">
             <NoteMetadata key={note.id} createdAt={note.created_at} updatedAt={note.updated_at} className={note.tags?.length ? "mb-1" : undefined} />
 
             {note.tags && note.tags.length > 0 && (
@@ -253,6 +254,7 @@ export const NoteView = React.memo(function NoteView({
               </div>
             )}
 
+            </div>
             <RenderedNoteContent
               ref={bodyRef}
               className={NOTE_CONTENT_CLASS}

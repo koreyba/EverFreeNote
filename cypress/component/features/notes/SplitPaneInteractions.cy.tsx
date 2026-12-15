@@ -169,7 +169,7 @@ describe('Split pane interactions', { retries: 0 }, () => {
     openSplit()
     cy.get('[data-testid="split-pane-left"] [data-cy="note-edit-button"]').should('be.visible')
     cy.get('[data-testid="split-pane-left"] [data-cy="note-copy-button"]').should('be.visible')
-    cy.get('[data-testid="split-pane-left"] [data-cy="note-delete-button"]').should('be.visible')
+    cy.get('[data-testid="split-pane-left"] [data-cy="note-more-button"]').should('be.visible')
     cy.get('[data-testid="split-pane-right"] [data-cy="note-edit-button"]').should('be.visible')
     cy.contains('button', 'Activate').should('not.exist')
     cy.screenshot('split-pane-tools', { capture: 'viewport' })

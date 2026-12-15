@@ -46,7 +46,8 @@ describe('Unavailable local-note warning', { retries: 0 }, () => {
 
   it('clears the warning after deleting the sole unavailable local copy', () => {
     cy.screenshot('unavailable-warning-before', { capture: 'viewport' })
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
     cy.get('[role="alertdialog"]').should('not.exist')
     cy.get('[data-testid="device-sync-status"]').should('not.contain.text', 'unavailable on the server')
@@ -102,7 +103,8 @@ function backToList() {
 }
 
 function confirmSingleDelete() {
-  cy.get('[data-cy="note-delete-button"]').click()
+  cy.get('[data-cy="note-more-button"]').click()
+  cy.get('[data-cy="delete-note-menu-item"]').click()
   cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
   cy.get('[role="alertdialog"]').should('not.exist')
 }
@@ -218,7 +220,8 @@ describe('Unavailable local-note warning with multiple notes and sessions', { re
     cy.then(() => webOfflineStorageAdapter.saveNote(localNote(firstId, 'First local copy')))
     cy.mount(<SupabaseTestProvider supabase={client} user={user}><ControlledApp /></SupabaseTestProvider>)
     openMissing('First local copy')
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('[role="alertdialog"]').contains('button', 'Cancel').click()
     cy.get('[data-testid="device-sync-status"]').should('contain.text', 'unavailable on the server')
     cy.then(() => { failedDeletes.add(firstId) })
@@ -351,7 +354,9 @@ describe('Unavailable local-note warning with multiple notes and sessions', { re
     openMissing('First local copy')
     cy.then(() => { restoredFirst = true })
     cy.then(() => currentController.refreshSelectedNote(new AbortController().signal))
-    cy.contains('Restored on server').should('be.visible')
+    cy.get('.note-document-title:visible').should($title => {
+      expect($title.val() || $title.text()).to.equal('Restored on server')
+    })
     cy.get('[data-testid="device-sync-status"]').should('not.contain.text', 'unavailable on the server')
   })
 
@@ -446,7 +451,8 @@ describe('Unavailable local-note warning with multiple notes and sessions', { re
     })
     cy.mount(<SwitchableApp client={client} />)
     openMissing('First account copy')
-    cy.get('[data-cy="note-delete-button"]').click()
+    cy.get('[data-cy="note-more-button"]').click()
+    cy.get('[data-cy="delete-note-menu-item"]').click()
     cy.get('[role="alertdialog"]').contains('button', 'Delete').click()
     cy.wrap(null).should(() => expect(heldDelete).to.be.a('function'))
     cy.get('[data-cy="switch-other-account"]').click({ force: true })

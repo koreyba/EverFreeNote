@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import './inter.css';
 @import "tailwindcss";
+@import "./workspace.css";
 
 [data-note-find-current] {
   outline: 2px solid #f59e0b;
@@ -44,25 +45,6 @@ button,
 
 .dark {
   color-scheme: dark;
-}
-
-/* Preserve room for the virtualized list in unusually short desktop windows.
-   The outer scroll is a fallback when even this compact layout cannot fit. */
-@media (min-width: 768px) and (max-height: 480px) {
-  .notes-sidebar-content { overflow-y: auto; }
-  .notes-sidebar-header { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem; }
-  .notes-sidebar-brand-row { flex: 1; min-width: 0; margin-bottom: 0; }
-  .notes-sidebar-search { width: 2.5rem; flex: none; }
-  .notes-sidebar-search > div { padding: 0; font-size: 0; }
-  .notes-sidebar-controls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.25rem; }
-  .notes-sidebar-create { flex: 1; min-width: 0; }
-  .notes-sidebar-count { flex: none; max-width: 65%; }
-  .notes-sidebar-selection { flex-basis: 100%; max-width: none; }
-  .notes-sidebar-selection-toggle { width: 2.75rem; min-width: 2.75rem; padding-inline: 0; }
-  .notes-sidebar-selection-toggle > span { display: none; }
-  .notes-sidebar-selection-toggle > svg { display: block; }
-  .notes-sidebar-list { min-height: 8rem; flex-shrink: 0; }
-  .notes-sidebar-profile { padding: 0.25rem; }
 }
 
 @media (max-width: 767px) {
@@ -507,41 +489,41 @@ mark {
      ============================================================================= */
 
   /* Backgrounds */
-  --color-background: oklch(99% 0.003 240);
-  --color-foreground: oklch(22% 0.015 240);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
 
   /* Cards and surfaces */
-  --color-card: oklch(100% 0 0);
-  --color-card-foreground: oklch(22% 0.015 240);
-  --color-popover: oklch(100% 0 0);
-  --color-popover-foreground: oklch(22% 0.015 240);
+  --color-card: var(--paper);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
 
   /* Primary - Vibrant Emerald */
-  --color-primary: oklch(49% 0.17 145); /* a11y fix: was 52%, darkened to meet WCAG AA 4.5:1 */
+  --color-primary: #117451;
   --color-primary-foreground: oklch(100% 0 0);
 
   /* Secondary */
-  --color-secondary: oklch(96% 0.015 145);
-  --color-secondary-foreground: oklch(40% 0.05 145);
+  --color-secondary: #e4f2ec;
+  --color-secondary-foreground: #206549;
 
   /* Muted */
-  --color-muted: oklch(96% 0.005 240);
-  --color-muted-foreground: oklch(45% 0.015 240); /* a11y fix: darkened to meet WCAG AA 4.5:1 on bg-muted */
+  --color-muted: var(--wash);
+  --color-muted-foreground: var(--sub);
 
   /* Accent - Minty fresh */
-  --color-accent: oklch(96% 0.03 145);
-  --color-accent-foreground: oklch(40% 0.05 145);
+  --color-accent: #e9f2ee;
+  --color-accent-foreground: #1e5c46;
 
   /* Destructive */
   --color-destructive: oklch(48% 0.2 29); /* a11y fix: was 52%, darkened to meet WCAG AA 4.5:1 */
   --color-destructive-foreground: oklch(100% 0 0);
 
   /* Borders and inputs */
-  --color-border: oklch(94% 0.003 240);
-  --color-input: oklch(94% 0.003 240);
+  --color-border: var(--line);
+  --color-input: var(--divider);
 
   /* Focus ring */
-  --color-ring: oklch(49% 0.17 145);
+  --color-ring: var(--solid);
 
   /* Charts */
   --color-chart-1: oklch(69.75% 0.1403 50.58);
@@ -551,14 +533,14 @@ mark {
   --color-chart-5: oklch(76.07% 0.1682 41.23);
 
   /* Sidebar */
-  --color-sidebar-background: oklch(97.5% 0.004 240);
-  --color-sidebar-foreground: oklch(35% 0.015 240);
-  --color-sidebar-primary: oklch(49% 0.17 145);
-  --color-sidebar-primary-foreground: oklch(100% 0 0);
-  --color-sidebar-accent: oklch(95% 0.02 145);
-  --color-sidebar-accent-foreground: oklch(30% 0.05 145);
-  --color-sidebar-border: oklch(93.5% 0.004 240);
-  --color-sidebar-ring: oklch(49% 0.17 145);
+  --color-sidebar-background: var(--wash);
+  --color-sidebar-foreground: var(--color-foreground);
+  --color-sidebar-primary: var(--color-primary);
+  --color-sidebar-primary-foreground: var(--color-primary-foreground);
+  --color-sidebar-accent: var(--color-accent);
+  --color-sidebar-accent-foreground: var(--color-accent-foreground);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--color-ring);
 }
 
 /* =============================================================================
@@ -567,43 +549,43 @@ mark {
 
 .dark {
   /* Backgrounds - softer dark gray for reduced eye strain */
-  --color-background: oklch(20% 0.015 256);
-  --color-foreground: oklch(95% 0.005 256);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
 
   /* Cards - slightly elevated from background for depth */
-  --color-card: oklch(24% 0.015 256);
-  --color-card-foreground: oklch(95% 0.005 256);
+  --color-card: var(--paper);
+  --color-card-foreground: var(--ink);
 
   /* Popovers - even more elevated */
-  --color-popover: oklch(26% 0.015 256);
-  --color-popover-foreground: oklch(95% 0.005 256);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
 
   /* Primary - vibrant emerald green for dark theme */
-  --color-primary: oklch(66% 0.15 145);
+  --color-primary: #60c89f;
   --color-primary-foreground: oklch(12% 0.01 145);
 
   /* Secondary */
-  --color-secondary: oklch(30% 0.02 256);
-  --color-secondary-foreground: oklch(95% 0.005 256);
+  --color-secondary: #223a31;
+  --color-secondary-foreground: #a8e4ce;
 
   /* Muted */
-  --color-muted: oklch(28% 0.015 256);
-  --color-muted-foreground: oklch(69% 0.01 256);
+  --color-muted: var(--wash);
+  --color-muted-foreground: var(--sub);
 
   /* Accent */
-  --color-accent: oklch(32% 0.04 145);
-  --color-accent-foreground: oklch(95% 0.005 256);
+  --color-accent: #233f36;
+  --color-accent-foreground: #d5eee3;
 
   /* Destructive */
   --color-destructive: oklch(65% 0.2 29); /* a11y fix: brightened for contrast on dark bg */
   --color-destructive-foreground: oklch(14% 0.05 240);
 
   /* Borders and inputs */
-  --color-border: oklch(32% 0.015 256);
-  --color-input: oklch(32% 0.015 256);
+  --color-border: var(--line);
+  --color-input: var(--divider);
 
   /* Focus ring */
-  --color-ring: oklch(66% 0.15 145);
+  --color-ring: var(--on);
 
   /* Charts */
   --color-chart-1: oklch(65% 0.18 145);
@@ -613,14 +595,14 @@ mark {
   --color-chart-5: oklch(65% 0.18 351);
 
   /* Sidebar - matched to card background for visual continuity */
-  --color-sidebar-background: oklch(24% 0.015 256);
-  --color-sidebar-foreground: oklch(92% 0.005 256);
-  --color-sidebar-primary: oklch(66% 0.15 145);
-  --color-sidebar-primary-foreground: oklch(12% 0.01 145);
-  --color-sidebar-accent: oklch(30% 0.03 145);
-  --color-sidebar-accent-foreground: oklch(92% 0.005 256);
-  --color-sidebar-border: oklch(28% 0.015 256);
-  --color-sidebar-ring: oklch(66% 0.15 145);
+  --color-sidebar-background: var(--wash);
+  --color-sidebar-foreground: var(--color-foreground);
+  --color-sidebar-primary: var(--color-primary);
+  --color-sidebar-primary-foreground: var(--color-primary-foreground);
+  --color-sidebar-accent: var(--color-accent);
+  --color-sidebar-accent-foreground: var(--color-accent-foreground);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--color-ring);
 }
 
 /* 

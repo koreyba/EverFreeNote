@@ -190,7 +190,7 @@ const NoteRow = memo(({ index, style, ariaAttributes, ...props }: RowComponentPr
 
   if (layout === "grid") {
     return (
-      <div style={style} className="grid min-h-[200px] grid-cols-2 gap-2 px-2 py-1" role="presentation">
+      <div style={style} className="note-grid-row grid min-h-[184px] grid-cols-2 gap-2" role="presentation">
         {items.slice(firstIndex, firstIndex + columns).map((note, offset) => (
           <div key={note.id} className="min-w-0" role="listitem" aria-posinset={firstIndex + offset + 1} aria-setsize={items.length}>
             {renderNote(note)}
@@ -350,7 +350,7 @@ export const NoteList = memo(function NoteList({
   }, [ftsHasMore, ftsLoadingMore, onLoadMoreFts, searchResultCount])
 
   // Dynamic row height for virtualized lists - measures actual content height
-  const dynamicRowHeight = useDynamicRowHeight({ defaultRowHeight: layout === "grid" ? 200 : 140, key: layout })
+  const dynamicRowHeight = useDynamicRowHeight({ defaultRowHeight: layout === "grid" ? 184 : 102, key: layout })
   const dynamicSearchRowHeight = useDynamicRowHeight({ defaultRowHeight: 180 })
 
   // Memoize item data for virtualized list (notes only)

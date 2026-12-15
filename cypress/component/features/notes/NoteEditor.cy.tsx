@@ -104,7 +104,7 @@ describe('NoteEditor Component', () => {
     const props = { ...getDefaultProps(), lastSavedAt }
     cy.mount(<NoteEditor {...props} />)
 
-    cy.contains(`Last local save (any note): ${new Date(lastSavedAt).toLocaleTimeString()}`).should('be.visible')
+    cy.get(".last-saved").should("be.visible").and("have.attr", "title", `Last local save (any note): ${new Date(lastSavedAt).toLocaleTimeString()}`)
   })
 
   it('debounces autosave', () => {
@@ -255,7 +255,7 @@ describe('NoteEditor Component', () => {
     cy.get('[placeholder="Note title"]').clear().type('Changed Title')
 
     // Click Save before the debounce fires — this should cancel the pending autosave
-    cy.contains('button', 'Save').click()
+    cy.get('[data-cy="note-save-button"]').click()
 
     // onSave should be called, but onAutoSave should NOT fire
     cy.get('@onSave').should('have.been.calledOnce')
@@ -521,8 +521,8 @@ describe('NoteEditor Component', () => {
     cy.get('.tiptap').should('be.visible')
     cy.get('.overflow-y-auto').scrollTo('bottom', { duration: 100, ensureScrollable: false })
 
-    cy.contains('button', 'Save').should('be.visible')
-    cy.contains('button', 'Read').should('be.visible')
+    cy.get('[data-cy="note-save-button"]').should('be.visible')
+    cy.get('[data-cy="note-read-button"]').should('be.visible')
 
     cy.get('[data-cy="bold-button"]').should('be.visible')
   })

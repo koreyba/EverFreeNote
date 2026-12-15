@@ -181,7 +181,7 @@ describe('Desktop split view', { retries: 0 }, () => {
       })
     })
     cy.viewport(1200, 800)
-    cy.get('[data-testid="split-pane-right"] [data-cy="note-delete-button"]').then($button => {
+    cy.get('[data-testid="split-pane-right"] [data-cy="note-more-button"]').then($button => {
       const button = $button[0].getBoundingClientRect()
       cy.get('[data-testid="split-pane-right"]').then($pane => {
         expect(button.right).to.be.at.most($pane[0].getBoundingClientRect().right)
@@ -211,7 +211,7 @@ describe('Desktop split view', { retries: 0 }, () => {
     openTwoNotes()
     cy.viewport(1080, 800)
     cy.get('[data-testid="split-pane-right"]').should('be.visible')
-    cy.get('[data-testid="split-pane-right"] [data-cy="note-delete-button"]').then($button => {
+    cy.get('[data-testid="split-pane-right"] [data-cy="note-more-button"]').then($button => {
       cy.get('[data-testid="split-pane-right"]').then($pane => {
         expect($button[0].getBoundingClientRect().right).to.be.at.most($pane[0].getBoundingClientRect().right)
       })

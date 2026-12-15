@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState, type DragEvent, type KeyboardEvent, type WheelEvent } from "react"
-import { WarningCircle as AlertCircle, CaretLeft as ChevronLeft, CaretRight as ChevronRight, CircleNotch as Loader2, Columns, Rectangle, Plus, Circle, X } from "@phosphor-icons/react"
+import { ArrowsOutSimple, ArrowsInSimple, WarningCircle as AlertCircle, CaretLeft as ChevronLeft, CaretRight as ChevronRight, CircleNotch as Loader2, Columns, Rectangle, Plus, Circle, X } from "@phosphor-icons/react"
 import { MAX_NOTE_WORKSPACE_TABS, type NoteWorkspaceTab } from "@core/services/noteWorkspaceTabs"
 import { Button } from "@/components/ui/button"
 import { cn } from "@ui/web/lib/utils"
@@ -23,6 +23,8 @@ export type NotesTabStripProps = {
   onToggleSplit?: () => void
   splitView?: boolean
   splitDisabled?: boolean
+  focusMode?: boolean
+  onToggleFocus?: () => void
 }
 
 type ReadonlyNotesTabStripProps = Readonly<NotesTabStripProps>
@@ -159,6 +161,8 @@ export function NotesTabStrip({
   onToggleSplit,
   splitView = false,
   splitDisabled = false,
+  focusMode = false,
+  onToggleFocus,
 }: ReadonlyNotesTabStripProps) {
   const drag = useNoteDragSource()
   const tabViewportRef = useRef<HTMLDivElement | null>(null)
@@ -336,7 +340,7 @@ export function NotesTabStrip({
         type="button"
         variant="ghost"
         size="icon"
-        className="h-8 w-6 shrink-0"
+        className={cn("h-8 w-6 shrink-0", direction === -1 ? "tabs-scroll-left" : "tabs-scroll-right")}
         data-cy={direction === -1 ? "tabs-scroll-left" : "tabs-scroll-right"}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => scrollByTabs(direction)}
@@ -350,12 +354,12 @@ export function NotesTabStrip({
   }
 
   return (
-    <div className="hidden min-w-0 items-center gap-1 border-b border-border/60 bg-background/80 px-2 py-1 backdrop-blur md:flex">
+    <div data-strip style={{ "--tabs-max": (tabs.length * 218) + "px" } as React.CSSProperties} className="hidden min-w-0 items-center gap-1 border-b border-border/60 bg-background/80 px-2 py-1 backdrop-blur md:flex">
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        className="h-8 w-8 shrink-0"
+        className="add-tab-button h-8 w-8 shrink-0"
         data-cy="add-tab-button"
         onMouseDown={(event) => event.preventDefault()}
         onClick={onAddTab}
@@ -429,7 +433,7 @@ export function NotesTabStrip({
                   }}
                   variant="ghost"
                   className={cn(
-                    "h-8 min-w-0 flex-1 justify-start rounded-md px-2 text-xs",
+                    "workspace-tab h-8 min-w-0 flex-1 justify-start rounded-md px-2 text-xs",
                     isActive && "font-semibold text-foreground hover:bg-transparent",
                   )}
                   title={label}
@@ -444,7 +448,7 @@ export function NotesTabStrip({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="mr-0.5 h-6 w-6 shrink-0 text-muted-foreground opacity-70 hover:text-foreground group-hover:opacity-100"
+                  className="workspace-tab-close mr-0.5 h-6 w-6 shrink-0 text-muted-foreground opacity-70 hover:text-foreground group-hover:opacity-100"
                   data-cy="workspace-tab-close"
                   aria-label={tab.noteId ? `Close ${label}` : "Close empty note tab"}
                   title={`Close ${label}`}
@@ -459,12 +463,22 @@ export function NotesTabStrip({
         </div>
       </div>
       {renderScrollButton(1)}
+      {onToggleFocus && (
+        <button
+          type="button" className="focus-control" data-cy="focus-mode"
+          title={focusMode ? "Exit focus mode (Esc)" : "Focus mode"}
+          aria-label={focusMode ? "Exit focus mode" : "Focus mode"}
+          aria-pressed={focusMode} onClick={onToggleFocus}
+        >
+          {focusMode ? <ArrowsInSimple /> : <ArrowsOutSimple />}
+        </button>
+      )}
       {onToggleSplit && (
         <Button
           type="button"
           variant={splitView ? "default" : "ghost"}
           size="icon"
-          className="h-8 w-8 shrink-0"
+          className="workspace-split-button h-8 w-8 shrink-0"
           data-cy="workspace-split-button"
           aria-label={splitView ? "Close split view" : "Open split view"}
           aria-pressed={splitView}

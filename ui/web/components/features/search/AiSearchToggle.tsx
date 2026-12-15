@@ -102,10 +102,10 @@ export function AiSearchToggle({
       <Label
         data-testid="ai-search-toggle-label"
         htmlFor="ai-search-toggle"
-        className="flex items-center gap-1 text-xs cursor-pointer select-none"
+        className="flex items-center gap-1 text-[13px] font-medium cursor-pointer select-none"
       >
-        <Sparkles className="w-3 h-3" />
-        AI RAG Search
+        <Sparkles className="h-4 w-4 text-primary" />
+        AI search
       </Label>
     </div>
   )

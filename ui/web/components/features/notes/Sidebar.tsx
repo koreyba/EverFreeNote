@@ -3,8 +3,6 @@
 import * as React from "react"
 import { Check, ListChecks, SignOut as LogOut, Plus, MagnifyingGlass as Search, Gear as Settings, ListBullets, SquaresFour } from "@phosphor-icons/react"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { BrandLogo } from "@/components/BrandLogo"
 import { BulkDeleteDialog } from "@/components/features/notes/BulkDeleteDialog"
 import { SelectionModeActions } from "@/components/features/notes/SelectionModeActions"
 import { User } from "@supabase/supabase-js"
@@ -35,6 +33,7 @@ interface NoteListSidebarProps {
   noteListLayout?: NoteListLayout
   onChangeNoteListLayout?: (layout: NoteListLayout) => void
   mobileHeading?: string
+  filtered?: boolean
   primaryControls: React.ReactNode
   controlsHint?: React.ReactNode
   selectionControls?: React.ReactNode
@@ -89,6 +88,7 @@ export function Sidebar({
       <NoteListSidebar
         {...sidebarProps}
         mobileHeading="Notes"
+        filtered={!!sidebarProps.filterByTag}
         onEnterSelectionMode={hasVisibleNotes ? onEnterSelectionMode : undefined}
         onExitSelectionMode={onExitSelectionMode}
         selectionToggleDisabled={bulkDeleting}
@@ -152,6 +152,7 @@ export function NoteListSidebar({
   noteListLayout = "list",
   onChangeNoteListLayout,
   mobileHeading,
+  filtered,
   primaryControls,
   controlsHint,
   selectionControls,
@@ -191,6 +192,8 @@ export function NoteListSidebar({
       style={{ "--notes-sidebar-width": `${resizer.width}px` } as React.CSSProperties}
       id="notes-sidebar"
       data-testid={dataTestId}
+      data-compact
+      data-library={!!mobileHeading}
       aria-label={ariaLabel}
     >
       <div
@@ -208,24 +211,9 @@ export function NoteListSidebar({
       />
       <div className="notes-sidebar-content flex min-h-0 flex-1 flex-col">
         {/* Header */}
-        <div className="notes-sidebar-header hidden p-4 border-b md:block">
-          <div className={cn("notes-sidebar-brand-row flex items-center justify-between", onOpenSearch && "mb-4")}>
-            <div className="flex items-center gap-2.5">
-              <div className="relative">
-                <BrandLogo className="h-8 w-8 shrink-0 transition-transform hover:scale-105" />
-                {/* Sync Status Dot */}
-                <span
-                  className={cn(
-                    "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-card",
-                    syncStatus.className
-                  )}
-                  title={syncStatus.label}
-                  aria-hidden="true"
-                />
-              </div>
-              <h1 className="text-lg font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">EverFreeNote</h1>
-            </div>
-            <ThemeToggle />
+        {mobileHeading && <div className="notes-sidebar-header hidden p-4 border-b md:block">
+          <div className="notes-sidebar-brand-row flex items-center justify-between mb-4">
+            <h1>EverFreeNote</h1>
           </div>
 
           {/* Search */}
@@ -238,10 +226,10 @@ export function NoteListSidebar({
           >
             <Search aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground transition-colors group-hover:text-foreground mr-2 pointer-events-none" />
             <div className="flex w-full items-center h-10 px-3 pl-9 py-2 rounded-full border border-border/80 bg-background/50 hover:bg-background hover:border-border transition-all duration-200 text-sm text-muted-foreground text-left shadow-sm group-hover:shadow">
-              Click to search
+              Search notes <kbd aria-hidden="true">⌘ K</kbd>
             </div>
           </button>}
-        </div>
+        </div>}
 
         {/* List controls */}
         <div className="notes-sidebar-controls flex flex-col gap-3 p-4 border-b bg-muted/5">
@@ -258,17 +246,17 @@ export function NoteListSidebar({
           <div className={cn("notes-sidebar-count flex min-h-12 min-w-0 items-center gap-1", selecting && "notes-sidebar-selection gap-0.5")}>
             {selectionControls || (
               <>
-                <p title={notesCountText} className="line-clamp-2 min-w-0 flex-1 text-[11px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
-                  {notesCountText}
+                <p title={notesCountText} aria-label={notesCountText} className="line-clamp-2 min-w-0 flex-1 text-[11px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
+                  {mobileHeading ? <>{filtered ? "Filtered" : "All notes"} <span>{notesTotal ?? notesDisplayed ?? "–"}</span></> : notesCountText}
                 </p>
                 {onChangeNoteListLayout && (
                   <div role="group" aria-label="Note layout" className="flex shrink-0 items-center rounded-full bg-muted/70 p-0.5">
-                    <Button type="button" variant="ghost" size="icon" aria-label="List view" aria-pressed={noteListLayout === "list"}
+                    <Button type="button" variant="ghost" size="icon" aria-label="List view" title="List view" aria-pressed={noteListLayout === "list"}
                       onClick={() => onChangeNoteListLayout("list")}
                       className={cn("h-11 w-11 rounded-full text-muted-foreground", noteListLayout === "list" && "bg-background text-foreground shadow-sm")}>
                       <ListBullets className="h-4 w-4" aria-hidden="true" />
                     </Button>
-                    <Button type="button" variant="ghost" size="icon" aria-label="Grid view" aria-pressed={noteListLayout === "grid"}
+                    <Button type="button" variant="ghost" size="icon" aria-label="Grid view" title="Grid view" aria-pressed={noteListLayout === "grid"}
                       onClick={() => onChangeNoteListLayout("grid")}
                       className={cn("h-11 w-11 rounded-full text-muted-foreground", noteListLayout === "grid" && "bg-background text-foreground shadow-sm")}>
                       <SquaresFour className="h-4 w-4" aria-hidden="true" />
@@ -310,6 +298,7 @@ export function NoteListSidebar({
             <div className="flex items-center gap-2.5 flex-1 min-w-0">
               <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold text-xs border border-primary/20 shrink-0 shadow-sm">
                 {user.email?.[0]?.toUpperCase()}
+                <span className={cn("sync-marker", syncStatus.className)} title={syncStatus.label} aria-hidden="true" />
               </div>
               <span className="text-xs font-medium text-foreground/80 truncate">{user.email}</span>
             </div>

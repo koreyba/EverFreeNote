@@ -153,6 +153,17 @@ describe("EditorMenuBar", () => {
     })
   })
 
+  it("keeps the common actions in the note toolbar and exposes secondary commands through More", () => {
+    const { editor } = createMockEditor()
+    render(<EditorMenuBar adaptive editor={editor} {...defaultProps} />)
+    const more = screen.getByRole("button", { name: "More formatting" })
+    expect(screen.getByRole("button", { name: "Lists" })).toBeTruthy()
+    expect(screen.queryByRole("button", { name: "Toggle Spellcheck" })).toBeNull()
+    fireEvent.click(more)
+    fireEvent.click(screen.getByRole("button", { name: "Toggle Spellcheck" }))
+    expect(defaultProps.onToggleSpellcheck).toHaveBeenCalledTimes(1)
+  })
+
   describe("History actions", () => {
     it("disables undo button when historyState.canUndo is false", () => {
       const { editor } = createMockEditor()

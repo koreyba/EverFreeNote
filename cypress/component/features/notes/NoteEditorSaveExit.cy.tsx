@@ -204,13 +204,13 @@ describe('NoteEditor save on exit (web)', () => {
     cy.mount(<TestHarness initialSelectedId="note-1" />)
 
     pastePlainText(pasted)
-    cy.contains('button', 'Save').click()
+    cy.get('[data-cy="note-save-button"]').click()
     cy.get('[data-cy="select-note-note-2"]').click()
     cy.get('[data-cy="select-note-note-1"]').click()
     cy.get('[data-cy="editor-content"]').should('contain', pasted)
 
     cy.get('[data-cy="editor-content"]').click().type(typed)
-    cy.contains('button', 'Read').click()
+    cy.get('[data-cy="note-read-button"]').click()
     cy.get('[data-cy="note-view"]').should('contain', pasted)
     cy.get('[data-cy="note-view"]').should('contain', typed.trim())
     cy.get('[data-cy="edit-note"]').click()

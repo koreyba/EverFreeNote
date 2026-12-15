@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { FileText, Tag, Trash, MagnifyingGlass as Search, Gear as Settings, Sidebar as PanelLeftClose, SidebarSimple as PanelLeft } from "@phosphor-icons/react"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { BrandLogo } from "@/components/BrandLogo"
+import { Notebook, Tag, Trash, MagnifyingGlass as Search, Gear as Settings, Sidebar as PanelLeftClose, SidebarSimple as PanelLeft } from "@phosphor-icons/react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@ui/web/lib/utils"
 import { useMobileNavigationHidden } from "./MobileWorkspace"
@@ -64,7 +66,7 @@ export function NavRail({
     {
       id: "notes" as MainNavView,
       label: "Notes",
-      icon: FileText,
+      icon: Notebook,
       onClick: () => onSelectView("notes"),
       active: activeView === "notes" && !searchActive,
     },
@@ -106,6 +108,8 @@ export function NavRail({
       {/* Desktop Navigation Rail (Visible on md and larger) */}
       <nav
         aria-label="Main Navigation"
+        data-open={isExpanded}
+        data-nav-rail
         data-testid={dataTestId ?? "desktop-nav-rail"}
         className={cn(
           "hidden md:flex flex-col justify-between border-r border-sidebar-border bg-sidebar-background transition-all duration-300 z-20 shrink-0 h-screen sticky top-0 py-3",
@@ -114,21 +118,10 @@ export function NavRail({
         )}
       >
         <div className="space-y-4 w-full">
-          {/* Collapse/Expand Toggle */}
-          <div className={cn("flex items-center", isExpanded ? "justify-between px-1" : "justify-center")}>
-            {isExpanded && <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Menu</span>}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
-              onClick={handleToggleExpand}
-              aria-label={isExpanded ? "Collapse panel" : "Expand panel"}
-              title={isExpanded ? "Collapse panel" : "Expand panel"}
-            >
-              {isExpanded ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeft className="h-4 w-4" />}
-            </Button>
+          <div className="nav-brand">
+            <BrandLogo />
+            {isExpanded && <span>Menu</span>}
           </div>
-
           {/* Main Navigation Views */}
           <div className="space-y-1 w-full">
             {navItems.map((item) => {
@@ -144,10 +137,10 @@ export function NavRail({
                     isExpanded ? "px-3 py-2 h-10 gap-3" : "px-0 py-2 h-10 justify-center",
                     item.active && "bg-primary/10 text-primary hover:bg-primary/15 font-semibold"
                   )}
-                  title={item.label}
+                  aria-label={item.label} title={item.label}
                   aria-current={item.active ? "page" : undefined}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon aria-hidden="true" weight={item.active ? "duotone" : "regular"} className="h-4 w-4 shrink-0" />
                   {isExpanded && <span className="text-sm truncate">{item.label}</span>}
                 </Button>
               )
@@ -157,7 +150,17 @@ export function NavRail({
 
         {/* Quick Actions (Search & Settings Triggers) */}
         <div className="space-y-1 w-full pt-3 border-t border-sidebar-border/60">
-          {actionItems.map((item) => {
+          <Button
+            variant="ghost"
+            title={isExpanded ? "Collapse panel" : "Expand panel"}
+            aria-label={isExpanded ? "Collapse panel" : "Expand panel"}
+            onClick={handleToggleExpand}
+          >
+            {isExpanded ? <PanelLeftClose /> : <PanelLeft />}
+            {isExpanded && <span>Collapse</span>}
+          </Button>
+          <ThemeToggle expanded={isExpanded} />
+          {actionItems.filter(item => activeView !== "notes" || item.id !== "search").map((item) => {
             const Icon = item.icon
             return (
               <Button
@@ -170,10 +173,10 @@ export function NavRail({
                   isExpanded ? "px-3 py-2 h-10 gap-3" : "px-0 py-2 h-10 justify-center",
                   item.active ? "bg-primary/10 text-primary hover:bg-primary/15 font-semibold" : "text-muted-foreground hover:text-foreground"
                 )}
-                title={item.label}
+                aria-label={item.label} title={item.label}
                 aria-current={item.active ? "page" : undefined}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon aria-hidden="true" weight={item.active ? "duotone" : "regular"} className="h-4 w-4 shrink-0" />
                 {isExpanded && <span className="text-sm truncate">{item.label}</span>}
               </Button>
             )

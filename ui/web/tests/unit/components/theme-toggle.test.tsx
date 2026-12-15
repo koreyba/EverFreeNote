@@ -100,3 +100,12 @@ describe("ThemeToggle", () => {
     expect(button).toBeTruthy()
   })
 })
+
+it.each(["light", "dark"] as const)("names the target theme when the navigation expands in %s mode", (theme) => {
+  jest.mocked(useTheme).mockReturnValue({ theme, resolvedTheme: theme, themes: ["light", "dark"], setTheme: mockSetTheme })
+  const { rerender } = render(<ThemeToggle expanded />)
+  const label = theme === "light" ? "Dark mode" : "Light mode"
+  expect(screen.getByRole("button", { name: label }).textContent).toBe(label)
+  rerender(<ThemeToggle />)
+  expect(screen.queryByText(label)).toBeNull()
+})

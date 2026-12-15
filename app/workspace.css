@@ -1,0 +1,1660 @@
+:root {
+  --ink: #202a2b;
+  --body: #303738;
+  --sub: #5f6e6c;
+  --soft: #657471;
+  --icon: #536162;
+  --wash: #f6f8f8;
+  --line: #e4e9e9;
+  --divider: #d5dcdb;
+  --tag-bg: #e4efea;
+  --tag-ink: #2e684f;
+  --paper: #fff;
+  --on: #12664b;
+  --solid: #147956;
+  --tint: #e2f2eb;
+  --hover: #ecf0f0;
+  --chip: #e9f4ef;
+  &.dark {
+    --ink: #eef2f1;
+    --body: #dce1e0;
+    --sub: #abb8b6;
+    --soft: #99a9a7;
+    --icon: #bcc9c8;
+    --wash: #1d2123;
+    --line: #313a3c;
+    --divider: #414b4d;
+    --tag-bg: #243e35;
+    --tag-ink: #a9dfca;
+    --paper: #171b1d;
+    --on: #96e0c3;
+    --solid: #197554;
+    --tint: #213d35;
+    --hover: #293032;
+    --chip: #203930;
+  }
+  & :is(button, [role="button"]):focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: -2px;
+  }
+  & body {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  & [data-nav-rail] {
+    background: var(--paper);
+    border-color: var(--line);
+    width: 60px;
+    padding: 0 9px 10px;
+    &[data-open="true"] {
+      width: 166px;
+    }
+    & .nav-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      gap: 4px;
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.4px;
+    }
+    & .nav-brand img {
+      width: 36px;
+      height: 36px;
+      flex: none;
+    }
+    & button {
+      background: none;
+      box-shadow: none;
+      padding: 0;
+      gap: 10px;
+      display: flex;
+      width: 100%;
+      height: 41px;
+      justify-content: center;
+      align-items: center;
+      border: 0;
+      border-radius: 10px;
+      color: var(--icon);
+    }
+    &[data-open="true"] button {
+      justify-content: start;
+      padding-left: 12px;
+    }
+    & button svg {
+      width: 21px;
+      height: 21px;
+    }
+    & button:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
+    & button[aria-current="page"] {
+      background: var(--tint);
+      color: var(--on);
+    }
+    & > div:last-child {
+      border: 0;
+    }
+  }
+  & [data-compact="true"] {
+    border-color: var(--line);
+    background: var(--wash);
+    container-type: inline-size;
+    & .notes-sidebar-header {
+      padding: 0 16px;
+      border: 0;
+    }
+    & .notes-sidebar-brand-row {
+      height: 56px;
+      margin: 0 0 10px;
+    }
+    & h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.65px;
+      color: var(--ink);
+    }
+    & .notes-sidebar-create button {
+      width: auto;
+      height: 32px;
+      min-width: 32px;
+      border: 0;
+      padding: 0 11px 0 9px;
+      gap: 6px;
+      border-radius: 8px;
+      background: var(--solid);
+      color: white;
+      box-shadow: 0 1px 2px #12252918;
+      font-size: 12.5px;
+      font-weight: 550;
+    }
+    & .notes-sidebar-create button svg {
+      margin: 0;
+      width: 16px;
+      height: 16px;
+    }
+    & .notes-sidebar-create button:hover {
+      filter: brightness(0.92);
+    }
+    & .notes-sidebar-search {
+      display: block;
+    }
+    & .notes-sidebar-search > div {
+      height: 36px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px #20292805;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 0 9px 0 34px;
+      font-size: 13px;
+      font-weight: 420;
+      color: var(--sub);
+      justify-content: space-between;
+    }
+    & .notes-sidebar-search:hover > div {
+      border-color: var(--sub);
+    }
+    & .notes-sidebar-search > svg {
+      width: 17px;
+      height: 17px;
+      left: 11px;
+    }
+    & kbd {
+      font:
+        500 11px/19px Inter,
+        sans-serif;
+      letter-spacing: 0;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding-inline: 5px;
+      color: var(--sub);
+    }
+    & .notes-sidebar-controls {
+      padding: 10px 12px 8px 17px;
+      border: none;
+      gap: 0;
+    }
+    & .notes-sidebar-count {
+      min-height: 32px;
+      gap: 6px;
+    }
+    & .notes-sidebar-count p {
+      text-transform: none;
+      letter-spacing: -0.22px;
+      font-size: 14px;
+      font-weight: 640;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 20px;
+    }
+    & .notes-sidebar-count p span {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--sub);
+      font-weight: 470;
+      letter-spacing: 0;
+    }
+    & [aria-label="Note layout"] {
+      gap: 0;
+      padding: 0;
+      background: none;
+    }
+    & .notes-sidebar-count button {
+      height: 30px;
+      width: 30px;
+      min-width: 30px;
+      border-radius: 7px;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--sub);
+    }
+    & .notes-sidebar-count button:hover {
+      background: var(--hover);
+    }
+    & .notes-sidebar-count button[aria-pressed="true"] {
+      color: var(--on);
+      background: var(--tint);
+    }
+    & .notes-sidebar-count button svg {
+      width: 17px;
+      height: 17px;
+    }
+    & .notes-sidebar-selection-toggle {
+      border: 0;
+      position: relative;
+      margin-left: 4px;
+    }
+    & .notes-sidebar-selection-toggle:before {
+      content: "";
+      position: absolute;
+      background: var(--line);
+      left: -6px;
+      width: 1px;
+      height: 16px;
+    }
+    & .notes-sidebar-selection-toggle svg {
+      display: block;
+    }
+    & .notes-sidebar-selection-toggle span {
+      display: none;
+    }
+    & .notes-sidebar-selection [aria-label="Selection actions"] {
+      height: 32px;
+    }
+    & .notes-sidebar-selection button {
+      width: auto;
+      padding-inline: 5px;
+    }
+    & .notes-sidebar-selection .notes-sidebar-selection-toggle span {
+      display: block;
+    }
+    & .notes-sidebar-selection .notes-sidebar-selection-toggle svg {
+      display: none;
+    }
+    & .notes-sidebar-list {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    &:hover .notes-sidebar-list {
+      scrollbar-color: var(--line) transparent;
+    }
+    & .notes-sidebar-list:has(.note-card) {
+      background: var(--wash);
+      padding-block: 5px;
+    }
+    & .notes-sidebar-list :is([role="listitem"]:has([data-layout="list"]), .note-grid-row) {
+      padding: 4px 11px;
+    }
+    & .note-card {
+      position: relative;
+      border: 1px solid var(--divider);
+      background: var(--paper);
+      padding: 11px 12px;
+      box-shadow: 0 1px 2px #17292304;
+      border-radius: 11px;
+      transition:
+        background 0.12s,
+        border-color 0.12s;
+      &::after {
+        display: none;
+      }
+      @media (hover: hover) {
+        &:hover {
+          border-color: color-mix(in srgb, var(--sub) 50%, var(--divider));
+        }
+      }
+      &[data-selected="true"] {
+        background: var(--tint);
+        border-color: color-mix(in srgb, var(--on) 58%, var(--tint));
+      }
+      & [role="checkbox"] {
+        margin: 2px 0 0;
+      }
+      &[data-checking="false"] [role="checkbox"] {
+        position: absolute;
+        z-index: 2;
+        right: 10px;
+        top: 13px;
+        background: var(--paper);
+        border-color: var(--sub);
+      }
+      @media (hover: hover) {
+        &[data-checking="false"]:hover h2 {
+          padding-right: 26px;
+        }
+      }
+      &[data-layout="list"] h2 button {
+        display: block;
+      }
+      & h2 button {
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 610;
+        line-height: 20px;
+        letter-spacing: -0.18px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      &[data-selected="true"] h2 button {
+        color: var(--on);
+      }
+      & p {
+        margin: 4px 0 8px;
+        color: var(--sub);
+        font-size: 13px;
+        font-weight: 405;
+        line-height: 19px;
+        -webkit-line-clamp: 2;
+      }
+      & .list-meta {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        height: 19px;
+        font-size: 11.5px;
+        color: var(--soft);
+        font-weight: 440;
+      }
+      & .list-meta time {
+        flex: none;
+      }
+      & .list-tags {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        min-width: 0;
+        overflow: hidden;
+      }
+      & .list-tags > span {
+        flex: none;
+      }
+      &[data-layout="grid"] {
+        padding: 11px;
+        overflow-wrap: anywhere;
+        & h2 button {
+          display: -webkit-box;
+          line-height: 1.32;
+        }
+        & p {
+          margin-block: 6px 12px;
+          -webkit-line-clamp: 3;
+        }
+        & .list-meta {
+          margin-top: auto;
+          height: auto;
+          flex-direction: column-reverse;
+          align-items: flex-start;
+          gap: 7px;
+        }
+        & .list-tags {
+          width: 100%;
+          gap: 3px;
+        }
+        & .list-tag {
+          max-width: 100%;
+          padding-inline: 4px;
+        }
+        &[data-checking="true"] [role="checkbox"] {
+          position: absolute;
+          right: 9px;
+          top: 10px;
+        }
+        &[data-checking="true"] h2 {
+          padding-right: 20px;
+        }
+      }
+      &[data-layout="list"] .list-meta time:not(:last-child)::after {
+        content: "";
+        display: inline-block;
+        vertical-align: middle;
+        height: 11px;
+        width: 1px;
+        background: currentColor;
+        opacity: 0.33;
+        margin: 0 2px 0 9px;
+      }
+      & .list-tag {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        padding: 0 6px;
+        max-width: 48%;
+        font-size: 11.5px;
+        line-height: 19px;
+        background: var(--tag-bg);
+        color: var(--tag-ink);
+        font-weight: 530;
+        border-radius: 4px;
+      }
+      &[data-selected="true"] .list-tag {
+        background: color-mix(in srgb, var(--paper) 60%, var(--tint));
+        color: var(--on);
+      }
+      & .list-tag:hover {
+        text-decoration: underline;
+        color: var(--on);
+      }
+    }
+    & .notes-sidebar-profile {
+      position: relative;
+      background: var(--wash);
+      padding: 11px 15px;
+      border-color: var(--line);
+    }
+    & .notes-sidebar-profile > div > div:first-child > div {
+      width: 30px;
+      height: 30px;
+      position: relative;
+      box-shadow: none;
+      border: none;
+      background: var(--tint);
+      color: var(--on);
+    }
+    & .notes-sidebar-profile .sync-marker {
+      height: 10px;
+      width: 10px;
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      border-radius: 50%;
+      border: 2px solid var(--wash);
+    }
+    & .notes-sidebar-profile button svg {
+      height: 17px;
+      width: 17px;
+    }
+  }
+}
+/* Library, tabs and document layout */
+@media (min-width: 768px) {
+  :root {
+    & [data-compact="true"] .notes-sidebar-list {
+      & [role="list"] {
+        scrollbar-width: thin;
+        scrollbar-gutter: stable both-edges;
+      }
+      /* Subtract each native gutter from the inset. Overlay scrollbars take no space. */
+      & :is([role="listitem"]:has([data-layout="list"]), .note-grid-row) {
+        padding-inline: max(0px, calc(12px - (100cqw - 100%) / 2));
+      }
+    }
+    & [data-compact="true"] .notes-sidebar-create {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+    }
+    & [data-compact="true"][data-library="false"] .notes-sidebar-controls {
+      gap: 7px;
+      padding-top: 12px;
+    }
+    & [data-compact="true"][data-library="false"] .notes-sidebar-controls h1 {
+      font-size: 20px;
+    }
+    & [data-compact="true"] .notes-sidebar-create button {
+      transform: none;
+    }
+    & [data-note-workspace] {
+      container-type: inline-size;
+      background: var(--paper);
+    }
+    & [data-strip] {
+      padding: 0 12px;
+      height: 56px;
+      min-height: 56px;
+      border-color: var(--line);
+      gap: 4px;
+      background: var(--paper);
+      backdrop-filter: none;
+      & [aria-label="Open notes"] {
+        order: 1;
+        flex: 1 1 auto;
+        max-width: var(--tabs-max);
+      }
+      & [aria-label="Open notes"] > div {
+        gap: 4px;
+        width: auto;
+        min-width: 100%;
+      }
+      & [data-tab-id] {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 120px;
+        max-width: 226px;
+        border: none;
+        border-radius: 0;
+        background: none;
+        height: 55px;
+        gap: 0;
+        padding-right: 2px;
+      }
+      & [data-tab-id]::before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 1px;
+        background: var(--divider);
+        left: -2px;
+        top: 15px;
+      }
+      & [data-tab-id]:first-child::before {
+        display: none;
+      }
+      & [data-tab-id]:has([aria-pressed="true"])::after {
+        content: "";
+        height: 2px;
+        bottom: 0;
+        left: 1px;
+        right: 1px;
+        position: absolute;
+        background: var(--solid);
+        border-radius: 4px 4px 0 0;
+      }
+      & button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: none;
+        color: var(--sub);
+        background: none;
+        border-radius: 7px;
+      }
+      & button:hover {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      & .workspace-tab {
+        justify-content: flex-start;
+        padding: 0 0 0 11px;
+        height: 34px;
+        font-size: 13px;
+        letter-spacing: -0.15px;
+        font-weight: 470;
+      }
+      & .workspace-tab[aria-pressed="true"] {
+        color: var(--on);
+        font-weight: 620;
+      }
+      & .workspace-tab-close {
+        opacity: 0;
+        pointer-events: none;
+      }
+      & [data-tab-id]:is(:focus-within, :hover, :has([aria-pressed="true"])) .workspace-tab-close {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      & .tabs-scroll-left {
+        order: 0;
+      }
+      & .tabs-scroll-right {
+        order: 2;
+      }
+      & .add-tab-button {
+        order: 3;
+        flex: none;
+        margin-left: 2px;
+      }
+      & .workspace-split-button {
+        order: 4;
+        flex: none;
+        margin-left: auto;
+      }
+      & .focus-control {
+        order: 5;
+        width: 32px;
+        height: 32px;
+        flex: none;
+        margin-left: auto;
+      }
+      &:has(.workspace-split-button) .focus-control {
+        margin-left: 0;
+      }
+      & button:not(.workspace-tab, .workspace-tab-close) svg {
+        height: 18px;
+        width: 18px;
+      }
+      & button:is(.focus-control, .workspace-split-button)[aria-pressed="true"] {
+        background: var(--tint);
+        color: var(--on);
+      }
+    }
+    & [data-page] {
+      & > .note-actions {
+        padding: 0 12px;
+        height: 48px;
+        background: var(--paper);
+        border-color: var(--line);
+        gap: 0;
+        backdrop-filter: none;
+      }
+      & > .note-actions > div:first-child {
+        position: absolute;
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      & > .note-actions > div:last-child {
+        margin-left: auto;
+        justify-content: flex-end;
+        gap: 3px;
+        flex-direction: row;
+        align-items: center;
+      }
+      & > .note-actions > div:last-child > div:first-child {
+        gap: 3px;
+        align-items: center;
+      }
+      & > .note-actions button {
+        box-shadow: none;
+        min-width: 32px;
+        height: 34px;
+        width: 34px;
+        border: 0;
+        border-radius: 7px;
+        padding: 0;
+        gap: 6px;
+        color: var(--icon);
+        background: transparent;
+      }
+      & > .note-actions button:hover {
+        background: var(--hover);
+      }
+      & > .note-actions button svg {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+      }
+      & > .note-actions .note-copy-button span {
+        display: none;
+      }
+      & > .note-actions .note-more-button {
+        order: 5;
+      }
+      & > .note-actions .note-more-button svg {
+        height: 20px;
+        width: 20px;
+      }
+      & > .note-actions :is(.note-edit-button, .note-read-button, .note-save-button) {
+        order: 3;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+      }
+      & > .note-actions .note-read-button:hover {
+        background: var(--hover);
+      }
+      & > .note-actions .note-read-button {
+        background: none;
+        color: var(--icon);
+      }
+      & > .note-actions :is(.note-edit-button, .note-read-button, .note-save-button):hover {
+        filter: brightness(0.94);
+      }
+      & > .note-actions .note-copy-button {
+        order: 1;
+      }
+      & > .note-actions .note-save-button {
+        order: 4;
+        margin-left: 0;
+      }
+      & > .note-actions :is(.last-saved, [role="status"]) {
+        order: -1;
+      }
+      & .last-saved svg {
+        width: 16px;
+        height: 16px;
+        color: var(--on);
+      }
+      & .note-document-width {
+        max-width: 840px;
+        padding-inline: clamp(24px, 4cqw, 38px);
+      }
+      & .note-document-title {
+        font-size: clamp(26px, 3.35cqw, 30px);
+        line-height: 1.235;
+        font-weight: 670;
+        color: var(--ink);
+        text-wrap: balance;
+        letter-spacing: -0.03em;
+      }
+      & .note-content,
+      & .note-content .ProseMirror {
+        font-size: 17px;
+        --line-height-body: 1.72;
+        --spacing-element: 1.1em;
+        color: var(--body);
+        font-weight: 400;
+        letter-spacing: -0.006em;
+      }
+      & .note-content :is(p, div) {
+        color: inherit;
+      }
+      & .note-content :is(strong, b) {
+        font-weight: 655;
+        color: var(--ink);
+      }
+      & .document-info {
+        display: flex;
+        align-items: center;
+        gap: 6px 18px;
+        margin: 10px 0 23px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 14px;
+      }
+      & .document-info > div {
+        margin: 0;
+        min-width: 0;
+      }
+      & .document-info > div:first-child {
+        flex: none;
+        display: flex;
+      }
+      & .document-info > div:last-child:not(:first-child) {
+        flex: 1;
+      }
+      & [aria-label="Note details"] {
+        font-size: 12px;
+        font-weight: 430;
+        color: var(--sub);
+        line-height: 26px;
+      }
+      & [aria-label="Note details"] svg:last-child {
+        display: none;
+      }
+      & [aria-label="Note details"]:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+      & .note-tag-list {
+        gap: 6px;
+      }
+      & .interactive-tag {
+        font-size: 12px;
+        color: var(--on);
+        font-weight: 540;
+      }
+      & .interactive-tag > span[aria-hidden] {
+        background: var(--chip);
+        box-shadow: none;
+        border-color: transparent;
+        border-radius: 6px;
+        top: 9px;
+        bottom: 9px;
+      }
+      & .interactive-tag :is(button:first-of-type:not([aria-label]), span[title]) {
+        padding-inline: 9px;
+        min-width: 0;
+      }
+      & .interactive-tag :is(button:first-of-type:not([aria-label]), span[title]) svg {
+        display: none;
+      }
+      & .interactive-tag button[aria-label] {
+        width: 23px;
+        margin-left: -6px;
+      }
+      & .interactive-tag:hover > span[aria-hidden] {
+        background: var(--tint);
+      }
+      & .interactive-tag button[aria-label] svg {
+        opacity: 0.55;
+      }
+      & .interactive-tag button[aria-label]:hover svg {
+        opacity: 1;
+      }
+      & .interactive-tag button:not([aria-label]):hover {
+        text-decoration: underline;
+      }
+      & .scrollbar-none:has(.note-document-title):not(:has(textarea)),
+      & [data-mobile-editor-chrome].note-document-width {
+        padding-top: 90px;
+      }
+      & [data-mobile-editor-chrome].note-document-width > div:first-child {
+        margin-bottom: 10px;
+      }
+      & [data-mobile-editor-chrome] + .note-document-width {
+        margin-top: 7px;
+      }
+      & [aria-label="Add tag"] {
+        height: 28px;
+        min-width: 28px;
+        width: auto;
+        padding-inline: 7px;
+        margin-top: 8px;
+        background: var(--wash);
+      }
+      & [data-editor-toolbar] {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0;
+        top: var(--note-editor-header-h);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--wash);
+        padding: 6px 8px;
+        min-width: 0;
+      }
+      & .editor-content {
+        padding-top: 21px;
+      }
+    }
+    & [data-focus="true"] :is([data-nav-rail], #notes-sidebar, [data-notes-search-pane]) {
+      display: none;
+    }
+    &
+      [data-focus="true"]
+      [data-strip]
+      :is([aria-label="Open notes"], .add-tab-button, .tabs-scroll-left, .tabs-scroll-right) {
+      display: none;
+    }
+    & [data-focus="true"] [data-strip] {
+      border-color: transparent;
+    }
+    & [data-focus="true"] [data-strip] .focus-control {
+      margin: 0 auto 0 3px;
+      order: -1;
+      width: auto;
+      padding: 0 10px;
+      gap: 7px;
+      font-size: 13px;
+    }
+  }
+  @container (min-width:720px) {
+    :root section:not([data-split-pane]) [data-page] {
+      & > .note-actions {
+        top: -56px;
+        height: 55px;
+        left: auto;
+        right: 0;
+        border: 0;
+        padding-left: 2px;
+        border-radius: 0;
+      }
+      & > .note-actions:before {
+        content: "";
+        position: relative;
+        display: block;
+        width: 1px;
+        height: 19px;
+        background: var(--line);
+        margin-right: 8px;
+      }
+      & [data-editor-toolbar] {
+        top: 0;
+      }
+      & .scrollbar-none:has(.note-document-title):not(:has(textarea)),
+      & [data-mobile-editor-chrome].note-document-width {
+        padding-top: clamp(38px, 5.5vh, 64px);
+      }
+    }
+  }
+  @container (max-width:719px) {
+    :root [data-page] .document-info {
+      align-items: flex-start;
+      flex-direction: column;
+      margin: 8px 0 20px;
+      gap: 0;
+      padding-bottom: 7px;
+    }
+    :root [data-page] .document-info > div {
+      width: 100%;
+    }
+  }
+  :root [data-split-pane] [data-page] .document-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  :root [data-split-pane] [data-page] .document-info > div {
+    width: 100%;
+  }
+  :root {
+    & [data-page] .note-content p {
+      text-wrap: pretty;
+    }
+    & [data-page="reading"] .interactive-tag:is(:focus-within, :hover) button[aria-label] svg {
+      opacity: 1;
+    }
+    & [data-page="reading"] .interactive-tag > span[aria-hidden] {
+      right: 4px;
+    }
+    & [data-page="reading"] .note-tag-list {
+      gap: 2px;
+    }
+    & [data-compact="true"] .note-card .list-meta {
+      color: var(--sub);
+    }
+    & [data-strip] [data-tab-id]:has([aria-pressed="true"]) {
+      flex: 1.16 1 0;
+    }
+    & [data-strip] [data-tab-id]:not(:focus-within, :hover, :has([aria-pressed="true"])) .workspace-tab-close {
+      position: absolute;
+      right: 0;
+    }
+    & [data-strip] [data-tab-id]:not(:focus-within, :hover, :has([aria-pressed="true"])) .workspace-tab {
+      padding-right: 12px;
+    }
+    & [data-page="editing"] > div:first-child > div:last-child {
+      gap: 6px;
+    }
+    & [data-page="editing"] > div:first-child .last-saved,
+    & [data-page="editing"] > div:first-child [role="status"] {
+      width: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    & [data-page="editing"] > div:first-child [role="status"] {
+      white-space: nowrap;
+      position: absolute;
+      bottom: -23px;
+      right: 10px;
+      width: auto;
+      background: var(--paper);
+      padding: 3px 8px;
+    }
+  }
+  @container (min-width:720px) {
+    :root [data-strip]:has(+ div [data-page]):not(:has(+ div [data-split-pane])) {
+      padding-right: 148px;
+    }
+    :root [data-strip]:has(+ div [data-page="editing"]):not(:has(+ div [data-split-pane])) {
+      padding-right: 207px;
+    }
+  }
+  :root {
+    & [data-page="reading"] .interactive-tag button[aria-label] {
+      margin-left: -9px;
+      width: 24px;
+    }
+    & [data-page="reading"] .interactive-tag button:not([aria-label]) {
+      padding-right: 11px;
+    }
+    & [data-page="reading"] .interactive-tag button[aria-label] svg {
+      opacity: 0.55;
+    }
+    & [data-page="reading"] .interactive-tag button[aria-label]:hover svg {
+      opacity: 1;
+    }
+    & [data-page="reading"] > .scrollbar-none {
+      padding-bottom: 72px;
+    }
+    & [data-page] .note-copy-button:has(.text-emerald-600) {
+      color: var(--on);
+    }
+    & [data-page] .note-more-button {
+      margin-left: 2px;
+    }
+
+    & [data-note-workspace] .workspace-tab {
+      transition: none;
+    }
+    & [data-compact="true"] .note-card:hover h2 button {
+      color: var(--on);
+    }
+  }
+  @container (max-width:630px) {
+    :root [data-page] .note-document-title {
+      font-size: 24px;
+    }
+  }
+  @container (max-width:310px) {
+    :root [data-compact="true"] {
+      & .notes-sidebar-brand-row h1 {
+        font-size: 15px;
+      }
+      & .notes-sidebar-create button {
+        font-size: 12px;
+        padding-inline: 8px;
+      }
+      & .notes-sidebar-count p {
+        font-size: 13px;
+      }
+    }
+  }
+  :root {
+    & [data-page] .note-tag-list [data-note-tag-item] {
+      min-width: 0;
+    }
+    & [data-compact="true"] .note-card:has([role="checkbox"]:focus-visible) {
+      outline: 2px solid var(--solid);
+    }
+    &
+      [aria-label="Deleted note"]
+      .note-actions
+      :is([aria-label="Restore note"], [aria-label="Delete note forever"])
+      span {
+      display: none;
+    }
+    & [aria-label="Deleted note"] .note-actions [aria-label="Delete note forever"] {
+      color: var(--color-destructive);
+    }
+    & [data-split-pane] [data-page] .note-document-title {
+      font-size: 26px;
+    }
+    & [data-split-pane][data-active-pane="true"] [data-page] > .note-actions {
+      box-shadow: inset 0 2px var(--solid);
+    }
+    & [data-note-workspace] [data-tab-id] button:focus-visible {
+      outline: 2px solid var(--solid);
+      outline-offset: -2px;
+    }
+  }
+  :root {
+    & [data-compact="true"] [role="listitem"] .rounded-xl:has(.note-card) {
+      border-radius: 11px;
+    }
+  }
+  @container (min-width:720px) {
+    :root [data-strip]:has(+ div [data-page="editing"]):not(:has(+ div [data-split-pane], + div .last-saved)) {
+      padding-right: 183px;
+    }
+  }
+}
+
+/* Compact the header first, then allow keyboard scrolling to the profile on short windows. */
+@media (min-width: 768px) and (max-height: 480px) {
+  :root [data-compact="true"] {
+    & .notes-sidebar-content {
+      position: relative;
+      overflow-y: auto;
+    }
+    & .notes-sidebar-brand-row,
+    & .notes-sidebar-search kbd {
+      display: none;
+    }
+    & .notes-sidebar-header {
+      padding: 6px 124px 0 10px;
+    }
+    & .notes-sidebar-search > div {
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    & .notes-sidebar-create {
+      top: 8px;
+      right: 10px;
+    }
+    & .notes-sidebar-controls {
+      padding: 2px 10px;
+    }
+    & .notes-sidebar-count button {
+      min-width: 44px;
+      width: 44px;
+      height: 44px;
+    }
+    & .notes-sidebar-selection button {
+      width: auto;
+    }
+    & .notes-sidebar-count {
+      min-height: 44px;
+    }
+    & .notes-sidebar-list {
+      min-height: 8.5rem;
+      flex-shrink: 0;
+    }
+    & .notes-sidebar-profile {
+      padding: 4px 10px;
+    }
+  }
+  :root [data-nav-rail] {
+    overflow-y: auto;
+  }
+}
+
+/* Adaptive formatting toolbar and its overflow menu */
+:root {
+  & .tools-separator {
+    flex: none;
+    width: 1px;
+    height: 19px;
+    background: var(--divider);
+    margin: 0 4px;
+  }
+  & [data-page] [data-editor-toolbar],
+  & .extra-formatting [role="group"] {
+    & button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      height: 31px;
+      min-width: 0;
+      width: 31px;
+      padding: 0;
+      gap: 4px;
+      box-shadow: none;
+      border: 0;
+      border-radius: 6px;
+      color: var(--icon);
+      font-size: 12px;
+      background: none;
+    }
+    & button svg {
+      width: 17px;
+      height: 17px;
+    }
+    & button svg:not(:first-child) {
+      width: 12px;
+      height: 12px;
+    }
+    & button:is([aria-label="Lists"], [aria-label="Text alignment"]) {
+      width: 42px;
+    }
+    & button[aria-label="Text style"] {
+      width: 93px;
+    }
+    & button[aria-label="Text style"] span {
+      font-weight: 500;
+    }
+    & button[aria-pressed="true"],
+    & button[aria-expanded="true"] {
+      color: var(--on);
+      background: var(--tint);
+    }
+    & button[role="combobox"] {
+      background: var(--paper);
+      width: 56px;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    & button.font-family-button {
+      width: 90px;
+    }
+    & button.font-family-button > span {
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    & button:hover {
+      background: var(--line);
+      color: var(--ink);
+    }
+    & button:focus-visible {
+      outline: 2px solid var(--on);
+      outline-offset: -2px;
+    }
+    & button:disabled {
+      opacity: 0.48;
+    }
+  }
+  & [data-page] [data-editor-toolbar][data-condensed="true"] {
+    & button:not([aria-haspopup], [role="combobox"]) {
+      width: 30px;
+    }
+    & button[aria-label="Text style"] {
+      width: 40px;
+    }
+    &[data-short-family="true"] button.font-family-button {
+      width: 43px;
+    }
+  }
+  & .extra-formatting {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 188px;
+    padding: 7px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow:
+      0 8px 26px #1625221f,
+      0 1px 3px #1625220a;
+    max-height: var(--radix-popover-content-available-height);
+    overflow-y: auto;
+    & [role="group"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    & [role="group"] + [role="group"] {
+      border-top: 1px solid var(--line);
+      padding-top: 5px;
+    }
+    & button[role="combobox"] {
+      background: var(--wash);
+    }
+  }
+}
+:root :is([data-editor-toolbar], .extra-formatting) button {
+  transition-property: background-color, color, opacity;
+}
+/* Phone workspace */
+@media (max-width: 767px) {
+  :root {
+    & .mobile-workspace {
+      background: var(--paper);
+    }
+    & .mobile-bottom-nav {
+      background: var(--paper);
+      border-color: var(--line);
+    }
+    & .mobile-bottom-nav button {
+      font-size: 11px;
+      gap: 4px;
+      color: var(--sub);
+    }
+    & .mobile-bottom-nav button svg {
+      width: 22px;
+      height: 22px;
+    }
+    & .mobile-bottom-nav button[aria-current="page"] {
+      color: var(--on);
+      font-weight: 620;
+    }
+    & [data-mobile-tabs] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      padding: 0 12px;
+      background: none;
+      border: 0;
+      pointer-events: none;
+      backdrop-filter: none;
+      & > div:first-child {
+        position: absolute;
+        left: 51px;
+        height: 56px;
+        gap: 4px;
+        display: flex;
+        align-items: center;
+      }
+      & > div:first-child > button {
+        height: 44px;
+        background: transparent;
+        color: var(--icon);
+        box-shadow: none;
+        border: 0;
+        border-radius: 8px;
+        gap: 5px;
+        font-weight: 550;
+        font-size: 14px;
+        padding: 0 6px;
+        pointer-events: auto;
+      }
+      & > div:first-child > button[aria-expanded="true"] {
+        background: var(--tint);
+        color: var(--on);
+      }
+      & > div:first-child > button svg {
+        width: 20px;
+        height: 20px;
+      }
+      & #mobile-notes-tab-list {
+        pointer-events: auto;
+        margin-top: 1px;
+        left: 9px;
+        right: 9px;
+        background: var(--paper);
+        border-color: var(--line);
+      }
+      & #mobile-notes-tab-list button {
+        height: 44px;
+      }
+      & #mobile-notes-tab-list .mobile-workspace-tab-close {
+        width: 44px;
+      }
+      & #mobile-notes-tab-list .mobile-workspace-tab[aria-pressed="true"] {
+        color: var(--on);
+        background: var(--tint);
+      }
+      & #mobile-notes-tab-list > div > div + div {
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+      }
+    }
+    & [data-mobile-tabs="list"] > div:first-child {
+      left: auto;
+      right: 142px;
+      height: 64px;
+    }
+    & .mobile-workspace:has([data-notes-search-pane]) [data-mobile-tabs="list"] {
+      display: none;
+    }
+    & .mobile-workspace:has([data-note-workspace]:not(.hidden):not(:has([data-page]))) [data-mobile-tabs] {
+      position: relative;
+    }
+    & [data-page] {
+      & > .note-actions {
+        height: 56px;
+        padding: 6px;
+        gap: 0;
+        justify-content: space-between;
+        border-color: var(--line);
+        background: var(--paper);
+      }
+      & > .note-actions > div:last-child {
+        gap: 0;
+        flex-direction: row;
+        align-items: center;
+      }
+      & > .note-actions > div:last-child > div:first-child {
+        gap: 0;
+      }
+      & > .note-actions button {
+        color: var(--icon);
+        box-shadow: none;
+        background: none;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        padding: 0;
+      }
+      & > .note-actions button svg {
+        width: 20px;
+        height: 20px;
+      }
+      & > .note-actions .note-back-button svg {
+        width: 22px;
+        height: 22px;
+      }
+      & > .note-actions .note-more-button svg {
+        width: 23px;
+        height: 23px;
+      }
+      & > .note-actions .note-copy-button {
+        order: 1;
+      }
+      & > .note-actions .note-read-button {
+        order: 2;
+      }
+      & > .note-actions :is(.note-edit-button, .note-save-button) {
+        order: 3;
+      }
+      & > .note-actions .note-more-button {
+        order: 4;
+      }
+      & > .note-actions [role="status"] {
+        position: absolute;
+        right: 10px;
+        top: 56px;
+        background: var(--paper);
+        padding: 3px 6px;
+      }
+      & > .note-actions .last-saved {
+        position: absolute;
+        right: 48px;
+        bottom: 2px;
+        background: var(--paper);
+        padding: 1px;
+        border-radius: 50%;
+        color: var(--on);
+      }
+      & > .note-actions .last-saved svg {
+        width: 12px;
+        height: 12px;
+      }
+      & .note-document-width {
+        padding-inline: 20px;
+        max-width: 680px;
+      }
+      & .note-document-title {
+        font-size: clamp(22px, 6.1vw, 27px);
+        line-height: 1.24;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        font-weight: 670;
+        text-wrap: pretty;
+        margin: 0;
+      }
+      & .document-info {
+        margin: 4px 0 17px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+      }
+      & .document-info > div {
+        margin: 0;
+      }
+      & [aria-label="Note details"] {
+        font-size: 12px;
+        color: var(--sub);
+        padding: 0;
+        min-height: 44px;
+      }
+      & .note-tag-list {
+        gap: 2px 6px;
+      }
+      & .interactive-tag {
+        font-size: 12px;
+        color: var(--on);
+        font-weight: 530;
+        max-width: 100%;
+      }
+      & .interactive-tag > span[aria-hidden] {
+        background: var(--chip);
+        border: none;
+        box-shadow: none;
+        border-radius: 6px;
+      }
+      & .interactive-tag [title]:not([aria-label]) {
+        padding: 0 0 0 9px;
+        min-width: 0;
+      }
+      & .interactive-tag [title]:not([aria-label]) svg {
+        display: none;
+      }
+      & .interactive-tag button[aria-label] {
+        width: 31px;
+        color: var(--on);
+        opacity: 0.7;
+      }
+      & .interactive-tag button[aria-label] svg {
+        width: 13px;
+        height: 13px;
+      }
+      & .note-content,
+      & .note-content .ProseMirror {
+        font-size: 16.5px;
+        line-height: 1.65;
+        --line-height-body: 1.65;
+        --spacing-element: 1.05em;
+        letter-spacing: -0.008em;
+        color: var(--body);
+      }
+      & .note-content :is(p, div) {
+        color: inherit;
+      }
+      & .note-content strong {
+        font-weight: 660;
+        color: var(--ink);
+      }
+      & .note-document-width[data-mobile-editor-chrome] > div:first-child {
+        margin-bottom: 8px;
+      }
+      & .note-document-width[data-mobile-editor-chrome] + .note-document-width {
+        margin-top: 0;
+      }
+      & .note-document-width[data-mobile-editor-chrome] + .note-document-width .editor-content {
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      & [aria-label="Add tag"] {
+        color: var(--on);
+      }
+    }
+    & [data-compact="true"] {
+      background: var(--paper);
+      border: none;
+      & .notes-sidebar-controls {
+        padding: 0;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      & .notes-sidebar-create {
+        height: 64px;
+        padding: 0 14px 0 18px;
+      }
+      & .notes-sidebar-create h1 {
+        font-size: 23px;
+      }
+      & .notes-sidebar-create button {
+        height: 40px;
+        padding-inline: 12px;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 570;
+        background: var(--solid);
+        color: white;
+        box-shadow: none;
+        border-radius: 10px;
+      }
+      & .notes-sidebar-create button svg {
+        margin: 0;
+      }
+      & .notes-sidebar-count {
+        padding: 0 14px 6px 18px;
+      }
+      &[data-library="false"] .notes-sidebar-controls {
+        padding: 10px 16px 0;
+        gap: 6px;
+      }
+      &[data-library="false"] .notes-sidebar-count {
+        padding-inline: 0;
+      }
+      & .notes-sidebar-count p {
+        font-size: 14px;
+        letter-spacing: -0.15px;
+        color: var(--sub);
+        font-weight: 530;
+      }
+      & .notes-sidebar-count button {
+        width: 44px;
+        height: 44px;
+      }
+      & .notes-sidebar-count button svg {
+        width: 19px;
+        height: 19px;
+      }
+      & .notes-sidebar-selection button {
+        width: auto;
+        height: 44px;
+        min-width: 44px;
+        scale: 1;
+        transition-property: background-color, color;
+      }
+      & .notes-sidebar-count,
+      & .notes-sidebar-selection [aria-label="Selection actions"] {
+        height: 44px;
+      }
+      & .notes-sidebar-selection-toggle:before {
+        left: -5px;
+      }
+      /* The virtual list owns the scrollbar, even when its parent is full width. */
+      & .notes-sidebar-list [role="list"]:has(.note-card) {
+        scrollbar-width: none;
+      }
+      & .notes-sidebar-list [role="list"]:has(.note-card)::-webkit-scrollbar {
+        display: none;
+      }
+      & .notes-sidebar-list :is([role="listitem"]:has([data-layout="list"]), .note-grid-row) {
+        padding: 5px 12px;
+      }
+      & .note-card {
+        padding: 12px 14px;
+      }
+      & .note-card h2 button {
+        font-size: 15px;
+        line-height: 21px;
+      }
+      & .note-card p {
+        font-size: 13.5px;
+        line-height: 20px;
+      }
+      & .note-card .list-tag {
+        font-size: 12px;
+        line-height: 21px;
+      }
+      & .note-card .list-meta {
+        height: 21px;
+      }
+    }
+    & [data-compact="true"][data-library="false"] h1 {
+      font-size: 23px;
+    }
+    & .mobile-editor-toolbar {
+      background: var(--wash);
+      border-color: var(--line);
+      padding-inline: 3px;
+    }
+    & .mobile-editor-toolbar > button {
+      color: var(--icon);
+    }
+    & .mobile-editor-toolbar > button svg {
+      width: 20px;
+      height: 20px;
+    }
+    & [data-page] [data-editor-toolbar] {
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0;
+      background: none;
+      padding: 0;
+      overflow-x: auto;
+    }
+    & .mobile-primary-tools {
+      flex: 0 0 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    & .mobile-extra-tools {
+      display: flex;
+      align-items: center;
+      flex: none;
+      gap: 3px;
+    }
+    & [data-page] [data-editor-toolbar] button {
+      width: 44px !important;
+      height: 44px;
+      min-width: 44px;
+      gap: 2px;
+      padding: 0;
+      color: var(--icon);
+      background: none;
+      box-shadow: none;
+    }
+    & [data-page] [data-editor-toolbar] button[aria-expanded="true"] {
+      color: var(--on);
+      background: var(--tint);
+    }
+    & [data-page] [data-editor-toolbar] button svg {
+      width: 19px;
+      height: 19px;
+    }
+    & [data-page] [data-editor-toolbar] button svg:not(:first-child) {
+      width: 11px;
+      height: 11px;
+    }
+    & [data-page] [data-editor-toolbar] button[aria-label="Text style"] span {
+      font-size: 15px;
+      font-weight: 570;
+    }
+    & [data-page] [data-editor-toolbar] button[role="combobox"] {
+      width: 60px !important;
+    }
+    & .extra-formatting [role="group"] {
+      gap: 5px;
+    }
+    & .extra-formatting [role="group"] button {
+      width: 42px;
+      height: 42px;
+    }
+    & .extra-formatting [role="group"] button[role="combobox"] {
+      width: 80px;
+    }
+    & .extra-formatting [role="group"] button svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+}
+@media (max-width: 350px) {
+  :root [data-page] > .note-actions {
+    padding-inline: 2px;
+  }
+  :root [data-mobile-tabs="note"] > div:first-child {
+    left: 42px;
+    gap: 0;
+  }
+  :root [data-mobile-tabs] > div:first-child > button {
+    padding-inline: 1px;
+  }
+  :root [data-mobile-tabs="list"] > div:first-child {
+    right: 136px;
+  }
+}

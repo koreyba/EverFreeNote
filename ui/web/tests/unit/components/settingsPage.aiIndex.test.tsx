@@ -61,6 +61,7 @@ describe("SettingsPage AI Index tab", () => {
     )
 
     expect(screen.getByText("AI Index Tab Content")).toBeTruthy()
+    expect(screen.getByRole("navigation", { name: "Settings sections" }).querySelector('[aria-current="page"]')?.textContent).toContain("AI Index")
     const heading = screen.queryByRole("heading", { name: "AI Index" })
     expect(heading).not.toBeNull()
     expect(heading?.className).toContain("sr-only")

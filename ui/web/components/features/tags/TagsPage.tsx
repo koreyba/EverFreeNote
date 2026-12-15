@@ -151,14 +151,13 @@ export function TagsPage({
       id="tags-page-container"
       ref={containerRef}
       data-testid="tags-page"
-      className={cn("flex-1 flex flex-col h-full bg-background overflow-y-auto p-4 md:p-8 max-w-5xl mx-auto w-full pb-32 md:pb-12 scroll-smooth", className)}
+      className={cn("flex-1 flex flex-col h-full min-w-0 bg-muted overflow-y-auto p-4 md:p-8 max-w-6xl mx-auto w-full pb-16 md:pb-12 scroll-smooth", className)}
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 pb-4 border-b">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
         <div className="w-full sm:w-auto space-y-1">
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
-              <TagIcon className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
+            <h1 className="text-2xl md:text-[28px] font-semibold tracking-tight">
               Tag Management
             </h1>
             {/* Mobile Theme Toggle aligned directly with heading */}
@@ -178,8 +177,10 @@ export function TagsPage({
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search tags"
+              type="search"
               placeholder="Search tags..."
-              className="pl-9 pr-8 rounded-full bg-muted/40 hover:bg-muted/70 focus:bg-background transition-colors text-sm w-full"
+              className="h-11 md:h-10 pl-9 pr-8 rounded-lg bg-card shadow-none transition-colors text-sm w-full [&::-webkit-search-cancel-button]:hidden"
               data-testid="tags-search-input"
             />
             {searchQuery && (
@@ -195,13 +196,13 @@ export function TagsPage({
             )}
           </div>
           {/* Desktop Theme Toggle */}
-          <div className="hidden sm:block shrink-0">
+          <div className="hidden sm:block md:hidden shrink-0">
             <ThemeToggle />
           </div>
         </div>
       </div>
 
-      <section className="mb-6 shrink-0 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5" data-testid="tag-coverage-status" aria-labelledby="tag-coverage-heading">
+      <section className="mb-4 shrink-0 rounded-xl border bg-card p-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-x-5" data-testid="tag-coverage-status" aria-labelledby="tag-coverage-heading">
         <div className="flex items-start gap-3">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <div className="min-w-0 space-y-1">
@@ -210,18 +211,18 @@ export function TagsPage({
           </div>
         </div>
         {(managementBlockReason || managementNotice) && (
-          <div className="mt-3 space-y-2 rounded-xl bg-background/70 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+          <div className="mt-3 md:col-span-2 md:row-start-2 space-y-2 rounded-lg bg-muted px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
             {managementBlockReason && <p role="status" className="font-medium text-foreground/80">{managementBlockReason}</p>}
             {managementNotice && <p>{managementNotice}</p>}
           </div>
         )}
         {(onLoadMoreNotes || onCheckNotes) && (
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            {onLoadMoreNotes && <Button type="button" variant="secondary" className="h-11 w-full sm:w-auto md:h-9" onClick={onLoadMoreNotes} disabled={loadingMoreNotes} aria-busy={loadingMoreNotes}>
+          <div className="mt-3 flex flex-wrap gap-2 md:mt-0 md:justify-end">
+            {onLoadMoreNotes && <Button type="button" variant="secondary" className="h-11 w-full sm:w-auto md:h-9 text-sm shadow-none" onClick={onLoadMoreNotes} disabled={loadingMoreNotes} aria-busy={loadingMoreNotes}>
               {loadingMoreNotes ? <CircleNotch className="animate-spin" aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
               {loadingMoreNotes ? 'Loading notes…' : 'Load more notes'}
             </Button>}
-            {onCheckNotes && <Button type="button" variant="outline" className="h-11 w-full sm:w-auto md:h-9" onClick={onCheckNotes} disabled={checkingNotes} aria-busy={checkingNotes}>
+            {onCheckNotes && <Button type="button" variant="outline" className="h-11 w-full sm:w-auto md:h-9 text-sm shadow-none" onClick={onCheckNotes} disabled={checkingNotes} aria-busy={checkingNotes}>
               {checkingNotes ? <CircleNotch className="animate-spin" aria-hidden="true" /> : <ArrowClockwise aria-hidden="true" />}
               {checkingNotes ? 'Checking notes…' : 'Check loaded notes'}
             </Button>}
@@ -231,8 +232,8 @@ export function TagsPage({
 
       {/* Alphabetical Grid Navigation Bar */}
       {availableLetters.length > 0 && (
-        <div className="mb-6 space-y-1.5">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+        <div className="mb-4">
+          <p className="sr-only">
             Alphabetical Index
           </p>
           <AlphabeticalGrid
@@ -256,21 +257,17 @@ export function TagsPage({
           </p>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-3">
           {displayedGroups.map((group) => (
             <section
               key={group.letter}
               id={`tag-group-${encodeURIComponent(group.letter)}`}
-              className="space-y-3 scroll-mt-6"
+              className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2 scroll-mt-6"
             >
-              <div className="flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary font-bold text-xs sm:text-sm">
-                  {group.letter}
-                </span>
-                <div className="h-[1px] flex-1 bg-border/60" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
+              <h2 className="pt-3.5 text-center text-sm font-semibold text-muted-foreground">
+                {group.letter}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {group.tags.map((tag) => (
                   <TagCard
                     key={tag.name}

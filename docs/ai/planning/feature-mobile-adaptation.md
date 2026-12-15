@@ -64,3 +64,10 @@ description: Break down work into actionable tasks and estimate timeline for mob
 - [x] Group Tags count coverage and management messages with accessible load/check buttons.
 - [x] Validate the focused component scope, web unit suite, type-check, lint and static production build.
 - [ ] Confirm the updated build on a physical Android phone.
+
+## Responsive workspace · 2026-12-15
+
+- [x] Apply the approved reader and editor design to the shared web shell.
+- [x] Cover the two note layouts, tag filters, search modes, trash, settings and public surfaces.
+- [x] Check both themes, narrow panels, touch targets, split views and keyboard navigation locally.
+- [ ] Verify a live semantic query using an indexed Stage notebook and check a physical device.
